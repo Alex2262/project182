@@ -1,0 +1,180 @@
+{
+  "status": "APPROVED",
+  "profile": "alexander-tian",
+  "batch_name": "alex_261202_beta_schedule_153708",
+  "resources": {
+    "gpu": "A100-80GB",
+    "cpu": 4,
+    "memory_mib": 24576,
+    "timeout_seconds": 1800,
+    "soft_stop_seconds": 1740,
+    "retries": 0,
+    "workers": 1
+  },
+  "checkpoints": [
+    {
+      "label": "gdn512_s185",
+      "condition": "gdn512",
+      "seed": 185,
+      "path": "/artifacts/forecast_reference_train/alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185/state_step_2500.pt",
+      "sha256": "15f3ce3cfcdf0ba849f8f2061cda83672a2a8059f90c5ec404befce5690a6852",
+      "completed_steps": 2500,
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      }
+    },
+    {
+      "label": "gdn512_s186",
+      "condition": "gdn512",
+      "seed": 186,
+      "path": "/artifacts/forecast_reference_train/alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186/state_step_2500.pt",
+      "sha256": "c2718b702ba7e0bdedb6ee9007d4322372a1849389f2a5411f07c73484c90578",
+      "completed_steps": 2500,
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      }
+    },
+    {
+      "label": "gdn512_s188",
+      "condition": "gdn512",
+      "seed": 188,
+      "path": "/artifacts/forecast_reference_train/alex_261126_gdn_endpoint_seeds_152610_l512_gated_deltanet_s188/state_step_2500.pt",
+      "sha256": "72ad4947ba5a1d9c133a350fe6fd6a8578c621f32a2502f2caa09ae7971d5ca7",
+      "completed_steps": 2500,
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      }
+    }
+  ],
+  "comparison_protocol": {
+    "protocol_id": "ar1_comparison_v1",
+    "purpose": "Fixed repeatedly inspected comparison/validation cohort; final confirmation must use a separate unopened cohort",
+    "series_seed": 93090003,
+    "series_count": 2048,
+    "histories": [
+      512,
+      1024,
+      2048,
+      4096,
+      8192,
+      16384,
+      32768,
+      65536
+    ],
+    "data": {
+      "family": "ar1",
+      "bound": 0.95,
+      "noise_std": 0.5,
+      "initial_value": 0.0
+    },
+    "history_semantics": "Nested prefixes of the same series. At history t, forecast y[t+1] from y[0:t+1]. Full-history inference, no resets between query positions.",
+    "reference_array_sha256": {
+      "theta": "57a8348aacd3a6b67b25c43023dea01f578fa92c979c447116f9c849244f37c1",
+      "query": "0475f1dcd32152cd584f82a730b72b028c007592b30ae5c5dd04e400c5e0aa29",
+      "oracle": "66a97529cd90caa97b5588eb0f4a79b2d9235c51fda05f390895a81a2d52e2e3",
+      "bayes": "da907001d0eec0c54c93a1c831e64998789aa7a8bbe95bc9317b4ba493d54056",
+      "histories": "3064473724e67a7988867629b2513cefed04b7c398bb80f88ce08ebbf6c2ebf0"
+    },
+    "sampler_source_sha256": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+    "sampler_numpy_version": "2.2.6",
+    "reference_source": "results/2026-11-29-gdn-history-gradient/raw/alex_261129_history_gradient_185702_full_s185/test_reference.npz",
+    "comparison_rule": "Evaluate every checkpoint on this entire fixed cohort before plotting or computing paired comparisons. A seed alone is insufficient: preserve series count, sampler version, query positions, and hashes."
+  },
+  "complete_stream_sha256": "5aceb957f34077581c9b3a62603fde610a60c2a852517142dc7e24371cb2045f",
+  "calibration": {
+    "seed": 93091003,
+    "series": 32,
+    "history": 8192,
+    "write_positions": [
+      1024,
+      2048,
+      3072
+    ],
+    "threshold_steps": 1024,
+    "selection": "Median alpha-only norm half-life across series and write positions strictly exceeds 1024; no forecast errors used; right-censored half-lives treated as lower bounds"
+  },
+  "evaluation": {
+    "batch_size": 32,
+    "chunk_length": 4096
+  },
+  "conditions": [
+    {
+      "name": "original",
+      "heads": "selected",
+      "mode": "none",
+      "turn_on": 512
+    },
+    {
+      "name": "selected_inverse512",
+      "heads": "selected",
+      "mode": "inverse_time",
+      "turn_on": 512
+    },
+    {
+      "name": "selected_inverse1024",
+      "heads": "selected",
+      "mode": "inverse_time",
+      "turn_on": 1024
+    },
+    {
+      "name": "all_inverse512",
+      "heads": "all",
+      "mode": "inverse_time",
+      "turn_on": 512
+    },
+    {
+      "name": "selected_constant_half",
+      "heads": "selected",
+      "mode": "constant",
+      "turn_on": 512
+    }
+  ],
+  "source_sha256": {
+    "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+    "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+    "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+    "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+    "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+    "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+    "forecast_component_adapt.py": "ef06117294aa4c4411f4f7a5d9d71ead07f51edb0f7acd96a5e35074eb970b31",
+    "forecast_eval_stream.py": "b7f26f73caa70c3afdd8dd44867070b7fb5cfcbe73a9708a5abf2c152c7d69f2",
+    "forecast_matched_baseline_eval.py": "d7ccd90884201fe56a7217b7faef21fc94147b65394cee48ee535a729329f37c",
+    "forecast_beta_schedule.py": "579bd27839470516d031d027438f753f3b1ca3cf2d07d05cd7942c9b355de217"
+  },
+  "launcher_sha256": "3d90d9ff01593bed4783f62122c4bb53dc3c406c47f52c5b9a82a2c863af3c3a",
+  "compiler_cache": {
+    "path": "/artifacts/sensitivity_audit/alex_261130_sensitivity_retry_181255/compiled_cache.tar.gz",
+    "sha256": "0833c0c80dc88027c6e5eeb8c111c4b76de15348b00112f5dcc7339de0f4ba69"
+  },
+  "interpretation": "Weights and alpha rule unchanged; downstream activations may respond to modified beta. Beta scaling affects both old-state correction and new writes. No fine-tuning."
+}

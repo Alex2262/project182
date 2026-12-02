@@ -1,0 +1,497 @@
+{
+  "status": "PROPOSED_NOT_LAUNCHED",
+  "purpose": "Separate token-budget and approximate causal-matmul-FLOP-budget effects of Transformer training history",
+  "flop_accounting": {
+    "formula": "F_train_per_token(L) = 6 * layers * (4*d*d + 3*d*m + L*d)",
+    "layers": 4,
+    "d": 256,
+    "m": 768,
+    "baseline_context": 512,
+    "baseline_steps": 2500,
+    "baseline_positions": 327680000,
+    "baseline_flops": 7730941132800000,
+    "convention": "multiply-add counts as two FLOPs; causal triangular attention; backward estimated at twice forward",
+    "limitations": [
+      "Leading matmul operation estimate, not measured hardware instruction FLOPs",
+      "Excludes softmax, normalization, elementwise operations, optimizer and fused-kernel recomputation",
+      "Matching compute changes tokens and steps; equal-data panel retained separately"
+    ]
+  },
+  "new_training_runs": [
+    {
+      "training_context": 1024,
+      "seed": 185,
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "transformer_nope"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          1024
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2206,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          2206
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 289144832,
+        "batch_size": 128,
+        "microbatch_size": 32,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 7228620,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 282368,
+        "expected_training_data_sha256": null
+      },
+      "estimated_training_flops": 7731353449660416,
+      "relative_budget_error": 5.333333333323864e-05
+    },
+    {
+      "training_context": 1024,
+      "seed": 186,
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "transformer_nope"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          1024
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2206,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          2206
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 289144832,
+        "batch_size": 128,
+        "microbatch_size": 32,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 7228620,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 282368,
+        "expected_training_data_sha256": null
+      },
+      "estimated_training_flops": 7731353449660416,
+      "relative_budget_error": 5.333333333323864e-05
+    },
+    {
+      "training_context": 2048,
+      "seed": 185,
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "transformer_nope"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          2048
+        ],
+        "tokens_per_step": 131072,
+        "steps": 1786,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          1786
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 234094592,
+        "batch_size": 64,
+        "microbatch_size": 16,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 5852364,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 114304,
+        "expected_training_data_sha256": null
+      },
+      "estimated_training_flops": 7732178083381248,
+      "relative_budget_error": 0.00015999999999993797
+    },
+    {
+      "training_context": 2048,
+      "seed": 186,
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "transformer_nope"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          2048
+        ],
+        "tokens_per_step": 131072,
+        "steps": 1786,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          1786
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 234094592,
+        "batch_size": 64,
+        "microbatch_size": 16,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 5852364,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 114304,
+        "expected_training_data_sha256": null
+      },
+      "estimated_training_flops": 7732178083381248,
+      "relative_budget_error": 0.00015999999999993797
+    },
+    {
+      "training_context": 4096,
+      "seed": 185,
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "transformer_nope"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          4096
+        ],
+        "tokens_per_step": 131072,
+        "steps": 1293,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          1293
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 169476096,
+        "batch_size": 32,
+        "microbatch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 4236902,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 41376,
+        "expected_training_data_sha256": null
+      },
+      "estimated_training_flops": 7730322657509376,
+      "relative_budget_error": -7.999999999996898e-05
+    },
+    {
+      "training_context": 4096,
+      "seed": 186,
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "transformer_nope"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          4096
+        ],
+        "tokens_per_step": 131072,
+        "steps": 1293,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          1293
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 169476096,
+        "batch_size": 32,
+        "microbatch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 4236902,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 41376,
+        "expected_training_data_sha256": null
+      },
+      "estimated_training_flops": 7730322657509376,
+      "relative_budget_error": -7.999999999996898e-05
+    }
+  ],
+  "reuse_existing_runs": [
+    {
+      "training_context": 1024,
+      "seed": 185,
+      "run_name": "alex_261125_ar_context_191454_l1024_transformer_nope_s185",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_ar_context_191454_l1024_transformer_nope_s185/state_step_2500.pt",
+      "checkpoint_sha256": "dae2315e71849854a2df3ecda960e06b2f4836fcfd7b067ae38af609c368b208",
+      "manifest": "results/2026-11-25-ar-context-sweep/raw/alex_261125_ar_context_191454_l1024_transformer_nope_s185/manifest.json",
+      "action": "reevaluate_on_canonical_cohort"
+    },
+    {
+      "training_context": 1024,
+      "seed": 186,
+      "run_name": "alex_261125_ar_context_191454_l1024_transformer_nope_s186",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_ar_context_191454_l1024_transformer_nope_s186/state_step_2500.pt",
+      "checkpoint_sha256": "fea2d5428dbbd9e54e9b9c352cd6033e19cb0bd0647072d8940af7453a30a6d5",
+      "manifest": "results/2026-11-25-ar-context-sweep/raw/alex_261125_ar_context_191454_l1024_transformer_nope_s186/manifest.json",
+      "action": "reevaluate_on_canonical_cohort"
+    },
+    {
+      "training_context": 2048,
+      "seed": 185,
+      "run_name": "alex_261125_ar_context_191454_l2048_transformer_nope_s185",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_ar_context_191454_l2048_transformer_nope_s185/state_step_2500.pt",
+      "checkpoint_sha256": "d69e1f22e12226a4e17e6229e310df066f50dfcacd8a6d6aa0ed54216f193bdf",
+      "manifest": "results/2026-11-25-ar-context-sweep/raw/alex_261125_ar_context_191454_l2048_transformer_nope_s185/manifest.json",
+      "action": "reevaluate_on_canonical_cohort"
+    },
+    {
+      "training_context": 2048,
+      "seed": 186,
+      "run_name": "alex_261125_ar_context_191454_l2048_transformer_nope_s186",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_ar_context_191454_l2048_transformer_nope_s186/state_step_2500.pt",
+      "checkpoint_sha256": "d8de107344e772d006f5d22f484ed62c5afab39dd68ba61603f6b04b126925fb",
+      "manifest": "results/2026-11-25-ar-context-sweep/raw/alex_261125_ar_context_191454_l2048_transformer_nope_s186/manifest.json",
+      "action": "reevaluate_on_canonical_cohort"
+    },
+    {
+      "training_context": 4096,
+      "seed": 185,
+      "run_name": "alex_261125_ar_context_191454_l4096_transformer_nope_s185",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_ar_context_191454_l4096_transformer_nope_s185/state_step_2500.pt",
+      "checkpoint_sha256": "4564576b5c280c44573dd95c5350ce43edff489f0fd723a41e6e18583b5ca335",
+      "manifest": "results/2026-11-25-ar-context-sweep/raw/alex_261125_ar_context_191454_l4096_transformer_nope_s185/manifest.json",
+      "action": "reevaluate_on_canonical_cohort"
+    },
+    {
+      "training_context": 4096,
+      "seed": 186,
+      "run_name": "alex_261125_ar_context_191454_l4096_transformer_nope_s186",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_ar_context_191454_l4096_transformer_nope_s186/state_step_2500.pt",
+      "checkpoint_sha256": "32ed7c885cbc4fe554be2eda849e7fa161c0af2fa56774458ea4f4b315d8a267",
+      "manifest": "results/2026-11-25-ar-context-sweep/raw/alex_261125_ar_context_191454_l4096_transformer_nope_s186/manifest.json",
+      "action": "reevaluate_on_canonical_cohort"
+    }
+  ],
+  "evaluation": {
+    "protocol": {
+      "protocol_id": "ar1_comparison_v1",
+      "purpose": "Fixed repeatedly inspected comparison/validation cohort; final confirmation must use a separate unopened cohort",
+      "series_seed": 93090003,
+      "series_count": 2048,
+      "histories": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536
+      ],
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "history_semantics": "Nested prefixes of the same series. At history t, forecast y[t+1] from y[0:t+1]. Full-history inference, no resets between query positions.",
+      "reference_array_sha256": {
+        "theta": "57a8348aacd3a6b67b25c43023dea01f578fa92c979c447116f9c849244f37c1",
+        "query": "0475f1dcd32152cd584f82a730b72b028c007592b30ae5c5dd04e400c5e0aa29",
+        "oracle": "66a97529cd90caa97b5588eb0f4a79b2d9235c51fda05f390895a81a2d52e2e3",
+        "bayes": "da907001d0eec0c54c93a1c831e64998789aa7a8bbe95bc9317b4ba493d54056",
+        "histories": "3064473724e67a7988867629b2513cefed04b7c398bb80f88ce08ebbf6c2ebf0"
+      },
+      "sampler_source_sha256": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+      "sampler_numpy_version": "2.2.6",
+      "reference_source": "results/2026-11-29-gdn-history-gradient/raw/alex_261129_history_gradient_185702_full_s185/test_reference.npz",
+      "comparison_rule": "Evaluate every checkpoint on this entire fixed cohort before plotting or computing paired comparisons. A seed alone is insufficient: preserve series count, sampler version, query positions, and hashes."
+    },
+    "policies": [
+      "full"
+    ],
+    "batch_size": 16,
+    "chunk_length": 2048,
+    "checkpoints": "Final checkpoint of every run; existing canonical 512 baseline seeds185/186 reused",
+    "report": [
+      "oracle_mean_mse",
+      "bayes_prediction_mse",
+      "training_loss_vs_positions",
+      "training_loss_vs_estimated_flops",
+      "elapsed_training_seconds"
+    ]
+  },
+  "resources": {
+    "profile": "alexander-tian",
+    "gpu": "A100-80GB",
+    "workers": 3,
+    "grouping": "One worker per training length: train two seeds and evaluate new plus existing endpoints",
+    "cpu_per_worker": 4,
+    "memory_mib_per_worker": 24576,
+    "timeout_seconds_per_worker": 2700,
+    "retries": 0
+  },
+  "confounds": [
+    "Independent-series batch decreases as training length increases",
+    "Approximate compute-matched arm has fewer steps and positions; LR schedule scaled to fraction of budget",
+    "Two seeds are a pilot comparison, not precise confidence intervals",
+    "Validation cohort has been repeatedly inspected"
+  ]
+}

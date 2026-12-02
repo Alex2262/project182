@@ -1,0 +1,981 @@
+{
+  "batch_name": "alex_261201_transformer_context_eval_211737",
+  "configs": [
+    {
+      "protocol_version": 3,
+      "purpose": "Frozen Transformer context-length comparison on the canonical cohort; no training",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "transformer_nope"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          1024
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 128,
+        "microbatch_size": 32,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 320000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "seed": 93090003,
+        "series": 2048,
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full"
+        ],
+        "batch_size": 16
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "A100-80GB",
+        "cpu": 4,
+        "memory_mib": 24576,
+        "max_containers": 2,
+        "timeout_seconds": 1800,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "ef06117294aa4c4411f4f7a5d9d71ead07f51edb0f7acd96a5e35074eb970b31",
+        "forecast_eval_stream.py": "b7f26f73caa70c3afdd8dd44867070b7fb5cfcbe73a9708a5abf2c152c7d69f2",
+        "forecast_matched_baseline_eval.py": "d7ccd90884201fe56a7217b7faef21fc94147b65394cee48ee535a729329f37c"
+      },
+      "arm": "context1024",
+      "run_name": "alex_261201_transformer_context_eval_211737_l1024_s185",
+      "kind": "matched_baseline_evaluation",
+      "original_run_name": "alex_261125_ar_context_191454_l1024_transformer_nope_s185",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_ar_context_191454_l1024_transformer_nope_s185/state_step_2500.pt",
+      "checkpoint_sha256": "dae2315e71849854a2df3ecda960e06b2f4836fcfd7b067ae38af609c368b208",
+      "comparison_protocol": {
+        "protocol_id": "ar1_comparison_v1",
+        "purpose": "Fixed repeatedly inspected comparison/validation cohort; final confirmation must use a separate unopened cohort",
+        "series_seed": 93090003,
+        "series_count": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "data": {
+          "family": "ar1",
+          "bound": 0.95,
+          "noise_std": 0.5,
+          "initial_value": 0.0
+        },
+        "history_semantics": "Nested prefixes of the same series. At history t, forecast y[t+1] from y[0:t+1]. Full-history inference, no resets between query positions.",
+        "reference_array_sha256": {
+          "theta": "57a8348aacd3a6b67b25c43023dea01f578fa92c979c447116f9c849244f37c1",
+          "query": "0475f1dcd32152cd584f82a730b72b028c007592b30ae5c5dd04e400c5e0aa29",
+          "oracle": "66a97529cd90caa97b5588eb0f4a79b2d9235c51fda05f390895a81a2d52e2e3",
+          "bayes": "da907001d0eec0c54c93a1c831e64998789aa7a8bbe95bc9317b4ba493d54056",
+          "histories": "3064473724e67a7988867629b2513cefed04b7c398bb80f88ce08ebbf6c2ebf0"
+        },
+        "sampler_source_sha256": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "sampler_numpy_version": "2.2.6",
+        "reference_source": "results/2026-11-29-gdn-history-gradient/raw/alex_261129_history_gradient_185702_full_s185/test_reference.npz",
+        "comparison_rule": "Evaluate every checkpoint on this entire fixed cohort before plotting or computing paired comparisons. A seed alone is insufficient: preserve series count, sampler version, query positions, and hashes."
+      },
+      "adapt_eval": {
+        "test_seed": 93090003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 16,
+        "chunk_length": 2048,
+        "save_every_series": 256,
+        "save_every_seconds": 60
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Frozen Transformer context-length comparison on the canonical cohort; no training",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "transformer_nope"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          2048
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 64,
+        "microbatch_size": 16,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 160000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "seed": 93090003,
+        "series": 2048,
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full"
+        ],
+        "batch_size": 16
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "A100-80GB",
+        "cpu": 4,
+        "memory_mib": 24576,
+        "max_containers": 2,
+        "timeout_seconds": 1800,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "ef06117294aa4c4411f4f7a5d9d71ead07f51edb0f7acd96a5e35074eb970b31",
+        "forecast_eval_stream.py": "b7f26f73caa70c3afdd8dd44867070b7fb5cfcbe73a9708a5abf2c152c7d69f2",
+        "forecast_matched_baseline_eval.py": "d7ccd90884201fe56a7217b7faef21fc94147b65394cee48ee535a729329f37c"
+      },
+      "arm": "context2048",
+      "run_name": "alex_261201_transformer_context_eval_211737_l2048_s185",
+      "kind": "matched_baseline_evaluation",
+      "original_run_name": "alex_261125_ar_context_191454_l2048_transformer_nope_s185",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_ar_context_191454_l2048_transformer_nope_s185/state_step_2500.pt",
+      "checkpoint_sha256": "d69e1f22e12226a4e17e6229e310df066f50dfcacd8a6d6aa0ed54216f193bdf",
+      "comparison_protocol": {
+        "protocol_id": "ar1_comparison_v1",
+        "purpose": "Fixed repeatedly inspected comparison/validation cohort; final confirmation must use a separate unopened cohort",
+        "series_seed": 93090003,
+        "series_count": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "data": {
+          "family": "ar1",
+          "bound": 0.95,
+          "noise_std": 0.5,
+          "initial_value": 0.0
+        },
+        "history_semantics": "Nested prefixes of the same series. At history t, forecast y[t+1] from y[0:t+1]. Full-history inference, no resets between query positions.",
+        "reference_array_sha256": {
+          "theta": "57a8348aacd3a6b67b25c43023dea01f578fa92c979c447116f9c849244f37c1",
+          "query": "0475f1dcd32152cd584f82a730b72b028c007592b30ae5c5dd04e400c5e0aa29",
+          "oracle": "66a97529cd90caa97b5588eb0f4a79b2d9235c51fda05f390895a81a2d52e2e3",
+          "bayes": "da907001d0eec0c54c93a1c831e64998789aa7a8bbe95bc9317b4ba493d54056",
+          "histories": "3064473724e67a7988867629b2513cefed04b7c398bb80f88ce08ebbf6c2ebf0"
+        },
+        "sampler_source_sha256": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "sampler_numpy_version": "2.2.6",
+        "reference_source": "results/2026-11-29-gdn-history-gradient/raw/alex_261129_history_gradient_185702_full_s185/test_reference.npz",
+        "comparison_rule": "Evaluate every checkpoint on this entire fixed cohort before plotting or computing paired comparisons. A seed alone is insufficient: preserve series count, sampler version, query positions, and hashes."
+      },
+      "adapt_eval": {
+        "test_seed": 93090003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 16,
+        "chunk_length": 2048,
+        "save_every_series": 256,
+        "save_every_seconds": 60
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Frozen Transformer context-length comparison on the canonical cohort; no training",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "transformer_nope"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          4096
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 32,
+        "microbatch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 80000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "seed": 93090003,
+        "series": 2048,
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full"
+        ],
+        "batch_size": 16
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "A100-80GB",
+        "cpu": 4,
+        "memory_mib": 24576,
+        "max_containers": 2,
+        "timeout_seconds": 1800,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "ef06117294aa4c4411f4f7a5d9d71ead07f51edb0f7acd96a5e35074eb970b31",
+        "forecast_eval_stream.py": "b7f26f73caa70c3afdd8dd44867070b7fb5cfcbe73a9708a5abf2c152c7d69f2",
+        "forecast_matched_baseline_eval.py": "d7ccd90884201fe56a7217b7faef21fc94147b65394cee48ee535a729329f37c"
+      },
+      "arm": "context4096",
+      "run_name": "alex_261201_transformer_context_eval_211737_l4096_s185",
+      "kind": "matched_baseline_evaluation",
+      "original_run_name": "alex_261125_ar_context_191454_l4096_transformer_nope_s185",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_ar_context_191454_l4096_transformer_nope_s185/state_step_2500.pt",
+      "checkpoint_sha256": "4564576b5c280c44573dd95c5350ce43edff489f0fd723a41e6e18583b5ca335",
+      "comparison_protocol": {
+        "protocol_id": "ar1_comparison_v1",
+        "purpose": "Fixed repeatedly inspected comparison/validation cohort; final confirmation must use a separate unopened cohort",
+        "series_seed": 93090003,
+        "series_count": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "data": {
+          "family": "ar1",
+          "bound": 0.95,
+          "noise_std": 0.5,
+          "initial_value": 0.0
+        },
+        "history_semantics": "Nested prefixes of the same series. At history t, forecast y[t+1] from y[0:t+1]. Full-history inference, no resets between query positions.",
+        "reference_array_sha256": {
+          "theta": "57a8348aacd3a6b67b25c43023dea01f578fa92c979c447116f9c849244f37c1",
+          "query": "0475f1dcd32152cd584f82a730b72b028c007592b30ae5c5dd04e400c5e0aa29",
+          "oracle": "66a97529cd90caa97b5588eb0f4a79b2d9235c51fda05f390895a81a2d52e2e3",
+          "bayes": "da907001d0eec0c54c93a1c831e64998789aa7a8bbe95bc9317b4ba493d54056",
+          "histories": "3064473724e67a7988867629b2513cefed04b7c398bb80f88ce08ebbf6c2ebf0"
+        },
+        "sampler_source_sha256": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "sampler_numpy_version": "2.2.6",
+        "reference_source": "results/2026-11-29-gdn-history-gradient/raw/alex_261129_history_gradient_185702_full_s185/test_reference.npz",
+        "comparison_rule": "Evaluate every checkpoint on this entire fixed cohort before plotting or computing paired comparisons. A seed alone is insufficient: preserve series count, sampler version, query positions, and hashes."
+      },
+      "adapt_eval": {
+        "test_seed": 93090003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 16,
+        "chunk_length": 2048,
+        "save_every_series": 256,
+        "save_every_seconds": 60
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Frozen Transformer context-length comparison on the canonical cohort; no training",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "transformer_nope"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          1024
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 128,
+        "microbatch_size": 32,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 320000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "seed": 93090003,
+        "series": 2048,
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full"
+        ],
+        "batch_size": 16
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "A100-80GB",
+        "cpu": 4,
+        "memory_mib": 24576,
+        "max_containers": 2,
+        "timeout_seconds": 1800,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "ef06117294aa4c4411f4f7a5d9d71ead07f51edb0f7acd96a5e35074eb970b31",
+        "forecast_eval_stream.py": "b7f26f73caa70c3afdd8dd44867070b7fb5cfcbe73a9708a5abf2c152c7d69f2",
+        "forecast_matched_baseline_eval.py": "d7ccd90884201fe56a7217b7faef21fc94147b65394cee48ee535a729329f37c"
+      },
+      "arm": "context1024",
+      "run_name": "alex_261201_transformer_context_eval_211737_l1024_s186",
+      "kind": "matched_baseline_evaluation",
+      "original_run_name": "alex_261125_ar_context_191454_l1024_transformer_nope_s186",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_ar_context_191454_l1024_transformer_nope_s186/state_step_2500.pt",
+      "checkpoint_sha256": "fea2d5428dbbd9e54e9b9c352cd6033e19cb0bd0647072d8940af7453a30a6d5",
+      "comparison_protocol": {
+        "protocol_id": "ar1_comparison_v1",
+        "purpose": "Fixed repeatedly inspected comparison/validation cohort; final confirmation must use a separate unopened cohort",
+        "series_seed": 93090003,
+        "series_count": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "data": {
+          "family": "ar1",
+          "bound": 0.95,
+          "noise_std": 0.5,
+          "initial_value": 0.0
+        },
+        "history_semantics": "Nested prefixes of the same series. At history t, forecast y[t+1] from y[0:t+1]. Full-history inference, no resets between query positions.",
+        "reference_array_sha256": {
+          "theta": "57a8348aacd3a6b67b25c43023dea01f578fa92c979c447116f9c849244f37c1",
+          "query": "0475f1dcd32152cd584f82a730b72b028c007592b30ae5c5dd04e400c5e0aa29",
+          "oracle": "66a97529cd90caa97b5588eb0f4a79b2d9235c51fda05f390895a81a2d52e2e3",
+          "bayes": "da907001d0eec0c54c93a1c831e64998789aa7a8bbe95bc9317b4ba493d54056",
+          "histories": "3064473724e67a7988867629b2513cefed04b7c398bb80f88ce08ebbf6c2ebf0"
+        },
+        "sampler_source_sha256": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "sampler_numpy_version": "2.2.6",
+        "reference_source": "results/2026-11-29-gdn-history-gradient/raw/alex_261129_history_gradient_185702_full_s185/test_reference.npz",
+        "comparison_rule": "Evaluate every checkpoint on this entire fixed cohort before plotting or computing paired comparisons. A seed alone is insufficient: preserve series count, sampler version, query positions, and hashes."
+      },
+      "adapt_eval": {
+        "test_seed": 93090003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 16,
+        "chunk_length": 2048,
+        "save_every_series": 256,
+        "save_every_seconds": 60
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Frozen Transformer context-length comparison on the canonical cohort; no training",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "transformer_nope"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          2048
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 64,
+        "microbatch_size": 16,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 160000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "seed": 93090003,
+        "series": 2048,
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full"
+        ],
+        "batch_size": 16
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "A100-80GB",
+        "cpu": 4,
+        "memory_mib": 24576,
+        "max_containers": 2,
+        "timeout_seconds": 1800,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "ef06117294aa4c4411f4f7a5d9d71ead07f51edb0f7acd96a5e35074eb970b31",
+        "forecast_eval_stream.py": "b7f26f73caa70c3afdd8dd44867070b7fb5cfcbe73a9708a5abf2c152c7d69f2",
+        "forecast_matched_baseline_eval.py": "d7ccd90884201fe56a7217b7faef21fc94147b65394cee48ee535a729329f37c"
+      },
+      "arm": "context2048",
+      "run_name": "alex_261201_transformer_context_eval_211737_l2048_s186",
+      "kind": "matched_baseline_evaluation",
+      "original_run_name": "alex_261125_ar_context_191454_l2048_transformer_nope_s186",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_ar_context_191454_l2048_transformer_nope_s186/state_step_2500.pt",
+      "checkpoint_sha256": "d8de107344e772d006f5d22f484ed62c5afab39dd68ba61603f6b04b126925fb",
+      "comparison_protocol": {
+        "protocol_id": "ar1_comparison_v1",
+        "purpose": "Fixed repeatedly inspected comparison/validation cohort; final confirmation must use a separate unopened cohort",
+        "series_seed": 93090003,
+        "series_count": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "data": {
+          "family": "ar1",
+          "bound": 0.95,
+          "noise_std": 0.5,
+          "initial_value": 0.0
+        },
+        "history_semantics": "Nested prefixes of the same series. At history t, forecast y[t+1] from y[0:t+1]. Full-history inference, no resets between query positions.",
+        "reference_array_sha256": {
+          "theta": "57a8348aacd3a6b67b25c43023dea01f578fa92c979c447116f9c849244f37c1",
+          "query": "0475f1dcd32152cd584f82a730b72b028c007592b30ae5c5dd04e400c5e0aa29",
+          "oracle": "66a97529cd90caa97b5588eb0f4a79b2d9235c51fda05f390895a81a2d52e2e3",
+          "bayes": "da907001d0eec0c54c93a1c831e64998789aa7a8bbe95bc9317b4ba493d54056",
+          "histories": "3064473724e67a7988867629b2513cefed04b7c398bb80f88ce08ebbf6c2ebf0"
+        },
+        "sampler_source_sha256": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "sampler_numpy_version": "2.2.6",
+        "reference_source": "results/2026-11-29-gdn-history-gradient/raw/alex_261129_history_gradient_185702_full_s185/test_reference.npz",
+        "comparison_rule": "Evaluate every checkpoint on this entire fixed cohort before plotting or computing paired comparisons. A seed alone is insufficient: preserve series count, sampler version, query positions, and hashes."
+      },
+      "adapt_eval": {
+        "test_seed": 93090003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 16,
+        "chunk_length": 2048,
+        "save_every_series": 256,
+        "save_every_seconds": 60
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Frozen Transformer context-length comparison on the canonical cohort; no training",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "transformer_nope"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          4096
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 32,
+        "microbatch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 80000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "seed": 93090003,
+        "series": 2048,
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full"
+        ],
+        "batch_size": 16
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "A100-80GB",
+        "cpu": 4,
+        "memory_mib": 24576,
+        "max_containers": 2,
+        "timeout_seconds": 1800,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "ef06117294aa4c4411f4f7a5d9d71ead07f51edb0f7acd96a5e35074eb970b31",
+        "forecast_eval_stream.py": "b7f26f73caa70c3afdd8dd44867070b7fb5cfcbe73a9708a5abf2c152c7d69f2",
+        "forecast_matched_baseline_eval.py": "d7ccd90884201fe56a7217b7faef21fc94147b65394cee48ee535a729329f37c"
+      },
+      "arm": "context4096",
+      "run_name": "alex_261201_transformer_context_eval_211737_l4096_s186",
+      "kind": "matched_baseline_evaluation",
+      "original_run_name": "alex_261125_ar_context_191454_l4096_transformer_nope_s186",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_ar_context_191454_l4096_transformer_nope_s186/state_step_2500.pt",
+      "checkpoint_sha256": "32ed7c885cbc4fe554be2eda849e7fa161c0af2fa56774458ea4f4b315d8a267",
+      "comparison_protocol": {
+        "protocol_id": "ar1_comparison_v1",
+        "purpose": "Fixed repeatedly inspected comparison/validation cohort; final confirmation must use a separate unopened cohort",
+        "series_seed": 93090003,
+        "series_count": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "data": {
+          "family": "ar1",
+          "bound": 0.95,
+          "noise_std": 0.5,
+          "initial_value": 0.0
+        },
+        "history_semantics": "Nested prefixes of the same series. At history t, forecast y[t+1] from y[0:t+1]. Full-history inference, no resets between query positions.",
+        "reference_array_sha256": {
+          "theta": "57a8348aacd3a6b67b25c43023dea01f578fa92c979c447116f9c849244f37c1",
+          "query": "0475f1dcd32152cd584f82a730b72b028c007592b30ae5c5dd04e400c5e0aa29",
+          "oracle": "66a97529cd90caa97b5588eb0f4a79b2d9235c51fda05f390895a81a2d52e2e3",
+          "bayes": "da907001d0eec0c54c93a1c831e64998789aa7a8bbe95bc9317b4ba493d54056",
+          "histories": "3064473724e67a7988867629b2513cefed04b7c398bb80f88ce08ebbf6c2ebf0"
+        },
+        "sampler_source_sha256": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "sampler_numpy_version": "2.2.6",
+        "reference_source": "results/2026-11-29-gdn-history-gradient/raw/alex_261129_history_gradient_185702_full_s185/test_reference.npz",
+        "comparison_rule": "Evaluate every checkpoint on this entire fixed cohort before plotting or computing paired comparisons. A seed alone is insufficient: preserve series count, sampler version, query positions, and hashes."
+      },
+      "adapt_eval": {
+        "test_seed": 93090003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 16,
+        "chunk_length": 2048,
+        "save_every_series": 256,
+        "save_every_seconds": 60
+      }
+    }
+  ],
+  "checkpoint_group_size": 3,
+  "workers": 2,
+  "approval": "User requested plotting existing results and reevaluating on the new controlled evaluation seed",
+  "launcher_sha256": "7d2a34373db5fc2262a6aa9ae353599fd7c9727bbad0a39acc0688bb1c1efe64"
+}

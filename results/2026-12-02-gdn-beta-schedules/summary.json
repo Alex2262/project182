@@ -1,0 +1,178 @@
+{
+  "histories": [
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384,
+    32768,
+    65536
+  ],
+  "mean_mse": {
+    "original": [
+      0.0005425005676104815,
+      0.0003538370282531052,
+      0.00038473261083801525,
+      0.0004015460332383426,
+      0.0003812919440316924,
+      0.00042066485893497285,
+      0.000419852171593955,
+      0.00041854718237034383
+    ],
+    "selected_inverse512": [
+      0.0005425005676104815,
+      0.00034771725290846326,
+      0.0003579237929012546,
+      0.0003591548331500739,
+      0.0003299596554111673,
+      0.0003582104780735507,
+      0.0003568596472648341,
+      0.00035986373264681646
+    ],
+    "selected_inverse1024": [
+      0.0005425005676104815,
+      0.0003538370282531052,
+      0.0003694350612641676,
+      0.00036868498641688327,
+      0.00033995396321670636,
+      0.0003681921434197731,
+      0.0003629052680281186,
+      0.00035784354468474766
+    ],
+    "all_inverse512": [
+      0.0005425005676104815,
+      0.0005292453600873968,
+      0.0011544786269427592,
+      0.0021259023143061456,
+      0.0038050906742853386,
+      0.007285235168707586,
+      0.015346521432763738,
+      0.023619186844766247
+    ],
+    "selected_constant_half": [
+      0.0005425005676104815,
+      0.00034790373986747105,
+      0.00036530319904117995,
+      0.0003776587961055919,
+      0.0003599919362636821,
+      0.0003994942512018607,
+      0.00039790979523054125,
+      0.00039439151049703225
+    ]
+  },
+  "relative_64k_improvement_by_seed": {
+    "original": {
+      "185": 0.0,
+      "186": 0.0,
+      "188": 0.0
+    },
+    "selected_inverse512": {
+      "185": 0.4261058622434266,
+      "186": 0.0,
+      "188": 0.0
+    },
+    "selected_inverse1024": {
+      "185": 0.44077463065303135,
+      "186": 0.0,
+      "188": 0.0
+    },
+    "all_inverse512": {
+      "185": -23.094815667652213,
+      "186": -72.46172804558338,
+      "188": -70.33068765459394
+    },
+    "selected_constant_half": {
+      "185": 0.1753965290067141,
+      "186": 0.0,
+      "188": 0.0
+    }
+  },
+  "selected_heads": {
+    "185": [
+      "L3H3"
+    ],
+    "186": [],
+    "188": []
+  },
+  "transformer_mean_mse": [
+    0.0005170950152762091,
+    0.0002646670762633103,
+    0.0001719580400858425,
+    0.00010478186479533374,
+    6.36373856168837e-05,
+    5.1777769422286134e-05,
+    4.479467649330513e-05,
+    4.5586363966702446e-05
+  ],
+  "bayes_mse": [
+    0.00048084032338955766,
+    0.00022693822829620119,
+    0.00013498030229147645,
+    6.263886203157269e-05,
+    2.6257054572129252e-05,
+    1.3266406156434341e-05,
+    7.508271031435394e-06,
+    3.8140679548839755e-06
+  ],
+  "baseline_reproduction": [
+    {
+      "seed": 185,
+      "source": "results/2026-11-29-gdn-history-gradient/raw/alex_261129_history_gradient_185702_full_s185",
+      "prediction_rms_difference": 0.0,
+      "max_abs_difference": 0.0,
+      "old_mse_64k": 0.0004131610587183316,
+      "new_mse_64k": 0.0004131610587183324
+    },
+    {
+      "seed": 186,
+      "source": "results/2026-11-29-gdn-history-gradient/raw/alex_261129_history_gradient_185702_full_s186",
+      "prediction_rms_difference": 0.0008518625938536469,
+      "max_abs_difference": 0.007445573806762695,
+      "old_mse_64k": 0.00037723479766675085,
+      "new_mse_64k": 0.0003790676207803134
+    },
+    {
+      "seed": 188,
+      "source": "results/2026-11-29-gdn-history-gradient/raw/alex_261129_history_gradient_185702_full_s188",
+      "prediction_rms_difference": 0.0,
+      "max_abs_difference": 0.0,
+      "old_mse_64k": 0.00046341286761238527,
+      "new_mse_64k": 0.0004634128676123856
+    }
+  ],
+  "transformer_sources": [
+    {
+      "seed": 185,
+      "path": "results/2026-11-30-fixed-cohort-comparison/raw/alex_261130_fixed_comparison_154156_transformer_nope_l512_s185"
+    },
+    {
+      "seed": 186,
+      "path": "results/2026-11-30-fixed-cohort-comparison/raw/alex_261130_fixed_comparison_154156_transformer_nope_l512_s186"
+    },
+    {
+      "seed": 187,
+      "path": "results/2026-11-30-fixed-cohort-comparison/raw/alex_261130_fixed_comparison_154156_transformer_nope_l512_s187"
+    }
+  ],
+  "worker_seconds": 429.424219564,
+  "selection_protocol": {
+    "seed": 93091003,
+    "series": 32,
+    "history": 8192,
+    "write_positions": [
+      1024,
+      2048,
+      3072
+    ],
+    "threshold_steps": 1024,
+    "selection": "Median alpha-only norm half-life across series and write positions strictly exceeds 1024; no forecast errors used; right-censored half-lives treated as lower bounds"
+  },
+  "limitations": [
+    "Repeatedly inspected validation cohort; not fresh confirmation.",
+    "Three trained GDN seeds; shading is seed range, not a confidence interval.",
+    "Half-life criterion is a preregistered operational replication, not verified teammate implementation.",
+    "Interventions preserve model parameters and alpha rule, but downstream activations can change.",
+    "Baseline predictions can differ slightly from historical evaluations because of batching, chunk boundaries, and hardware."
+  ]
+}
