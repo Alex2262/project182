@@ -1,0 +1,228 @@
+{
+  "status": "finished",
+  "run_name": "alex_261126_gdn_final_head_171908_l512_s186",
+  "config": {
+    "protocol_version": 2,
+    "purpose": "Frozen final hidden affine forecast head; short and long fitting histories; independent series splits",
+    "model": {
+      "implementation": "reference",
+      "layers": 4,
+      "width": 256,
+      "heads": 4,
+      "key_dim": 64,
+      "expand_v": 2.0,
+      "intermediate_size": 768,
+      "chunk_size": 64,
+      "dtype": "float32",
+      "precision": "bfloat16",
+      "family": "gated_deltanet"
+    },
+    "data": {
+      "family": "ar1",
+      "bound": 0.95,
+      "noise_std": 0.5,
+      "initial_value": 0.0
+    },
+    "training": {
+      "data_seed": 410000000,
+      "lengths": [
+        512
+      ],
+      "tokens_per_step": 131072,
+      "steps": 2500,
+      "optimizer": "Adam",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "schedule": "warmup_cosine",
+      "grad_clip": 1.0,
+      "checkpoint_steps": [
+        625,
+        1250,
+        1875,
+        2500
+      ],
+      "log_every": 25,
+      "reset_every": 0,
+      "seed": 186,
+      "learning_rate": 0.0001,
+      "min_learning_rate": 1e-05,
+      "effective_data_seed": 410400000,
+      "total_training_tokens": 327680000,
+      "batch_size": 256,
+      "microbatch_size": 64,
+      "gradient_accumulation_steps": 4,
+      "warmup_positions": 8192000,
+      "sampler": "fixed_blocks_256_v1",
+      "series_per_run": 640000,
+      "expected_training_data_sha256": "169560a5c219daff3a35f8a889e565970f02c8b5a0ccbcaaf04ad79f28b99446"
+    },
+    "evaluation": {
+      "origins": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384
+      ],
+      "policies": [
+        "full",
+        "window512"
+      ],
+      "window": 512,
+      "seed": 920000000,
+      "series": 512,
+      "confirmation_set_opened": false,
+      "precision_audit_seed": 185,
+      "precision_audit_origins": [
+        2048,
+        16384
+      ],
+      "precision_audit_series": 4,
+      "during_training_every": 125,
+      "precision_audit_arm": "lr1e4",
+      "batch_size": 8,
+      "precision_audit_enabled": false
+    },
+    "modal": {
+      "profile": "alexander-tian",
+      "gpu": "H100",
+      "cpu": 4,
+      "memory_mib": 16384,
+      "max_containers": 10,
+      "timeout_seconds": 2700,
+      "train_soft_limit_seconds": 2160,
+      "work_soft_limit_seconds": 2600,
+      "retries": 0
+    },
+    "wandb": {
+      "entity": "alexander-tian-ucb",
+      "project": "project182",
+      "username": "alexander-tian"
+    },
+    "source_sha256": {
+      "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+      "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+      "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+      "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+      "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+      "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+      "forecast_final_head.py": "63d920bfa8d27b539b9a46f8855fc03d98cfbda7b4b605c923570f2ffd1c7290"
+    },
+    "arm": "b256_lr0.0001",
+    "run_name": "alex_261126_gdn_final_head_171908_l512_s186",
+    "kind": "final_head_refit",
+    "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186/state_step_2500.pt",
+    "checkpoint_sha256": "c2718b702ba7e0bdedb6ee9007d4322372a1849389f2a5411f07c73484c90578",
+    "original_run_name": "alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186",
+    "probe": {
+      "data_seed": 93030003,
+      "fit_series": 4096,
+      "tune_series": 1024,
+      "test_series": 2048,
+      "histories": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536
+      ],
+      "fit_histories": [
+        512,
+        4096,
+        65536
+      ],
+      "fit_subsets": [
+        1024,
+        2048,
+        4096
+      ],
+      "batch_size": 16,
+      "chunk_length": 4096,
+      "soft_limit_seconds": 2600,
+      "penalties": [
+        0.0,
+        1e-08,
+        1e-07,
+        1e-06,
+        1e-05,
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0,
+        10.0
+      ],
+      "controls": [
+        "native",
+        "bayes",
+        "affine_native_calibration"
+      ],
+      "target": "bayesian_forecast",
+      "features": "exact_256d_native_output_input",
+      "bootstrap_seed": 93030004,
+      "bootstrap_replicates": 2000
+    }
+  },
+  "parameter_sha256_before": "1597826d3a54b6dc06340ee9a69f437ffc2f023d004a53c859a0cb7a3fabfe4a",
+  "completed_series": 7168,
+  "elapsed_seconds": 433.149470167,
+  "native_reproduction_max_abs": 7.080531645442534e-07,
+  "parameter_sha256_after": "1597826d3a54b6dc06340ee9a69f437ffc2f023d004a53c859a0cb7a3fabfe4a",
+  "streaming_checks": [
+    {
+      "history": 512,
+      "max_abs_difference": 0.0,
+      "difference_mse": 0.0
+    },
+    {
+      "history": 1024,
+      "max_abs_difference": 0.0,
+      "difference_mse": 0.0
+    },
+    {
+      "history": 2048,
+      "max_abs_difference": 0.0,
+      "difference_mse": 0.0
+    },
+    {
+      "history": 4096,
+      "max_abs_difference": 0.0,
+      "difference_mse": 0.0
+    },
+    {
+      "history": 8192,
+      "max_abs_difference": 0.0,
+      "difference_mse": 0.0
+    },
+    {
+      "history": 16384,
+      "max_abs_difference": 0.0,
+      "difference_mse": 0.0
+    },
+    {
+      "history": 32768,
+      "max_abs_difference": 0.0,
+      "difference_mse": 0.0
+    },
+    {
+      "history": 65536,
+      "max_abs_difference": 0.0,
+      "difference_mse": 0.0
+    }
+  ],
+  "cohort_sha256": "10709e5dce4c16f9b24a904fceab7b3a82b986182f7a6fbc9aaf4f75cf6d5867",
+  "completed_fit_histories": [
+    512,
+    4096,
+    65536
+  ],
+  "number_of_fits": 18
+}

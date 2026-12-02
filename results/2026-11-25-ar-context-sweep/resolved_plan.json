@@ -1,0 +1,1513 @@
+{
+  "batch_name": "alex_261125_ar_context_191454",
+  "configs": [
+    {
+      "protocol_version": 3,
+      "purpose": "AR(1) fixed-context sweep with identical total positions, positions per step, steps, and LR schedule",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "transformer_nope"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          1024
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 128,
+        "microbatch_size": 32,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 320000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 12,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0,
+        "budget_usd": 40
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_context_train.py": "a9b1dbb93acea0ebd78e92b3a2f65534ead9a67b3a3ec361f568777679d2e3cf"
+      },
+      "arm": "context1024",
+      "run_name": "alex_261125_ar_context_191454_l1024_transformer_nope_s185",
+      "kind": "training"
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "AR(1) fixed-context sweep with identical total positions, positions per step, steps, and LR schedule",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "transformer_nope"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          1024
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 128,
+        "microbatch_size": 32,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 320000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 12,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0,
+        "budget_usd": 40
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_context_train.py": "a9b1dbb93acea0ebd78e92b3a2f65534ead9a67b3a3ec361f568777679d2e3cf"
+      },
+      "arm": "context1024",
+      "run_name": "alex_261125_ar_context_191454_l1024_transformer_nope_s186",
+      "kind": "training"
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "AR(1) fixed-context sweep with identical total positions, positions per step, steps, and LR schedule",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          1024
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 128,
+        "microbatch_size": 32,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 320000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 12,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0,
+        "budget_usd": 40
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_context_train.py": "a9b1dbb93acea0ebd78e92b3a2f65534ead9a67b3a3ec361f568777679d2e3cf"
+      },
+      "arm": "context1024",
+      "run_name": "alex_261125_ar_context_191454_l1024_gated_deltanet_s185",
+      "kind": "training"
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "AR(1) fixed-context sweep with identical total positions, positions per step, steps, and LR schedule",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          1024
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 128,
+        "microbatch_size": 32,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 320000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 12,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0,
+        "budget_usd": 40
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_context_train.py": "a9b1dbb93acea0ebd78e92b3a2f65534ead9a67b3a3ec361f568777679d2e3cf"
+      },
+      "arm": "context1024",
+      "run_name": "alex_261125_ar_context_191454_l1024_gated_deltanet_s186",
+      "kind": "training"
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "AR(1) fixed-context sweep with identical total positions, positions per step, steps, and LR schedule",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "transformer_nope"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          2048
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 64,
+        "microbatch_size": 16,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 160000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 12,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0,
+        "budget_usd": 40
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_context_train.py": "a9b1dbb93acea0ebd78e92b3a2f65534ead9a67b3a3ec361f568777679d2e3cf"
+      },
+      "arm": "context2048",
+      "run_name": "alex_261125_ar_context_191454_l2048_transformer_nope_s185",
+      "kind": "training"
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "AR(1) fixed-context sweep with identical total positions, positions per step, steps, and LR schedule",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "transformer_nope"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          2048
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 64,
+        "microbatch_size": 16,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 160000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 12,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0,
+        "budget_usd": 40
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_context_train.py": "a9b1dbb93acea0ebd78e92b3a2f65534ead9a67b3a3ec361f568777679d2e3cf"
+      },
+      "arm": "context2048",
+      "run_name": "alex_261125_ar_context_191454_l2048_transformer_nope_s186",
+      "kind": "training"
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "AR(1) fixed-context sweep with identical total positions, positions per step, steps, and LR schedule",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          2048
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 64,
+        "microbatch_size": 16,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 160000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 12,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0,
+        "budget_usd": 40
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_context_train.py": "a9b1dbb93acea0ebd78e92b3a2f65534ead9a67b3a3ec361f568777679d2e3cf"
+      },
+      "arm": "context2048",
+      "run_name": "alex_261125_ar_context_191454_l2048_gated_deltanet_s185",
+      "kind": "training"
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "AR(1) fixed-context sweep with identical total positions, positions per step, steps, and LR schedule",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          2048
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 64,
+        "microbatch_size": 16,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 160000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 12,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0,
+        "budget_usd": 40
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_context_train.py": "a9b1dbb93acea0ebd78e92b3a2f65534ead9a67b3a3ec361f568777679d2e3cf"
+      },
+      "arm": "context2048",
+      "run_name": "alex_261125_ar_context_191454_l2048_gated_deltanet_s186",
+      "kind": "training"
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "AR(1) fixed-context sweep with identical total positions, positions per step, steps, and LR schedule",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "transformer_nope"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          4096
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 32,
+        "microbatch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 80000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 12,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0,
+        "budget_usd": 40
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_context_train.py": "a9b1dbb93acea0ebd78e92b3a2f65534ead9a67b3a3ec361f568777679d2e3cf"
+      },
+      "arm": "context4096",
+      "run_name": "alex_261125_ar_context_191454_l4096_transformer_nope_s185",
+      "kind": "training"
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "AR(1) fixed-context sweep with identical total positions, positions per step, steps, and LR schedule",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "transformer_nope"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          4096
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 32,
+        "microbatch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 80000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 12,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0,
+        "budget_usd": 40
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_context_train.py": "a9b1dbb93acea0ebd78e92b3a2f65534ead9a67b3a3ec361f568777679d2e3cf"
+      },
+      "arm": "context4096",
+      "run_name": "alex_261125_ar_context_191454_l4096_transformer_nope_s186",
+      "kind": "training"
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "AR(1) fixed-context sweep with identical total positions, positions per step, steps, and LR schedule",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          4096
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 32,
+        "microbatch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 80000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 12,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0,
+        "budget_usd": 40
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_context_train.py": "a9b1dbb93acea0ebd78e92b3a2f65534ead9a67b3a3ec361f568777679d2e3cf"
+      },
+      "arm": "context4096",
+      "run_name": "alex_261125_ar_context_191454_l4096_gated_deltanet_s185",
+      "kind": "training"
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "AR(1) fixed-context sweep with identical total positions, positions per step, steps, and LR schedule",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          4096
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 32,
+        "microbatch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 80000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 12,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0,
+        "budget_usd": 40
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_context_train.py": "a9b1dbb93acea0ebd78e92b3a2f65534ead9a67b3a3ec361f568777679d2e3cf"
+      },
+      "arm": "context4096",
+      "run_name": "alex_261125_ar_context_191454_l4096_gated_deltanet_s186",
+      "kind": "training"
+    }
+  ],
+  "budget_usd": 40,
+  "workers": 12,
+  "concurrent_workers": 12,
+  "max_worker_seconds": 2700,
+  "estimated_max_compute_usd": 38.419846080000006,
+  "cost_basis": "Historical project rate estimate for H100 plus CPU and RAM; excludes storage; provider billing applies",
+  "comparison": "Existing fixed-512 baseline; fewer independent training series at longer context",
+  "launcher_sha256": "6cd9101b220cf87d6f55192908664b4f211fb21d6e62b40ea0a8dd8d7ab07a7c"
+}

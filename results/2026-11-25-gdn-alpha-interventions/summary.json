@@ -1,0 +1,86 @@
+{
+  "status": "finished",
+  "batch": "alex_261125_gdn_alpha_235535",
+  "checkpoints": 8,
+  "variants_per_checkpoint": 9,
+  "seeds": [
+    185,
+    186
+  ],
+  "origins": [
+    512,
+    2048,
+    8192,
+    16384,
+    65536
+  ],
+  "series": 512,
+  "beta_rule_unchanged": true,
+  "all_parameters_restored": true,
+  "max_endpoint_difference": 0.0,
+  "total_worker_seconds": 1967.7709894529999,
+  "selected": [
+    {
+      "train_context": 512,
+      "selected_variant": "baseline",
+      "selection": "Minimum mean 64k MSE on the current validation cohort, including unchanged control",
+      "baseline_mse_64k": 0.0003929664759691631,
+      "selected_mse_64k": 0.0003929664759691631,
+      "selected_ratio_64k": 1.0,
+      "baseline_mse_512": 0.000687190149046831,
+      "selected_mse_512": 0.000687190149046831,
+      "seed_64k_ratios": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "train_context": 1024,
+      "selected_variant": "layer2_c0.5",
+      "selection": "Minimum mean 64k MSE on the current validation cohort, including unchanged control",
+      "baseline_mse_64k": 0.00026561490403694633,
+      "selected_mse_64k": 0.00025693198804171226,
+      "selected_ratio_64k": 0.9673101325894488,
+      "baseline_mse_512": 0.000663908248442912,
+      "selected_mse_512": 0.0006804405217250974,
+      "seed_64k_ratios": [
+        0.9323113279165686,
+        1.0108224572755438
+      ]
+    },
+    {
+      "train_context": 2048,
+      "selected_variant": "layer2_c0.5",
+      "selection": "Minimum mean 64k MSE on the current validation cohort, including unchanged control",
+      "baseline_mse_64k": 0.00026044115697128453,
+      "selected_mse_64k": 0.00022633241684821723,
+      "selected_ratio_64k": 0.8690347542618695,
+      "baseline_mse_512": 0.0007060984120678632,
+      "selected_mse_512": 0.0007348866495514687,
+      "seed_64k_ratios": [
+        0.8064610141924234,
+        0.9882244718622124
+      ]
+    },
+    {
+      "train_context": 4096,
+      "selected_variant": "baseline",
+      "selection": "Minimum mean 64k MSE on the current validation cohort, including unchanged control",
+      "baseline_mse_64k": 0.00012793587440061596,
+      "selected_mse_64k": 0.00012793587440061596,
+      "selected_ratio_64k": 1.0,
+      "baseline_mse_512": 0.000701458791084401,
+      "selected_mse_512": 0.000701458791084401,
+      "seed_64k_ratios": [
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "caveats": [
+    "Exploratory selection on repeatedly inspected validation series; no independent confirmation cohort.",
+    "Each intervention scales alpha at every position in all four heads of one layer; downstream hidden states and gate activations may change.",
+    "Alpha changes both decay of the existing state and the effective error used for associative updating; no claim that memory lifetime alone explains effects.",
+    "Training contexts have equal tokens and optimizer steps but different independent sequence batch sizes."
+  ]
+}

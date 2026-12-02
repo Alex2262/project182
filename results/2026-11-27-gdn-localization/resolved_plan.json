@@ -1,0 +1,4232 @@
+{
+  "batch_name": "alex_261127_gdn_localization_211421",
+  "configs": [
+    {
+      "protocol_version": 2,
+      "purpose": "Layer and key-update localization",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "5791f1b914df6b62defd024aa086a23d221d7ae465ec38933c280ea1895a61e7"
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 24,
+        "timeout_seconds": 1800,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "c739dd8bf86b2c278626eeef586ade15616ce45efe4788433088315571390a42",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002"
+      },
+      "arm": "all_keys",
+      "run_name": "alex_261127_gdn_localization_211421_all_keys_s185",
+      "kind": "component_adaptation",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185/state_step_2500.pt",
+      "checkpoint_sha256": "15f3ce3cfcdf0ba849f8f2061cda83672a2a8059f90c5ec404befce5690a6852",
+      "original_run_name": "alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 8192,
+        "batch_size": 16,
+        "microbatch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "steps": 250,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 32768000,
+        "optimizer": "Adam",
+        "fresh_optimizer": true,
+        "learning_rate": 3e-05,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "warmup_cosine",
+        "warmup_positions": 1310720,
+        "checkpoint_steps": [
+          25,
+          50,
+          100,
+          250
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 250
+      },
+      "condition": "all_keys"
+    },
+    {
+      "protocol_version": 2,
+      "purpose": "Layer and key-update localization",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "5791f1b914df6b62defd024aa086a23d221d7ae465ec38933c280ea1895a61e7"
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 24,
+        "timeout_seconds": 1800,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "c739dd8bf86b2c278626eeef586ade15616ce45efe4788433088315571390a42",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002"
+      },
+      "arm": "last_block",
+      "run_name": "alex_261127_gdn_localization_211421_last_block_s185",
+      "kind": "component_adaptation",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185/state_step_2500.pt",
+      "checkpoint_sha256": "15f3ce3cfcdf0ba849f8f2061cda83672a2a8059f90c5ec404befce5690a6852",
+      "original_run_name": "alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 8192,
+        "batch_size": 16,
+        "microbatch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "steps": 250,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 32768000,
+        "optimizer": "Adam",
+        "fresh_optimizer": true,
+        "learning_rate": 3e-05,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "warmup_cosine",
+        "warmup_positions": 1310720,
+        "checkpoint_steps": [
+          25,
+          50,
+          100,
+          250
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 250
+      },
+      "condition": "last_block"
+    },
+    {
+      "protocol_version": 2,
+      "purpose": "Layer and key-update localization",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "5791f1b914df6b62defd024aa086a23d221d7ae465ec38933c280ea1895a61e7"
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 24,
+        "timeout_seconds": 1800,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "c739dd8bf86b2c278626eeef586ade15616ce45efe4788433088315571390a42",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002"
+      },
+      "arm": "all_blocks",
+      "run_name": "alex_261127_gdn_localization_211421_all_blocks_s185",
+      "kind": "component_adaptation",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185/state_step_2500.pt",
+      "checkpoint_sha256": "15f3ce3cfcdf0ba849f8f2061cda83672a2a8059f90c5ec404befce5690a6852",
+      "original_run_name": "alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 8192,
+        "batch_size": 16,
+        "microbatch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "steps": 250,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 32768000,
+        "optimizer": "Adam",
+        "fresh_optimizer": true,
+        "learning_rate": 3e-05,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "warmup_cosine",
+        "warmup_positions": 1310720,
+        "checkpoint_steps": [
+          25,
+          50,
+          100,
+          250
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 250
+      },
+      "condition": "all_blocks"
+    },
+    {
+      "protocol_version": 2,
+      "purpose": "Layer and key-update localization",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "5791f1b914df6b62defd024aa086a23d221d7ae465ec38933c280ea1895a61e7"
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 24,
+        "timeout_seconds": 1800,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "c739dd8bf86b2c278626eeef586ade15616ce45efe4788433088315571390a42",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002"
+      },
+      "arm": "all_keys_alpha",
+      "run_name": "alex_261127_gdn_localization_211421_all_keys_alpha_s185",
+      "kind": "component_adaptation",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185/state_step_2500.pt",
+      "checkpoint_sha256": "15f3ce3cfcdf0ba849f8f2061cda83672a2a8059f90c5ec404befce5690a6852",
+      "original_run_name": "alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 8192,
+        "batch_size": 16,
+        "microbatch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "steps": 250,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 32768000,
+        "optimizer": "Adam",
+        "fresh_optimizer": true,
+        "learning_rate": 3e-05,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "warmup_cosine",
+        "warmup_positions": 1310720,
+        "checkpoint_steps": [
+          25,
+          50,
+          100,
+          250
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 250
+      },
+      "condition": "all_keys_alpha"
+    },
+    {
+      "protocol_version": 2,
+      "purpose": "Layer and key-update localization",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "5791f1b914df6b62defd024aa086a23d221d7ae465ec38933c280ea1895a61e7"
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 24,
+        "timeout_seconds": 1800,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "c739dd8bf86b2c278626eeef586ade15616ce45efe4788433088315571390a42",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002"
+      },
+      "arm": "all_keys_beta",
+      "run_name": "alex_261127_gdn_localization_211421_all_keys_beta_s185",
+      "kind": "component_adaptation",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185/state_step_2500.pt",
+      "checkpoint_sha256": "15f3ce3cfcdf0ba849f8f2061cda83672a2a8059f90c5ec404befce5690a6852",
+      "original_run_name": "alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 8192,
+        "batch_size": 16,
+        "microbatch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "steps": 250,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 32768000,
+        "optimizer": "Adam",
+        "fresh_optimizer": true,
+        "learning_rate": 3e-05,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "warmup_cosine",
+        "warmup_positions": 1310720,
+        "checkpoint_steps": [
+          25,
+          50,
+          100,
+          250
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 250
+      },
+      "condition": "all_keys_beta"
+    },
+    {
+      "protocol_version": 2,
+      "purpose": "Layer and key-update localization",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "5791f1b914df6b62defd024aa086a23d221d7ae465ec38933c280ea1895a61e7"
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 24,
+        "timeout_seconds": 1800,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "c739dd8bf86b2c278626eeef586ade15616ce45efe4788433088315571390a42",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002"
+      },
+      "arm": "all_keys_conv",
+      "run_name": "alex_261127_gdn_localization_211421_all_keys_conv_s185",
+      "kind": "component_adaptation",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185/state_step_2500.pt",
+      "checkpoint_sha256": "15f3ce3cfcdf0ba849f8f2061cda83672a2a8059f90c5ec404befce5690a6852",
+      "original_run_name": "alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 8192,
+        "batch_size": 16,
+        "microbatch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "steps": 250,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 32768000,
+        "optimizer": "Adam",
+        "fresh_optimizer": true,
+        "learning_rate": 3e-05,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "warmup_cosine",
+        "warmup_positions": 1310720,
+        "checkpoint_steps": [
+          25,
+          50,
+          100,
+          250
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 250
+      },
+      "condition": "all_keys_conv"
+    },
+    {
+      "protocol_version": 2,
+      "purpose": "Layer and key-update localization",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "169560a5c219daff3a35f8a889e565970f02c8b5a0ccbcaaf04ad79f28b99446"
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 24,
+        "timeout_seconds": 1800,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "c739dd8bf86b2c278626eeef586ade15616ce45efe4788433088315571390a42",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002"
+      },
+      "arm": "all_keys",
+      "run_name": "alex_261127_gdn_localization_211421_all_keys_s186",
+      "kind": "component_adaptation",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186/state_step_2500.pt",
+      "checkpoint_sha256": "c2718b702ba7e0bdedb6ee9007d4322372a1849389f2a5411f07c73484c90578",
+      "original_run_name": "alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 8192,
+        "batch_size": 16,
+        "microbatch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "steps": 250,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 32768000,
+        "optimizer": "Adam",
+        "fresh_optimizer": true,
+        "learning_rate": 3e-05,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "warmup_cosine",
+        "warmup_positions": 1310720,
+        "checkpoint_steps": [
+          25,
+          50,
+          100,
+          250
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 250
+      },
+      "condition": "all_keys"
+    },
+    {
+      "protocol_version": 2,
+      "purpose": "Layer and key-update localization",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "169560a5c219daff3a35f8a889e565970f02c8b5a0ccbcaaf04ad79f28b99446"
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 24,
+        "timeout_seconds": 1800,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "c739dd8bf86b2c278626eeef586ade15616ce45efe4788433088315571390a42",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002"
+      },
+      "arm": "last_block",
+      "run_name": "alex_261127_gdn_localization_211421_last_block_s186",
+      "kind": "component_adaptation",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186/state_step_2500.pt",
+      "checkpoint_sha256": "c2718b702ba7e0bdedb6ee9007d4322372a1849389f2a5411f07c73484c90578",
+      "original_run_name": "alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 8192,
+        "batch_size": 16,
+        "microbatch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "steps": 250,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 32768000,
+        "optimizer": "Adam",
+        "fresh_optimizer": true,
+        "learning_rate": 3e-05,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "warmup_cosine",
+        "warmup_positions": 1310720,
+        "checkpoint_steps": [
+          25,
+          50,
+          100,
+          250
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 250
+      },
+      "condition": "last_block"
+    },
+    {
+      "protocol_version": 2,
+      "purpose": "Layer and key-update localization",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "169560a5c219daff3a35f8a889e565970f02c8b5a0ccbcaaf04ad79f28b99446"
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 24,
+        "timeout_seconds": 1800,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "c739dd8bf86b2c278626eeef586ade15616ce45efe4788433088315571390a42",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002"
+      },
+      "arm": "all_blocks",
+      "run_name": "alex_261127_gdn_localization_211421_all_blocks_s186",
+      "kind": "component_adaptation",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186/state_step_2500.pt",
+      "checkpoint_sha256": "c2718b702ba7e0bdedb6ee9007d4322372a1849389f2a5411f07c73484c90578",
+      "original_run_name": "alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 8192,
+        "batch_size": 16,
+        "microbatch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "steps": 250,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 32768000,
+        "optimizer": "Adam",
+        "fresh_optimizer": true,
+        "learning_rate": 3e-05,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "warmup_cosine",
+        "warmup_positions": 1310720,
+        "checkpoint_steps": [
+          25,
+          50,
+          100,
+          250
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 250
+      },
+      "condition": "all_blocks"
+    },
+    {
+      "protocol_version": 2,
+      "purpose": "Layer and key-update localization",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "169560a5c219daff3a35f8a889e565970f02c8b5a0ccbcaaf04ad79f28b99446"
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 24,
+        "timeout_seconds": 1800,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "c739dd8bf86b2c278626eeef586ade15616ce45efe4788433088315571390a42",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002"
+      },
+      "arm": "all_keys_alpha",
+      "run_name": "alex_261127_gdn_localization_211421_all_keys_alpha_s186",
+      "kind": "component_adaptation",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186/state_step_2500.pt",
+      "checkpoint_sha256": "c2718b702ba7e0bdedb6ee9007d4322372a1849389f2a5411f07c73484c90578",
+      "original_run_name": "alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 8192,
+        "batch_size": 16,
+        "microbatch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "steps": 250,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 32768000,
+        "optimizer": "Adam",
+        "fresh_optimizer": true,
+        "learning_rate": 3e-05,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "warmup_cosine",
+        "warmup_positions": 1310720,
+        "checkpoint_steps": [
+          25,
+          50,
+          100,
+          250
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 250
+      },
+      "condition": "all_keys_alpha"
+    },
+    {
+      "protocol_version": 2,
+      "purpose": "Layer and key-update localization",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "169560a5c219daff3a35f8a889e565970f02c8b5a0ccbcaaf04ad79f28b99446"
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 24,
+        "timeout_seconds": 1800,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "c739dd8bf86b2c278626eeef586ade15616ce45efe4788433088315571390a42",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002"
+      },
+      "arm": "all_keys_beta",
+      "run_name": "alex_261127_gdn_localization_211421_all_keys_beta_s186",
+      "kind": "component_adaptation",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186/state_step_2500.pt",
+      "checkpoint_sha256": "c2718b702ba7e0bdedb6ee9007d4322372a1849389f2a5411f07c73484c90578",
+      "original_run_name": "alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 8192,
+        "batch_size": 16,
+        "microbatch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "steps": 250,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 32768000,
+        "optimizer": "Adam",
+        "fresh_optimizer": true,
+        "learning_rate": 3e-05,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "warmup_cosine",
+        "warmup_positions": 1310720,
+        "checkpoint_steps": [
+          25,
+          50,
+          100,
+          250
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 250
+      },
+      "condition": "all_keys_beta"
+    },
+    {
+      "protocol_version": 2,
+      "purpose": "Layer and key-update localization",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "169560a5c219daff3a35f8a889e565970f02c8b5a0ccbcaaf04ad79f28b99446"
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 24,
+        "timeout_seconds": 1800,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "c739dd8bf86b2c278626eeef586ade15616ce45efe4788433088315571390a42",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002"
+      },
+      "arm": "all_keys_conv",
+      "run_name": "alex_261127_gdn_localization_211421_all_keys_conv_s186",
+      "kind": "component_adaptation",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186/state_step_2500.pt",
+      "checkpoint_sha256": "c2718b702ba7e0bdedb6ee9007d4322372a1849389f2a5411f07c73484c90578",
+      "original_run_name": "alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 8192,
+        "batch_size": 16,
+        "microbatch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "steps": 250,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 32768000,
+        "optimizer": "Adam",
+        "fresh_optimizer": true,
+        "learning_rate": 3e-05,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "warmup_cosine",
+        "warmup_positions": 1310720,
+        "checkpoint_steps": [
+          25,
+          50,
+          100,
+          250
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 250
+      },
+      "condition": "all_keys_conv"
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Layer and key-update localization",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 188,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410600000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 24,
+        "timeout_seconds": 1800,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "c739dd8bf86b2c278626eeef586ade15616ce45efe4788433088315571390a42",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002"
+      },
+      "arm": "all_keys",
+      "run_name": "alex_261127_gdn_localization_211421_all_keys_s188",
+      "kind": "component_adaptation",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261126_gdn_endpoint_seeds_152610_l512_gated_deltanet_s188/state_step_2500.pt",
+      "checkpoint_sha256": "72ad4947ba5a1d9c133a350fe6fd6a8578c621f32a2502f2caa09ae7971d5ca7",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 8192,
+        "batch_size": 16,
+        "microbatch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "steps": 250,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 32768000,
+        "optimizer": "Adam",
+        "fresh_optimizer": true,
+        "learning_rate": 3e-05,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "warmup_cosine",
+        "warmup_positions": 1310720,
+        "checkpoint_steps": [
+          25,
+          50,
+          100,
+          250
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 250
+      },
+      "condition": "all_keys"
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Layer and key-update localization",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 188,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410600000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 24,
+        "timeout_seconds": 1800,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "c739dd8bf86b2c278626eeef586ade15616ce45efe4788433088315571390a42",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002"
+      },
+      "arm": "last_block",
+      "run_name": "alex_261127_gdn_localization_211421_last_block_s188",
+      "kind": "component_adaptation",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261126_gdn_endpoint_seeds_152610_l512_gated_deltanet_s188/state_step_2500.pt",
+      "checkpoint_sha256": "72ad4947ba5a1d9c133a350fe6fd6a8578c621f32a2502f2caa09ae7971d5ca7",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 8192,
+        "batch_size": 16,
+        "microbatch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "steps": 250,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 32768000,
+        "optimizer": "Adam",
+        "fresh_optimizer": true,
+        "learning_rate": 3e-05,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "warmup_cosine",
+        "warmup_positions": 1310720,
+        "checkpoint_steps": [
+          25,
+          50,
+          100,
+          250
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 250
+      },
+      "condition": "last_block"
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Layer and key-update localization",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 188,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410600000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 24,
+        "timeout_seconds": 1800,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "c739dd8bf86b2c278626eeef586ade15616ce45efe4788433088315571390a42",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002"
+      },
+      "arm": "all_blocks",
+      "run_name": "alex_261127_gdn_localization_211421_all_blocks_s188",
+      "kind": "component_adaptation",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261126_gdn_endpoint_seeds_152610_l512_gated_deltanet_s188/state_step_2500.pt",
+      "checkpoint_sha256": "72ad4947ba5a1d9c133a350fe6fd6a8578c621f32a2502f2caa09ae7971d5ca7",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 8192,
+        "batch_size": 16,
+        "microbatch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "steps": 250,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 32768000,
+        "optimizer": "Adam",
+        "fresh_optimizer": true,
+        "learning_rate": 3e-05,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "warmup_cosine",
+        "warmup_positions": 1310720,
+        "checkpoint_steps": [
+          25,
+          50,
+          100,
+          250
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 250
+      },
+      "condition": "all_blocks"
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Layer and key-update localization",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 188,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410600000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 24,
+        "timeout_seconds": 1800,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "c739dd8bf86b2c278626eeef586ade15616ce45efe4788433088315571390a42",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002"
+      },
+      "arm": "all_keys_alpha",
+      "run_name": "alex_261127_gdn_localization_211421_all_keys_alpha_s188",
+      "kind": "component_adaptation",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261126_gdn_endpoint_seeds_152610_l512_gated_deltanet_s188/state_step_2500.pt",
+      "checkpoint_sha256": "72ad4947ba5a1d9c133a350fe6fd6a8578c621f32a2502f2caa09ae7971d5ca7",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 8192,
+        "batch_size": 16,
+        "microbatch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "steps": 250,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 32768000,
+        "optimizer": "Adam",
+        "fresh_optimizer": true,
+        "learning_rate": 3e-05,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "warmup_cosine",
+        "warmup_positions": 1310720,
+        "checkpoint_steps": [
+          25,
+          50,
+          100,
+          250
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 250
+      },
+      "condition": "all_keys_alpha"
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Layer and key-update localization",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 188,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410600000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 24,
+        "timeout_seconds": 1800,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "c739dd8bf86b2c278626eeef586ade15616ce45efe4788433088315571390a42",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002"
+      },
+      "arm": "all_keys_beta",
+      "run_name": "alex_261127_gdn_localization_211421_all_keys_beta_s188",
+      "kind": "component_adaptation",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261126_gdn_endpoint_seeds_152610_l512_gated_deltanet_s188/state_step_2500.pt",
+      "checkpoint_sha256": "72ad4947ba5a1d9c133a350fe6fd6a8578c621f32a2502f2caa09ae7971d5ca7",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 8192,
+        "batch_size": 16,
+        "microbatch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "steps": 250,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 32768000,
+        "optimizer": "Adam",
+        "fresh_optimizer": true,
+        "learning_rate": 3e-05,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "warmup_cosine",
+        "warmup_positions": 1310720,
+        "checkpoint_steps": [
+          25,
+          50,
+          100,
+          250
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 250
+      },
+      "condition": "all_keys_beta"
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Layer and key-update localization",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 188,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410600000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 24,
+        "timeout_seconds": 1800,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "c739dd8bf86b2c278626eeef586ade15616ce45efe4788433088315571390a42",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002"
+      },
+      "arm": "all_keys_conv",
+      "run_name": "alex_261127_gdn_localization_211421_all_keys_conv_s188",
+      "kind": "component_adaptation",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261126_gdn_endpoint_seeds_152610_l512_gated_deltanet_s188/state_step_2500.pt",
+      "checkpoint_sha256": "72ad4947ba5a1d9c133a350fe6fd6a8578c621f32a2502f2caa09ae7971d5ca7",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 8192,
+        "batch_size": 16,
+        "microbatch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "steps": 250,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 32768000,
+        "optimizer": "Adam",
+        "fresh_optimizer": true,
+        "learning_rate": 3e-05,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "warmup_cosine",
+        "warmup_positions": 1310720,
+        "checkpoint_steps": [
+          25,
+          50,
+          100,
+          250
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 250
+      },
+      "condition": "all_keys_conv"
+    },
+    {
+      "protocol_version": 2,
+      "purpose": "Continue existing optimizer at LR floor through total adaptation step 1000",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "5791f1b914df6b62defd024aa086a23d221d7ae465ec38933c280ea1895a61e7"
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 24,
+        "timeout_seconds": 1800,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "c739dd8bf86b2c278626eeef586ade15616ce45efe4788433088315571390a42",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002"
+      },
+      "arm": "key",
+      "run_name": "alex_261127_gdn_localization_211421_key_extended_s185",
+      "kind": "component_extension",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261126_gdn_projection_adapt_181450_key_s185/state_step_250.pt",
+      "checkpoint_sha256": "1432b7e20cf591e4e92f13ac2d3f89a55ebb0ffff960b4ea6fc0105dd03a2354",
+      "original_run_name": "alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 8192,
+        "batch_size": 16,
+        "microbatch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "steps": 1000,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 131072000,
+        "optimizer": "Adam",
+        "fresh_optimizer": false,
+        "learning_rate": 3e-06,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "constant",
+        "warmup_positions": 0,
+        "checkpoint_steps": [
+          500,
+          1000
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 1000
+      },
+      "condition": "key_extended",
+      "resume_adaptation_step": 250,
+      "resume_parent_run": "alex_261126_gdn_projection_adapt_181450_key_s185",
+      "resume_trainable_sha256": "3a295d1ce7b0cf6fd5bd16efa80a55aec0669e7bc4795e7d9d599c8cb353ad68",
+      "resume_frozen_sha256": "62df4929d1cccca6a33aad9b1be1a339c7c1c47c8e5035cf87182a1b3cbc9ed9",
+      "resume_training_data_sha256": "f37ad5139d314cf160d04227858b49f91acc212b002d7d7cb1a5dde8fb016764"
+    },
+    {
+      "protocol_version": 2,
+      "purpose": "Continue existing optimizer at LR floor through total adaptation step 1000",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "169560a5c219daff3a35f8a889e565970f02c8b5a0ccbcaaf04ad79f28b99446"
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 24,
+        "timeout_seconds": 1800,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "c739dd8bf86b2c278626eeef586ade15616ce45efe4788433088315571390a42",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002"
+      },
+      "arm": "key",
+      "run_name": "alex_261127_gdn_localization_211421_key_extended_s186",
+      "kind": "component_extension",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261126_gdn_projection_adapt_181450_key_s186/state_step_250.pt",
+      "checkpoint_sha256": "6b434fb24dba947d67a360dce8f6458c0a89f92d373629bc7fd6bb73b112102c",
+      "original_run_name": "alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 8192,
+        "batch_size": 16,
+        "microbatch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "steps": 1000,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 131072000,
+        "optimizer": "Adam",
+        "fresh_optimizer": false,
+        "learning_rate": 3e-06,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "constant",
+        "warmup_positions": 0,
+        "checkpoint_steps": [
+          500,
+          1000
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 1000
+      },
+      "condition": "key_extended",
+      "resume_adaptation_step": 250,
+      "resume_parent_run": "alex_261126_gdn_projection_adapt_181450_key_s186",
+      "resume_trainable_sha256": "553cee628c926ccbe332d8e0df844e2de9cc763ba65f350e8ae5be6d65064cb2",
+      "resume_frozen_sha256": "54b3ebf5fe89a0362604d7a0e001d2ab5bda646b7df69d0f521916467fbd99c3",
+      "resume_training_data_sha256": "f37ad5139d314cf160d04227858b49f91acc212b002d7d7cb1a5dde8fb016764"
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Continue existing optimizer at LR floor through total adaptation step 1000",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 188,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410600000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 24,
+        "timeout_seconds": 1800,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "c739dd8bf86b2c278626eeef586ade15616ce45efe4788433088315571390a42",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002"
+      },
+      "arm": "key",
+      "run_name": "alex_261127_gdn_localization_211421_key_extended_s188",
+      "kind": "component_extension",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261126_gdn_projection_adapt_181450_key_s188/state_step_250.pt",
+      "checkpoint_sha256": "010e9029a3db80b0e48e32aa20359b2944ca605332a122f5f529502d4bbb0563",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 8192,
+        "batch_size": 16,
+        "microbatch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "steps": 1000,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 131072000,
+        "optimizer": "Adam",
+        "fresh_optimizer": false,
+        "learning_rate": 3e-06,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "constant",
+        "warmup_positions": 0,
+        "checkpoint_steps": [
+          500,
+          1000
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 1000
+      },
+      "condition": "key_extended",
+      "resume_adaptation_step": 250,
+      "resume_parent_run": "alex_261126_gdn_projection_adapt_181450_key_s188",
+      "resume_trainable_sha256": "a30779f8ccfee66cb834939a7f9b319bd2568f40f2fb182a1aef1a261410cb44",
+      "resume_frozen_sha256": "af6d662f12c07c652e405b21de2a4db53027463a97f3f706971d284353f48f19",
+      "resume_training_data_sha256": "f37ad5139d314cf160d04227858b49f91acc212b002d7d7cb1a5dde8fb016764"
+    },
+    {
+      "protocol_version": 2,
+      "purpose": "Continue existing optimizer at LR floor through total adaptation step 1000",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "5791f1b914df6b62defd024aa086a23d221d7ae465ec38933c280ea1895a61e7"
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 24,
+        "timeout_seconds": 1800,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "c739dd8bf86b2c278626eeef586ade15616ce45efe4788433088315571390a42",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002"
+      },
+      "arm": "full",
+      "run_name": "alex_261127_gdn_localization_211421_full_extended_s185",
+      "kind": "component_extension",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261126_gdn_component_adapt_174704_full_s185/state_step_250.pt",
+      "checkpoint_sha256": "4f748b7d3ea5257357a2a8732de51c886ee55795cfd50d360bdc3492a46f2bd9",
+      "original_run_name": "alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 8192,
+        "batch_size": 16,
+        "microbatch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "steps": 1000,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 131072000,
+        "optimizer": "Adam",
+        "fresh_optimizer": false,
+        "learning_rate": 3e-06,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "constant",
+        "warmup_positions": 0,
+        "checkpoint_steps": [
+          500,
+          1000
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 1000
+      },
+      "condition": "full_extended",
+      "resume_adaptation_step": 250,
+      "resume_parent_run": "alex_261126_gdn_component_adapt_174704_full_s185",
+      "resume_trainable_sha256": "a59e66133f77e231959c819f88516ed56de9bd43d360280f0e6c289acd9b2de0",
+      "resume_frozen_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resume_training_data_sha256": "f37ad5139d314cf160d04227858b49f91acc212b002d7d7cb1a5dde8fb016764"
+    },
+    {
+      "protocol_version": 2,
+      "purpose": "Continue existing optimizer at LR floor through total adaptation step 1000",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "169560a5c219daff3a35f8a889e565970f02c8b5a0ccbcaaf04ad79f28b99446"
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 24,
+        "timeout_seconds": 1800,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "c739dd8bf86b2c278626eeef586ade15616ce45efe4788433088315571390a42",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002"
+      },
+      "arm": "full",
+      "run_name": "alex_261127_gdn_localization_211421_full_extended_s186",
+      "kind": "component_extension",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261126_gdn_component_adapt_174704_full_s186/state_step_250.pt",
+      "checkpoint_sha256": "96131a517a324014e14ee8989a48f73402e47e35b6c5645dcd25cf0abd2c1e9a",
+      "original_run_name": "alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 8192,
+        "batch_size": 16,
+        "microbatch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "steps": 1000,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 131072000,
+        "optimizer": "Adam",
+        "fresh_optimizer": false,
+        "learning_rate": 3e-06,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "constant",
+        "warmup_positions": 0,
+        "checkpoint_steps": [
+          500,
+          1000
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 1000
+      },
+      "condition": "full_extended",
+      "resume_adaptation_step": 250,
+      "resume_parent_run": "alex_261126_gdn_component_adapt_174704_full_s186",
+      "resume_trainable_sha256": "7af9a963674343fa55a3e65ccc760a0271fd7e8c6283ff5b21535944d6bdce9b",
+      "resume_frozen_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resume_training_data_sha256": "f37ad5139d314cf160d04227858b49f91acc212b002d7d7cb1a5dde8fb016764"
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Continue existing optimizer at LR floor through total adaptation step 1000",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 188,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410600000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 24,
+        "timeout_seconds": 1800,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 1740,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "c739dd8bf86b2c278626eeef586ade15616ce45efe4788433088315571390a42",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002"
+      },
+      "arm": "full",
+      "run_name": "alex_261127_gdn_localization_211421_full_extended_s188",
+      "kind": "component_extension",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261126_gdn_component_adapt_174704_full_s188/state_step_250.pt",
+      "checkpoint_sha256": "b28368f7aeaad563db34803daa1dca7d19bc06f466890bd7b7c06861c07a09b5",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 8192,
+        "batch_size": 16,
+        "microbatch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "steps": 1000,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 131072000,
+        "optimizer": "Adam",
+        "fresh_optimizer": false,
+        "learning_rate": 3e-06,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "constant",
+        "warmup_positions": 0,
+        "checkpoint_steps": [
+          500,
+          1000
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 1000
+      },
+      "condition": "full_extended",
+      "resume_adaptation_step": 250,
+      "resume_parent_run": "alex_261126_gdn_component_adapt_174704_full_s188",
+      "resume_trainable_sha256": "e669c7eb1b5503445e2f3e85d41328ae2dbd6f3267fc043949ab5d2a29e2ef99",
+      "resume_frozen_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resume_training_data_sha256": "f37ad5139d314cf160d04227858b49f91acc212b002d7d7cb1a5dde8fb016764"
+    }
+  ],
+  "workers": 24,
+  "fresh_adaptations": 18,
+  "extensions": 6,
+  "seeds": [
+    185,
+    186,
+    188
+  ],
+  "launcher_sha256": "a6e77a48961ac1e54df340418679884c556dfa3f273d6473e01b31a9dd9889b2"
+}

@@ -1,0 +1,233 @@
+{
+  "status": "finished",
+  "config": {
+    "proposal_id": "nonlinear_d8_transformer_nope_s186",
+    "status": "approved",
+    "model": {
+      "implementation": "reference",
+      "layers": 4,
+      "width": 256,
+      "heads": 4,
+      "key_dim": 64,
+      "expand_v": 2.0,
+      "intermediate_size": 768,
+      "chunk_size": 64,
+      "dtype": "float32",
+      "precision": "bfloat16",
+      "family": "transformer_nope"
+    },
+    "data": {
+      "family": "fourier_transition_ar",
+      "dimension": 8,
+      "period": 8.0,
+      "harmonics": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "feature_order": "interleaved_cos_sin",
+      "feature_scale": 0.5,
+      "weights_prior": "iid_standard_normal_per_series",
+      "noise_std": 0.5,
+      "initial_value": 0.0,
+      "input": "(y[t-1],y[t])",
+      "target": "y[t+1]",
+      "loss": "noisy_target_MSE_all_512_positions",
+      "data_source": "src/forecast_nonlinear_data.py",
+      "weight_rng_rule": "first d of 32 normals per series",
+      "seed_rule": "effective_data_seed + block_index; 256 series per block"
+    },
+    "training": {
+      "lengths": [
+        512
+      ],
+      "tokens_per_step": 131072,
+      "steps": 2500,
+      "optimizer": "Adam",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "schedule": "warmup_cosine",
+      "grad_clip": 1.0,
+      "checkpoint_steps": [
+        625,
+        1250,
+        1875,
+        2500
+      ],
+      "log_every": 25,
+      "reset_every": 0,
+      "seed": 186,
+      "learning_rate": 0.0001,
+      "min_learning_rate": 1e-05,
+      "effective_data_seed": 410400000,
+      "total_training_tokens": 327680000,
+      "batch_size": 256,
+      "microbatch_size": 64,
+      "gradient_accumulation_steps": 4,
+      "warmup_positions": 8192000,
+      "sampler": "fourier_transition_fixed_blocks_256_v1",
+      "series_per_run": 640000
+    },
+    "evaluation": {
+      "histories": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536
+      ],
+      "validation_seed": 93070001,
+      "validation_series": 512,
+      "test_seed": 93070003,
+      "test_series": 2048,
+      "policies": [
+        "full",
+        "window512"
+      ],
+      "batch_size": 8,
+      "chunk_length": 4096
+    },
+    "runtime": {
+      "modal_profile": "alexander-tian",
+      "gpu": "H100",
+      "cpu": 4,
+      "memory_mib": 16384,
+      "timeout_seconds": 2700,
+      "train_soft_limit_seconds": 2160,
+      "work_soft_limit_seconds": 2600,
+      "retries": 0,
+      "versions": {
+        "torch": "2.10.0+cu128",
+        "transformers": "5.6.2",
+        "fla-core": "0.6.0",
+        "triton": "3.7.1",
+        "numpy": "2.2.6"
+      },
+      "tf32": false
+    },
+    "wandb": {
+      "entity": "alexander-tian-ucb",
+      "project": "project182",
+      "username": "alexander-tian"
+    },
+    "arm": "transformer_eval",
+    "purpose": "Fixed-baseline nonlinear forecasting with two seeds",
+    "modal": {
+      "profile": "alexander-tian",
+      "gpu": "A100-80GB",
+      "cpu": 4,
+      "memory_mib": 24576,
+      "timeout_seconds": 2700,
+      "train_soft_limit_seconds": 2160,
+      "work_soft_limit_seconds": 2580,
+      "retries": 0
+    },
+    "source_sha256": {
+      "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+      "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+      "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+      "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+      "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+      "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+      "forecast_component_adapt.py": "ef06117294aa4c4411f4f7a5d9d71ead07f51edb0f7acd96a5e35074eb970b31",
+      "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002",
+      "forecast_memory_diagnostics.py": "18d1fc7482c954c3e96b389d02dd94231c2b998e8a1bb56e4f107da92d6ee235",
+      "forecast_scalar_decay.py": "617f1ae10ea23a78a001de7a60ce6587b2195e80f44a0ad7dc21cd53cc0a432a",
+      "forecast_parameter_swaps.py": "ef83cf13070f0b3c4bb7345f6f61b64e3ef2a9c2dd2dad0e742f1f2aa99c8020",
+      "forecast_nonlinear_data.py": "62586a30f8fcedde82e9e21506721dce32e3d249822fd3b24350f4baa8eaa9e8",
+      "forecast_nonlinear_replication.py": "8c2dd78682a1dc7b92ce9a74c5d7b5b2b1d43e667ff42822cae162c3edfc1667"
+    },
+    "run_name": "alex_261128_nonlinear_replication_180130_d8_transformer_eval_s186",
+    "kind": "nonlinear_replication",
+    "dataset_root": "/artifacts/nonlinear_replication_data/alex_261128_nonlinear_replication_180130",
+    "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_nonlinear512_184642_d8_transformer_nope_s186/state_step_2500.pt",
+    "checkpoint_sha256": "55d51d4977f85443ea904479124bc4a5364f360585ddf807d149e472c2c0789d",
+    "recipe": {
+      "steps": 1000,
+      "length": 16384,
+      "batch_size": 8,
+      "microbatch_size": 2,
+      "gradient_accumulation_steps": 4,
+      "tokens_per_step": 131072,
+      "total_training_tokens": 131072000,
+      "optimizer": "Adam",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "grad_clip": 1.0,
+      "fresh_optimizer": true,
+      "learning_rate": 3e-05,
+      "min_learning_rate": 3e-06,
+      "schedule": "warmup_cosine",
+      "warmup_positions": 5242880,
+      "data_seed": 94070003,
+      "checkpoint_steps": [
+        25,
+        50,
+        100,
+        250,
+        500,
+        1000
+      ],
+      "objective": "all_position_noisy_target_mse"
+    }
+  },
+  "run_name": "alex_261128_nonlinear_replication_180130_d8_transformer_eval_s186",
+  "completed_steps": 0,
+  "trainable_names": [],
+  "trainable_parameters": 0,
+  "frozen_sha256_before": "0af57316c74447eee2983406e51e8b6881ecb8d2591e709b65c04f9c22ae86bf",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "validation": {},
+  "test": {
+    "2500": [
+      [
+        0.007720038874419166,
+        0.007720038874419166
+      ],
+      [
+        0.004626351822706113,
+        0.006813042168412575
+      ],
+      [
+        0.0033615203921689998,
+        0.006936710936990552
+      ],
+      [
+        0.003766248990495227,
+        0.008881718455980158
+      ],
+      [
+        0.0022200868928600108,
+        0.006932950205538383
+      ],
+      [
+        0.0025323419704076687,
+        0.0071099666903204255
+      ],
+      [
+        0.0027567071293145735,
+        0.007158737230125203
+      ],
+      [
+        0.0035887398115754883,
+        0.007468976175611413
+      ]
+    ]
+  },
+  "test_cohort_sha256": "d3002eb38d79957ca47e4382261e5916559b7613e2a85c715e040641bfde452e",
+  "evaluating_step": 2500,
+  "evaluation_series": 2048,
+  "elapsed_seconds": 489.3353008900001
+}

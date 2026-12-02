@@ -1,0 +1,238 @@
+{
+  "status": "finished",
+  "run_name": "alex_261125_gdn_gates_replay_231007_l512_s185",
+  "config": {
+    "protocol_version": 2,
+    "purpose": "Frozen checkpoint diagnostics; no gate interventions or optimizer steps",
+    "model": {
+      "implementation": "reference",
+      "layers": 4,
+      "width": 256,
+      "heads": 4,
+      "key_dim": 64,
+      "expand_v": 2.0,
+      "intermediate_size": 768,
+      "chunk_size": 64,
+      "dtype": "float32",
+      "precision": "bfloat16",
+      "family": "gated_deltanet"
+    },
+    "data": {
+      "family": "ar1",
+      "bound": 0.95,
+      "noise_std": 0.5,
+      "initial_value": 0.0
+    },
+    "training": {
+      "data_seed": 410000000,
+      "lengths": [
+        512
+      ],
+      "tokens_per_step": 131072,
+      "steps": 2500,
+      "optimizer": "Adam",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "schedule": "warmup_cosine",
+      "grad_clip": 1.0,
+      "checkpoint_steps": [
+        625,
+        1250,
+        1875,
+        2500
+      ],
+      "log_every": 25,
+      "reset_every": 0,
+      "seed": 185,
+      "learning_rate": 0.0001,
+      "min_learning_rate": 1e-05,
+      "effective_data_seed": 410300000,
+      "total_training_tokens": 327680000,
+      "batch_size": 256,
+      "microbatch_size": 64,
+      "gradient_accumulation_steps": 4,
+      "warmup_positions": 8192000,
+      "sampler": "fixed_blocks_256_v1",
+      "series_per_run": 640000,
+      "expected_training_data_sha256": "5791f1b914df6b62defd024aa086a23d221d7ae465ec38933c280ea1895a61e7"
+    },
+    "evaluation": {
+      "origins": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384
+      ],
+      "policies": [
+        "full",
+        "window512"
+      ],
+      "window": 512,
+      "seed": 920000000,
+      "series": 512,
+      "confirmation_set_opened": false,
+      "precision_audit_seed": 185,
+      "precision_audit_origins": [
+        2048,
+        16384
+      ],
+      "precision_audit_series": 4,
+      "during_training_every": 125,
+      "precision_audit_arm": "lr1e4",
+      "batch_size": 8,
+      "precision_audit_enabled": false
+    },
+    "modal": {
+      "profile": "alexander-tian",
+      "gpu": "H100",
+      "cpu": 4,
+      "memory_mib": 16384,
+      "max_containers": 8,
+      "timeout_seconds": 1200,
+      "train_soft_limit_seconds": 2160,
+      "work_soft_limit_seconds": 2600,
+      "retries": 0,
+      "budget_usd": 12
+    },
+    "wandb": {
+      "entity": "alexander-tian-ucb",
+      "project": "project182",
+      "username": "alexander-tian"
+    },
+    "source_sha256": {
+      "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+      "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+      "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+      "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+      "forecast_gdn_diagnostics.py": "41779656e9a763380ccbd8fea452622ae5c0f5fe3d40a1c75d61b79c994280fe",
+      "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381"
+    },
+    "arm": "b256_lr0.0001",
+    "run_name": "alex_261125_gdn_gates_replay_231007_l512_s185",
+    "kind": "gate_profile_and_replay",
+    "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185/state_step_2500.pt",
+    "checkpoint_sha256": "15f3ce3cfcdf0ba849f8f2061cda83672a2a8059f90c5ec404befce5690a6852",
+    "endpoint_reference_path": "/artifacts/forecast_reference_train/alex_261125_fixed512_seeds_181642_gdn_long_s185/predictions_step_2500.npz",
+    "original_run_name": "alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185",
+    "diagnostics": {
+      "seed": 920000000,
+      "series": 512,
+      "profile_series": 128,
+      "query": 65536,
+      "windows": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536
+      ],
+      "batch_size": 8,
+      "soft_limit_seconds": 1100
+    }
+  },
+  "checkpoint_sha256": "15f3ce3cfcdf0ba849f8f2061cda83672a2a8059f90c5ec404befce5690a6852",
+  "parameter_sha256_before": "63181ecc55797643746f51a654abbb6cd69c1624543e8b7f32b5d292d4d208ca",
+  "model": {
+    "parameters": 4484897,
+    "backbone_class": "GatedDeltaNetModel",
+    "recurrent_state_elements_per_series": 131072,
+    "convolution_cache_elements_per_series": 16384,
+    "persistent_state_elements_per_series": 147456,
+    "positional_embedding": "none",
+    "precision": "bfloat16",
+    "state_excludes": "weights, transient activations; Transformer KV cache grows with history",
+    "adaptations": [
+      "continuous input/output projections",
+      "identity rotary for Transformer",
+      "unused vocabulary embedding removed"
+    ]
+  },
+  "instrumentation_max_abs_difference": 0.0,
+  "parameter_sha256_after": "63181ecc55797643746f51a654abbb6cd69c1624543e8b7f32b5d292d4d208ca",
+  "quadrature_max_abs": 2.220446049250313e-15,
+  "previous_endpoint_max_abs_difference": 0.0,
+  "rows": [
+    {
+      "window": 512,
+      "mse": 0.000540362959259037,
+      "mse_series_se": 7.143711849003659e-05,
+      "change_from_full_mse": 0.00022648829215905666,
+      "error_minus_full": 0.000103932191846029,
+      "paired_series_se": 4.396746882449779e-05,
+      "bayes_mse": 0.0004688127481707571
+    },
+    {
+      "window": 1024,
+      "mse": 0.0003547563269511941,
+      "mse_series_se": 4.841795622526576e-05,
+      "change_from_full_mse": 0.00010950224446050117,
+      "error_minus_full": -8.167444046181389e-05,
+      "paired_series_se": 2.6585776926168715e-05,
+      "bayes_mse": 0.00024931953521632115
+    },
+    {
+      "window": 2048,
+      "mse": 0.000325989799627124,
+      "mse_series_se": 4.4593040442627937e-05,
+      "change_from_full_mse": 6.502583655641276e-05,
+      "error_minus_full": -0.00011044096778588402,
+      "paired_series_se": 2.3221937642641353e-05,
+      "bayes_mse": 0.00013987675180456206
+    },
+    {
+      "window": 4096,
+      "mse": 0.00034128531109765196,
+      "mse_series_se": 5.0423279810517775e-05,
+      "change_from_full_mse": 3.6297265990823525e-05,
+      "error_minus_full": -9.514545631535612e-05,
+      "paired_series_se": 1.5661717304127725e-05,
+      "bayes_mse": 6.934940561162323e-05
+    },
+    {
+      "window": 8192,
+      "mse": 0.0003615248781150544,
+      "mse_series_se": 4.794481168062553e-05,
+      "change_from_full_mse": 2.1037437707601116e-05,
+      "error_minus_full": -7.490588929795356e-05,
+      "paired_series_se": 1.3992743452390566e-05,
+      "bayes_mse": 3.513335060784279e-05
+    },
+    {
+      "window": 16384,
+      "mse": 0.00038998858914180963,
+      "mse_series_se": 5.11797217581091e-05,
+      "change_from_full_mse": 9.330161901091553e-06,
+      "error_minus_full": -4.644217827119838e-05,
+      "paired_series_se": 9.080483716097846e-06,
+      "bayes_mse": 1.719923043411698e-05
+    },
+    {
+      "window": 32768,
+      "mse": 0.00042057037760774715,
+      "mse_series_se": 5.467138151944088e-05,
+      "change_from_full_mse": 2.7903824380924134e-06,
+      "error_minus_full": -1.5860389805260848e-05,
+      "paired_series_se": 4.25898076773606e-06,
+      "bayes_mse": 7.384407250088608e-06
+    },
+    {
+      "window": 65536,
+      "mse": 0.00043643076741300805,
+      "mse_series_se": 5.650189976644522e-05,
+      "change_from_full_mse": 0.0,
+      "error_minus_full": 0.0,
+      "paired_series_se": 0.0,
+      "bayes_mse": 3.5915295039678315e-06
+    }
+  ],
+  "elapsed_seconds": 259.54888968700004
+}

@@ -1,0 +1,1247 @@
+{
+  "batch_name": "alex_261126_gdn_state_probe_152733",
+  "configs": [
+    {
+      "protocol_version": 2,
+      "purpose": "Decode posterior coefficient mean and uncertainty from frozen recurrent matrices with disjoint fit/tuning/test series",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "5791f1b914df6b62defd024aa086a23d221d7ae465ec38933c280ea1895a61e7"
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 8,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_state_probe.py": "d3c1a7a6fd42adab56ad62ba72bc35af42e9c1ee5e4460fb7fbae63e3fecd6c1"
+      },
+      "arm": "b256_lr0.0001",
+      "run_name": "alex_261126_gdn_state_probe_152733_l512_s185",
+      "kind": "state_probe",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185/state_step_2500.pt",
+      "checkpoint_sha256": "15f3ce3cfcdf0ba849f8f2061cda83672a2a8059f90c5ec404befce5690a6852",
+      "original_run_name": "alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185",
+      "probe": {
+        "data_seed": 930100000,
+        "fit_series": 1024,
+        "tune_series": 256,
+        "test_series": 512,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "soft_limit_seconds": 2550,
+        "penalties": [
+          1e-07,
+          1e-06,
+          1e-05,
+          0.0001,
+          0.001,
+          0.01,
+          0.1,
+          1.0
+        ]
+      }
+    },
+    {
+      "protocol_version": 2,
+      "purpose": "Decode posterior coefficient mean and uncertainty from frozen recurrent matrices with disjoint fit/tuning/test series",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "169560a5c219daff3a35f8a889e565970f02c8b5a0ccbcaaf04ad79f28b99446"
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 8,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_state_probe.py": "d3c1a7a6fd42adab56ad62ba72bc35af42e9c1ee5e4460fb7fbae63e3fecd6c1"
+      },
+      "arm": "b256_lr0.0001",
+      "run_name": "alex_261126_gdn_state_probe_152733_l512_s186",
+      "kind": "state_probe",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186/state_step_2500.pt",
+      "checkpoint_sha256": "c2718b702ba7e0bdedb6ee9007d4322372a1849389f2a5411f07c73484c90578",
+      "original_run_name": "alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186",
+      "probe": {
+        "data_seed": 930100000,
+        "fit_series": 1024,
+        "tune_series": 256,
+        "test_series": 512,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "soft_limit_seconds": 2550,
+        "penalties": [
+          1e-07,
+          1e-06,
+          1e-05,
+          0.0001,
+          0.001,
+          0.01,
+          0.1,
+          1.0
+        ]
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Decode posterior coefficient mean and uncertainty from frozen recurrent matrices with disjoint fit/tuning/test series",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          1024
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 128,
+        "microbatch_size": 32,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 320000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 8,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_state_probe.py": "d3c1a7a6fd42adab56ad62ba72bc35af42e9c1ee5e4460fb7fbae63e3fecd6c1"
+      },
+      "arm": "context1024",
+      "run_name": "alex_261126_gdn_state_probe_152733_l1024_s185",
+      "kind": "state_probe",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_ar_context_191454_l1024_gated_deltanet_s185/state_step_2500.pt",
+      "checkpoint_sha256": "0badd426082911554a3ca0906c8ac9ae7163e567dca57f4052ddfdc007eea996",
+      "original_run_name": "alex_261125_ar_context_191454_l1024_gated_deltanet_s185",
+      "probe": {
+        "data_seed": 930100000,
+        "fit_series": 1024,
+        "tune_series": 256,
+        "test_series": 512,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "soft_limit_seconds": 2550,
+        "penalties": [
+          1e-07,
+          1e-06,
+          1e-05,
+          0.0001,
+          0.001,
+          0.01,
+          0.1,
+          1.0
+        ]
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Decode posterior coefficient mean and uncertainty from frozen recurrent matrices with disjoint fit/tuning/test series",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          1024
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 128,
+        "microbatch_size": 32,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 320000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 8,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_state_probe.py": "d3c1a7a6fd42adab56ad62ba72bc35af42e9c1ee5e4460fb7fbae63e3fecd6c1"
+      },
+      "arm": "context1024",
+      "run_name": "alex_261126_gdn_state_probe_152733_l1024_s186",
+      "kind": "state_probe",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_ar_context_191454_l1024_gated_deltanet_s186/state_step_2500.pt",
+      "checkpoint_sha256": "ae2b091a003e5892e45aee4bde5d96460a043912e94a730a81da41d022e9bef3",
+      "original_run_name": "alex_261125_ar_context_191454_l1024_gated_deltanet_s186",
+      "probe": {
+        "data_seed": 930100000,
+        "fit_series": 1024,
+        "tune_series": 256,
+        "test_series": 512,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "soft_limit_seconds": 2550,
+        "penalties": [
+          1e-07,
+          1e-06,
+          1e-05,
+          0.0001,
+          0.001,
+          0.01,
+          0.1,
+          1.0
+        ]
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Decode posterior coefficient mean and uncertainty from frozen recurrent matrices with disjoint fit/tuning/test series",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          2048
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 64,
+        "microbatch_size": 16,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 160000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 8,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_state_probe.py": "d3c1a7a6fd42adab56ad62ba72bc35af42e9c1ee5e4460fb7fbae63e3fecd6c1"
+      },
+      "arm": "context2048",
+      "run_name": "alex_261126_gdn_state_probe_152733_l2048_s185",
+      "kind": "state_probe",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_ar_context_191454_l2048_gated_deltanet_s185/state_step_2500.pt",
+      "checkpoint_sha256": "b6cccc587bd3c0b0bc884bf3867b35b5c79aea985b52c1c92f0682658b385c50",
+      "original_run_name": "alex_261125_ar_context_191454_l2048_gated_deltanet_s185",
+      "probe": {
+        "data_seed": 930100000,
+        "fit_series": 1024,
+        "tune_series": 256,
+        "test_series": 512,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "soft_limit_seconds": 2550,
+        "penalties": [
+          1e-07,
+          1e-06,
+          1e-05,
+          0.0001,
+          0.001,
+          0.01,
+          0.1,
+          1.0
+        ]
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Decode posterior coefficient mean and uncertainty from frozen recurrent matrices with disjoint fit/tuning/test series",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          2048
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 64,
+        "microbatch_size": 16,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 160000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 8,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_state_probe.py": "d3c1a7a6fd42adab56ad62ba72bc35af42e9c1ee5e4460fb7fbae63e3fecd6c1"
+      },
+      "arm": "context2048",
+      "run_name": "alex_261126_gdn_state_probe_152733_l2048_s186",
+      "kind": "state_probe",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_ar_context_191454_l2048_gated_deltanet_s186/state_step_2500.pt",
+      "checkpoint_sha256": "678f298768d4a73347cad37476e752566d81b99f3aa27bc872d5a2539c7adf12",
+      "original_run_name": "alex_261125_ar_context_191454_l2048_gated_deltanet_s186",
+      "probe": {
+        "data_seed": 930100000,
+        "fit_series": 1024,
+        "tune_series": 256,
+        "test_series": 512,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "soft_limit_seconds": 2550,
+        "penalties": [
+          1e-07,
+          1e-06,
+          1e-05,
+          0.0001,
+          0.001,
+          0.01,
+          0.1,
+          1.0
+        ]
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Decode posterior coefficient mean and uncertainty from frozen recurrent matrices with disjoint fit/tuning/test series",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          4096
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 32,
+        "microbatch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 80000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 8,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_state_probe.py": "d3c1a7a6fd42adab56ad62ba72bc35af42e9c1ee5e4460fb7fbae63e3fecd6c1"
+      },
+      "arm": "context4096",
+      "run_name": "alex_261126_gdn_state_probe_152733_l4096_s185",
+      "kind": "state_probe",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_ar_context_191454_l4096_gated_deltanet_s185/state_step_2500.pt",
+      "checkpoint_sha256": "90c77babe6e07fc055d6e70f0fa1c5a3f70f5d38a515f72d2dd35100f2dc0cd3",
+      "original_run_name": "alex_261125_ar_context_191454_l4096_gated_deltanet_s185",
+      "probe": {
+        "data_seed": 930100000,
+        "fit_series": 1024,
+        "tune_series": 256,
+        "test_series": 512,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "soft_limit_seconds": 2550,
+        "penalties": [
+          1e-07,
+          1e-06,
+          1e-05,
+          0.0001,
+          0.001,
+          0.01,
+          0.1,
+          1.0
+        ]
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Decode posterior coefficient mean and uncertainty from frozen recurrent matrices with disjoint fit/tuning/test series",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          4096
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 32,
+        "microbatch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 80000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "max_containers": 8,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_state_probe.py": "d3c1a7a6fd42adab56ad62ba72bc35af42e9c1ee5e4460fb7fbae63e3fecd6c1"
+      },
+      "arm": "context4096",
+      "run_name": "alex_261126_gdn_state_probe_152733_l4096_s186",
+      "kind": "state_probe",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_ar_context_191454_l4096_gated_deltanet_s186/state_step_2500.pt",
+      "checkpoint_sha256": "c930ed22a8f2fde150698c9ff54a3615eab88b77434ef4040d624dab1eba26ea",
+      "original_run_name": "alex_261125_ar_context_191454_l4096_gated_deltanet_s186",
+      "probe": {
+        "data_seed": 930100000,
+        "fit_series": 1024,
+        "tune_series": 256,
+        "test_series": 512,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "soft_limit_seconds": 2550,
+        "penalties": [
+          1e-07,
+          1e-06,
+          1e-05,
+          0.0001,
+          0.001,
+          0.01,
+          0.1,
+          1.0
+        ]
+      }
+    }
+  ],
+  "workers": 8,
+  "concurrent_workers": 8,
+  "max_worker_seconds": 2700,
+  "estimated_max_compute_usd": 25.613230720000004,
+  "cost_basis": "Historical compute-rate estimate at hard timeout; actual billing applies",
+  "launcher_sha256": "8a492eb0f8e3b2b5f9ab3944557f99955b5c2d52e6762869a65400bf38a357ed"
+}

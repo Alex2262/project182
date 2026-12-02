@@ -1,0 +1,116 @@
+{
+  "status": "finished",
+  "batch": "alex_261126_gdn_state_probe_152733",
+  "endpoints": [
+    {
+      "train_context": 512,
+      "seed": 185,
+      "model_64k": 0.00046438559531356146,
+      "probe_64k": 0.00011099442947823102,
+      "bayes_64k": 3.4504519431966142e-06,
+      "model_512": 0.000600842777742625,
+      "probe_512": 0.0006978173276297156,
+      "target_head": "L4H4",
+      "head_probe_64k": 1.5345581060227904e-05,
+      "head_probe_512": 0.0006273027226745982
+    },
+    {
+      "train_context": 512,
+      "seed": 186,
+      "model_64k": 0.0004219065297040269,
+      "probe_64k": 0.0002667886533613219,
+      "bayes_64k": 3.4504519431966142e-06,
+      "model_512": 0.0005876351519713214,
+      "probe_512": 0.000710011577289593,
+      "target_head": "L4H2",
+      "head_probe_64k": 0.0004130198863171992,
+      "head_probe_512": 0.0006088430581700206
+    },
+    {
+      "train_context": 1024,
+      "seed": 185,
+      "model_64k": 0.00027774029365892347,
+      "probe_64k": 0.00013000959053066543,
+      "bayes_64k": 3.4504519431966142e-06,
+      "model_512": 0.0005709066107244866,
+      "probe_512": 0.000696800769743024,
+      "target_head": "L4H4",
+      "head_probe_64k": 1.4788165076057304e-05,
+      "head_probe_512": 0.0006870330942695178
+    },
+    {
+      "train_context": 1024,
+      "seed": 186,
+      "model_64k": 0.00022370827942715444,
+      "probe_64k": 0.00025925975897561935,
+      "bayes_64k": 3.4504519431966142e-06,
+      "model_512": 0.0005511367215430129,
+      "probe_512": 0.0007529531059707761,
+      "target_head": "L4H2",
+      "head_probe_64k": 0.00040173969399842505,
+      "head_probe_512": 0.0006739573427858166
+    },
+    {
+      "train_context": 2048,
+      "seed": 185,
+      "model_64k": 0.00026927101302263003,
+      "probe_64k": 0.00013781230898428403,
+      "bayes_64k": 3.4504519431966142e-06,
+      "model_512": 0.0006177130034388466,
+      "probe_512": 0.0007928846128518058,
+      "target_head": "L4H4",
+      "head_probe_64k": 1.3973736567576893e-05,
+      "head_probe_512": 0.0006742610463533175
+    },
+    {
+      "train_context": 2048,
+      "seed": 186,
+      "model_64k": 0.00014777144837919634,
+      "probe_64k": 0.0002618714544417802,
+      "bayes_64k": 3.4504519431966142e-06,
+      "model_512": 0.0005833339386769953,
+      "probe_512": 0.0008854860934748404,
+      "target_head": "L4H2",
+      "head_probe_64k": 0.00021957545048720774,
+      "head_probe_512": 0.0007228769084123943
+    },
+    {
+      "train_context": 4096,
+      "seed": 185,
+      "model_64k": 0.0001317490700465747,
+      "probe_64k": 0.00013548085895789298,
+      "bayes_64k": 3.4504519431966142e-06,
+      "model_512": 0.0006414702913609116,
+      "probe_512": 0.0008745511712943519,
+      "target_head": "L4H4",
+      "head_probe_64k": 1.133902875057346e-05,
+      "head_probe_512": 0.000727483922024419
+    },
+    {
+      "train_context": 4096,
+      "seed": 186,
+      "model_64k": 0.00014878138759039054,
+      "probe_64k": 0.00024835066994495064,
+      "bayes_64k": 3.4504519431966142e-06,
+      "model_512": 0.0005878213611501479,
+      "probe_512": 0.0009737552466473999,
+      "target_head": "L4H2",
+      "head_probe_64k": 9.661247003096217e-05,
+      "head_probe_512": 0.0007827340726664538
+    }
+  ],
+  "checkpoints": 8,
+  "fit_series": 1024,
+  "tuning_series": 256,
+  "test_series": 512,
+  "limitations": [
+    "Readout receives supervised Bayesian targets and explicitly forms a_hat times observed y; not a zero-training forecasting method.",
+    "Linear accessibility does not establish causal use; a failed probe does not establish absent information.",
+    "Recurrent matrices only; convolution caches are excluded.",
+    "Per-length probes specialize to the evaluation history length.",
+    "Uncertainty bands cover test-series sampling, not fitting-set or model-seed variation.",
+    "131072 raw recurrent features and 1024 fit series; limited probe data can constrain performance.",
+    "Adding features can worsen a fitted probe through estimation and regularization effects; it cannot remove information from the underlying state.",
+    "Many fits select the lowest tested penalty; the probe hyperparameter search is finite."
+  ]
+}

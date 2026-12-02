@@ -1,0 +1,248 @@
+{
+  "status": "finished",
+  "run_name": "alex_261125_gdn_gates_replay_231007_l4096_s186",
+  "config": {
+    "protocol_version": 3,
+    "purpose": "Frozen checkpoint diagnostics; no gate interventions or optimizer steps",
+    "model": {
+      "implementation": "reference",
+      "layers": 4,
+      "width": 256,
+      "heads": 4,
+      "key_dim": 64,
+      "expand_v": 2.0,
+      "intermediate_size": 768,
+      "chunk_size": 64,
+      "dtype": "float32",
+      "precision": "bfloat16",
+      "family": "gated_deltanet"
+    },
+    "data": {
+      "family": "ar1",
+      "bound": 0.95,
+      "noise_std": 0.5,
+      "initial_value": 0.0
+    },
+    "training": {
+      "data_seed": 410000000,
+      "lengths": [
+        4096
+      ],
+      "tokens_per_step": 131072,
+      "steps": 2500,
+      "optimizer": "Adam",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "schedule": "warmup_cosine",
+      "grad_clip": 1.0,
+      "checkpoint_steps": [
+        625,
+        1250,
+        1875,
+        2500
+      ],
+      "log_every": 25,
+      "reset_every": 0,
+      "seed": 186,
+      "learning_rate": 0.0001,
+      "min_learning_rate": 1e-05,
+      "effective_data_seed": 410400000,
+      "total_training_tokens": 327680000,
+      "batch_size": 32,
+      "microbatch_size": 8,
+      "gradient_accumulation_steps": 4,
+      "warmup_positions": 8192000,
+      "sampler": "fixed_blocks_256_v1",
+      "series_per_run": 80000,
+      "expected_training_data_sha256": null
+    },
+    "evaluation": {
+      "origins": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536
+      ],
+      "policies": [
+        "full",
+        "window512"
+      ],
+      "window": 512,
+      "seed": 920000000,
+      "series": 512,
+      "confirmation_set_opened": false,
+      "precision_audit_seed": 185,
+      "precision_audit_origins": [
+        2048,
+        16384
+      ],
+      "precision_audit_series": 4,
+      "during_training_every": 125,
+      "precision_audit_arm": "lr1e4",
+      "batch_size": 8,
+      "precision_audit_enabled": false,
+      "checkpoint_origins": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384
+      ]
+    },
+    "modal": {
+      "profile": "alexander-tian",
+      "gpu": "H100",
+      "cpu": 4,
+      "memory_mib": 16384,
+      "max_containers": 8,
+      "timeout_seconds": 1200,
+      "train_soft_limit_seconds": 2160,
+      "work_soft_limit_seconds": 2600,
+      "retries": 0,
+      "budget_usd": 12
+    },
+    "wandb": {
+      "entity": "alexander-tian-ucb",
+      "project": "project182",
+      "username": "alexander-tian"
+    },
+    "source_sha256": {
+      "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+      "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+      "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+      "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+      "forecast_gdn_diagnostics.py": "41779656e9a763380ccbd8fea452622ae5c0f5fe3d40a1c75d61b79c994280fe",
+      "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381"
+    },
+    "arm": "context4096",
+    "run_name": "alex_261125_gdn_gates_replay_231007_l4096_s186",
+    "kind": "gate_profile_and_replay",
+    "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_ar_context_191454_l4096_gated_deltanet_s186/state_step_2500.pt",
+    "checkpoint_sha256": "c930ed22a8f2fde150698c9ff54a3615eab88b77434ef4040d624dab1eba26ea",
+    "endpoint_reference_path": "/artifacts/forecast_reference_train/alex_261125_ar_context_191454_l4096_gated_deltanet_s186/predictions_step_2500.npz",
+    "original_run_name": "alex_261125_ar_context_191454_l4096_gated_deltanet_s186",
+    "diagnostics": {
+      "seed": 920000000,
+      "series": 512,
+      "profile_series": 128,
+      "query": 65536,
+      "windows": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536
+      ],
+      "batch_size": 8,
+      "soft_limit_seconds": 1100
+    }
+  },
+  "checkpoint_sha256": "c930ed22a8f2fde150698c9ff54a3615eab88b77434ef4040d624dab1eba26ea",
+  "parameter_sha256_before": "5d0c00d27d0e31b884b83261d5183f10a0a66e2a0fdb52567afe50fe4876cd56",
+  "model": {
+    "parameters": 4484897,
+    "backbone_class": "GatedDeltaNetModel",
+    "recurrent_state_elements_per_series": 131072,
+    "convolution_cache_elements_per_series": 16384,
+    "persistent_state_elements_per_series": 147456,
+    "positional_embedding": "none",
+    "precision": "bfloat16",
+    "state_excludes": "weights, transient activations; Transformer KV cache grows with history",
+    "adaptations": [
+      "continuous input/output projections",
+      "identity rotary for Transformer",
+      "unused vocabulary embedding removed"
+    ]
+  },
+  "instrumentation_max_abs_difference": 0.0,
+  "parameter_sha256_after": "5d0c00d27d0e31b884b83261d5183f10a0a66e2a0fdb52567afe50fe4876cd56",
+  "quadrature_max_abs": 2.220446049250313e-15,
+  "previous_endpoint_max_abs_difference": 0.0,
+  "rows": [
+    {
+      "window": 512,
+      "mse": 0.0005502951110424037,
+      "mse_series_se": 6.0576321873320495e-05,
+      "change_from_full_mse": 0.0003434471063014935,
+      "error_minus_full": 0.00043358556327319686,
+      "paired_series_se": 5.550750603111171e-05,
+      "bayes_mse": 0.00046881274817075716
+    },
+    {
+      "window": 1024,
+      "mse": 0.00028645014388542413,
+      "mse_series_se": 3.316500342234205e-05,
+      "change_from_full_mse": 0.00010775305026059566,
+      "error_minus_full": 0.00016974059611621738,
+      "paired_series_se": 2.4810157225720146e-05,
+      "bayes_mse": 0.0002493195352163212
+    },
+    {
+      "window": 2048,
+      "mse": 0.00019288719308775776,
+      "mse_series_se": 2.5999720483015106e-05,
+      "change_from_full_mse": 3.533726410173865e-05,
+      "error_minus_full": 7.617764531855104e-05,
+      "paired_series_se": 1.707664601836351e-05,
+      "bayes_mse": 0.00013987675180456195
+    },
+    {
+      "window": 4096,
+      "mse": 0.00013308526818094806,
+      "mse_series_se": 1.617292545528772e-05,
+      "change_from_full_mse": 6.535979155745345e-06,
+      "error_minus_full": 1.6375720411741314e-05,
+      "paired_series_se": 4.044231403307727e-06,
+      "bayes_mse": 6.93494056116232e-05
+    },
+    {
+      "window": 8192,
+      "mse": 0.00011892711902760149,
+      "mse_series_se": 1.4176250450704847e-05,
+      "change_from_full_mse": 1.9033790781962234e-06,
+      "error_minus_full": 2.2175712583947634e-06,
+      "paired_series_se": 1.5159453102899163e-06,
+      "bayes_mse": 3.513335060784281e-05
+    },
+    {
+      "window": 16384,
+      "mse": 0.00011667749939475898,
+      "mse_series_se": 1.3996921119149164e-05,
+      "change_from_full_mse": 1.7759691792997482e-06,
+      "error_minus_full": -3.204837444773929e-08,
+      "paired_series_se": 1.5284065542415275e-06,
+      "bayes_mse": 1.719923043411697e-05
+    },
+    {
+      "window": 32768,
+      "mse": 0.00011674780295701629,
+      "mse_series_se": 1.3762123660219092e-05,
+      "change_from_full_mse": 1.6445269090047027e-06,
+      "error_minus_full": 3.825518780955596e-08,
+      "paired_series_se": 1.2761717954933904e-06,
+      "bayes_mse": 7.384407250088634e-06
+    },
+    {
+      "window": 65536,
+      "mse": 0.00011670954776920673,
+      "mse_series_se": 1.3977315626440201e-05,
+      "change_from_full_mse": 0.0,
+      "error_minus_full": 0.0,
+      "paired_series_se": 0.0,
+      "bayes_mse": 3.5915295039678315e-06
+    }
+  ],
+  "elapsed_seconds": 239.7833818
+}

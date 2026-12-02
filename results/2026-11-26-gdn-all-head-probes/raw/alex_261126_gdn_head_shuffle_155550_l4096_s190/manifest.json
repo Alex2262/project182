@@ -1,0 +1,1247 @@
+{
+  "status": "finished",
+  "run_name": "alex_261126_gdn_head_shuffle_155550_l4096_s190",
+  "config": {
+    "protocol_version": 3,
+    "purpose": "Shuffle fitting labels only at 64k, all heads; true tuning/test labels unchanged; paired with the ordinary head probes",
+    "model": {
+      "implementation": "reference",
+      "layers": 4,
+      "width": 256,
+      "heads": 4,
+      "key_dim": 64,
+      "expand_v": 2.0,
+      "intermediate_size": 768,
+      "chunk_size": 64,
+      "dtype": "float32",
+      "precision": "bfloat16",
+      "family": "gated_deltanet"
+    },
+    "data": {
+      "family": "ar1",
+      "bound": 0.95,
+      "noise_std": 0.5,
+      "initial_value": 0.0
+    },
+    "training": {
+      "data_seed": 410000000,
+      "lengths": [
+        4096
+      ],
+      "tokens_per_step": 131072,
+      "steps": 2500,
+      "optimizer": "Adam",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "schedule": "warmup_cosine",
+      "grad_clip": 1.0,
+      "checkpoint_steps": [
+        625,
+        1250,
+        1875,
+        2500
+      ],
+      "log_every": 25,
+      "reset_every": 0,
+      "seed": 190,
+      "learning_rate": 0.0001,
+      "min_learning_rate": 1e-05,
+      "effective_data_seed": 410800000,
+      "total_training_tokens": 327680000,
+      "batch_size": 32,
+      "microbatch_size": 8,
+      "gradient_accumulation_steps": 4,
+      "warmup_positions": 8192000,
+      "sampler": "fixed_blocks_256_v1",
+      "series_per_run": 80000,
+      "expected_training_data_sha256": null
+    },
+    "evaluation": {
+      "origins": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536
+      ],
+      "policies": [
+        "full",
+        "window512"
+      ],
+      "window": 512,
+      "seed": 920000000,
+      "series": 512,
+      "confirmation_set_opened": false,
+      "precision_audit_seed": 185,
+      "precision_audit_origins": [
+        2048,
+        16384
+      ],
+      "precision_audit_series": 4,
+      "during_training_every": 125,
+      "precision_audit_arm": "lr1e4",
+      "batch_size": 8,
+      "precision_audit_enabled": false,
+      "checkpoint_origins": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384
+      ]
+    },
+    "modal": {
+      "profile": "alexander-tian",
+      "gpu": "H100",
+      "cpu": 4,
+      "memory_mib": 16384,
+      "max_containers": 8,
+      "timeout_seconds": 1200,
+      "train_soft_limit_seconds": 2160,
+      "work_soft_limit_seconds": 2600,
+      "retries": 0
+    },
+    "wandb": {
+      "entity": "alexander-tian-ucb",
+      "project": "project182",
+      "username": "alexander-tian"
+    },
+    "source_sha256": {
+      "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+      "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+      "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658",
+      "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+      "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+      "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+      "forecast_state_probe.py": "d3c1a7a6fd42adab56ad62ba72bc35af42e9c1ee5e4460fb7fbae63e3fecd6c1",
+      "forecast_head_probe.py": "6f7dcc274d314427e94b888eb80e24e95e1f63bf495c498857e645fd14051b25",
+      "forecast_head_shuffle.py": "9aaaf31ae7331ace8eaac627469c376d8c32c06b0daab56ace7b3486b3cce1d0"
+    },
+    "arm": "context4096",
+    "run_name": "alex_261126_gdn_head_shuffle_155550_l4096_s190",
+    "kind": "head_shuffle_control",
+    "checkpoint_path": "/artifacts/forecast_reference_train/alex_261126_gdn_endpoint_seeds_152610_l4096_gated_deltanet_s190/state_step_2500.pt",
+    "checkpoint_sha256": "6cbb6a549042054f06bff83658dfeb1a2000c3fd79d62cb95d99ef3fe09d631f",
+    "probe": {
+      "data_seed": 930200000,
+      "fit_series": 1024,
+      "tune_series": 256,
+      "test_series": 512,
+      "histories": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536
+      ],
+      "batch_size": 8,
+      "soft_limit_seconds": 1100,
+      "penalties": [
+        1e-07,
+        1e-06,
+        1e-05,
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ],
+      "controls": [
+        "mean_only",
+        "shuffle_fit_labels_64k"
+      ],
+      "heads": "all_16",
+      "shuffle_seed": 930200001
+    }
+  },
+  "parameter_sha256_before": "0b668506b3a6248b18eb2658dd2659a91ba757b87c7d955eaa1cdf083a522604",
+  "completed_series": 1792,
+  "split_controls": [
+    {
+      "history": 512,
+      "max_abs_difference": 0.0,
+      "difference_mse": 0.0
+    },
+    {
+      "history": 1024,
+      "max_abs_difference": 0.0,
+      "difference_mse": 0.0
+    },
+    {
+      "history": 2048,
+      "max_abs_difference": 0.0,
+      "difference_mse": 0.0
+    },
+    {
+      "history": 4096,
+      "max_abs_difference": 0.0,
+      "difference_mse": 0.0
+    },
+    {
+      "history": 8192,
+      "max_abs_difference": 0.0,
+      "difference_mse": 0.0
+    },
+    {
+      "history": 16384,
+      "max_abs_difference": 0.0,
+      "difference_mse": 0.0
+    },
+    {
+      "history": 32768,
+      "max_abs_difference": 0.0,
+      "difference_mse": 0.0
+    },
+    {
+      "history": 65536,
+      "max_abs_difference": 0.0,
+      "difference_mse": 0.0
+    }
+  ],
+  "cohort_sha256": "e193a9ac75b7b3f143f6c9f2084c3da811aabb36c6e8752c0a500e434c78528d",
+  "parameter_sha256_after": "0b668506b3a6248b18eb2658dd2659a91ba757b87c7d955eaa1cdf083a522604",
+  "completed_probe_histories": [
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384,
+    32768,
+    65536
+  ],
+  "elapsed_seconds": 53.236240721,
+  "rows": [
+    {
+      "fit_coefficient_mse": 0.30205694875849803,
+      "tune_coefficient_mse": 0.32136038508168335,
+      "tune_forecast_excess": 0.3269866264116561,
+      "key": "shuffled_L1H1_h65536",
+      "history": 65536,
+      "coefficient_mse_vs_bayes": 0.30452561044620685,
+      "forecast_mse": 0.27550054967808446,
+      "forecast_excess_vs_bayes": 0.27527191673162976,
+      "log_variance_mse": 0.3270933809323754,
+      "selected_penalty": [
+        0.1,
+        1.0
+      ],
+      "tuning_mse": [
+        [
+          0.40754176513651197,
+          0.43757024025329
+        ],
+        [
+          0.3687517199216521,
+          0.3815358818712032
+        ],
+        [
+          0.34188730605791917,
+          0.3588327732056285
+        ],
+        [
+          0.3290925883140573,
+          0.34386602749583395
+        ],
+        [
+          0.3246042015414774,
+          0.33662318707035893
+        ],
+        [
+          0.3219420164746871,
+          0.32376431616810736
+        ],
+        [
+          0.32136038412970813,
+          0.3130424720259912
+        ],
+        [
+          0.32181877193932523,
+          0.3121359431178173
+        ]
+      ],
+      "penalties": [
+        1e-07,
+        1e-06,
+        1e-05,
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ],
+      "feature_dimension": 8192,
+      "fit_series": 1024,
+      "tuning_series": 256,
+      "fit_mse_against_shuffled_coefficient": 0.3001714600800399
+    },
+    {
+      "fit_coefficient_mse": 0.3023019607564559,
+      "tune_coefficient_mse": 0.32243688252003666,
+      "tune_forecast_excess": 0.3228511590271005,
+      "key": "shuffled_L1H2_h65536",
+      "history": 65536,
+      "coefficient_mse_vs_bayes": 0.305128191159606,
+      "forecast_mse": 0.2740446014667204,
+      "forecast_excess_vs_bayes": 0.2738106702069734,
+      "log_variance_mse": 0.32921974297530726,
+      "selected_penalty": [
+        1.0,
+        1.0
+      ],
+      "tuning_mse": [
+        [
+          0.48478627639548805,
+          0.5625153847526161
+        ],
+        [
+          0.38657108009622293,
+          0.43642653424081884
+        ],
+        [
+          0.36133302206530665,
+          0.39225832806602623
+        ],
+        [
+          0.3453059910355838,
+          0.36548139875788227
+        ],
+        [
+          0.3341451178186293,
+          0.34835131371303435
+        ],
+        [
+          0.3285298885924097,
+          0.335304507124474
+        ],
+        [
+          0.3236044371852568,
+          0.3222239186341477
+        ],
+        [
+          0.32243688271318527,
+          0.314330795432107
+        ]
+      ],
+      "penalties": [
+        1e-07,
+        1e-06,
+        1e-05,
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ],
+      "feature_dimension": 8192,
+      "fit_series": 1024,
+      "tuning_series": 256,
+      "fit_mse_against_shuffled_coefficient": 0.30163746128723445
+    },
+    {
+      "fit_coefficient_mse": 0.30311202590513553,
+      "tune_coefficient_mse": 0.32324634533642127,
+      "tune_forecast_excess": 0.32283480832477124,
+      "key": "shuffled_L1H3_h65536",
+      "history": 65536,
+      "coefficient_mse_vs_bayes": 0.30579128155246427,
+      "forecast_mse": 0.2743239689336198,
+      "forecast_excess_vs_bayes": 0.2740885039892287,
+      "log_variance_mse": 0.3297843099582981,
+      "selected_penalty": [
+        1.0,
+        1.0
+      ],
+      "tuning_mse": [
+        [
+          0.643676813029335,
+          0.7506468857304833
+        ],
+        [
+          0.457663141802542,
+          0.48804555984537473
+        ],
+        [
+          0.39252245257734864,
+          0.39066826203490135
+        ],
+        [
+          0.3597026479362976,
+          0.3661179386329414
+        ],
+        [
+          0.33232184083269434,
+          0.3536778163951026
+        ],
+        [
+          0.3239706234321681,
+          0.333199671045161
+        ],
+        [
+          0.3244193268099959,
+          0.3215357552922223
+        ],
+        [
+          0.3232463452237776,
+          0.31457591512871275
+        ]
+      ],
+      "penalties": [
+        1e-07,
+        1e-06,
+        1e-05,
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ],
+      "feature_dimension": 8192,
+      "fit_series": 1024,
+      "tuning_series": 256,
+      "fit_mse_against_shuffled_coefficient": 0.3016956432581741
+    },
+    {
+      "fit_coefficient_mse": 0.30347542261697996,
+      "tune_coefficient_mse": 0.3199719214735286,
+      "tune_forecast_excess": 0.32877212368208575,
+      "key": "shuffled_L1H4_h65536",
+      "history": 65536,
+      "coefficient_mse_vs_bayes": 0.30591458428526663,
+      "forecast_mse": 0.2781727478709911,
+      "forecast_excess_vs_bayes": 0.27794180779924615,
+      "log_variance_mse": 0.3276703419085327,
+      "selected_penalty": [
+        0.01,
+        0.1
+      ],
+      "tuning_mse": [
+        [
+          0.4036588212894538,
+          0.4099787523796192
+        ],
+        [
+          0.3631825111368424,
+          0.3641391319840773
+        ],
+        [
+          0.3353753627875855,
+          0.34277657272162226
+        ],
+        [
+          0.3261611802493749,
+          0.33074166627382473
+        ],
+        [
+          0.3203395064612172,
+          0.32725623868628007
+        ],
+        [
+          0.3199719222032754,
+          0.3206739171390689
+        ],
+        [
+          0.32170569238903,
+          0.3117970309711061
+        ],
+        [
+          0.32211763451985703,
+          0.31182082236326214
+        ]
+      ],
+      "penalties": [
+        1e-07,
+        1e-06,
+        1e-05,
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ],
+      "feature_dimension": 8192,
+      "fit_series": 1024,
+      "tuning_series": 256,
+      "fit_mse_against_shuffled_coefficient": 0.2968089361664832
+    },
+    {
+      "fit_coefficient_mse": 0.3051046489445033,
+      "tune_coefficient_mse": 0.32569766839432657,
+      "tune_forecast_excess": 0.3246867749526184,
+      "key": "shuffled_L2H1_h65536",
+      "history": 65536,
+      "coefficient_mse_vs_bayes": 0.30779069813481574,
+      "forecast_mse": 0.27555773066694395,
+      "forecast_excess_vs_bayes": 0.2753213024530258,
+      "log_variance_mse": 0.32871557199299517,
+      "selected_penalty": [
+        1.0,
+        0.01
+      ],
+      "tuning_mse": [
+        [
+          0.6236049153343517,
+          0.6005688559580211
+        ],
+        [
+          0.5469151015514822,
+          0.5385915957688798
+        ],
+        [
+          0.404703277132566,
+          0.4036073270656625
+        ],
+        [
+          0.34390600113888414,
+          0.32504678183268276
+        ],
+        [
+          0.33480270769143305,
+          0.31198244279253673
+        ],
+        [
+          0.33220738274316314,
+          0.31185675118435585
+        ],
+        [
+          0.3297181042877977,
+          0.3120531180694893
+        ],
+        [
+          0.3256976677284861,
+          0.31236676163994714
+        ]
+      ],
+      "penalties": [
+        1e-07,
+        1e-06,
+        1e-05,
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ],
+      "feature_dimension": 8192,
+      "fit_series": 1024,
+      "tuning_series": 256,
+      "fit_mse_against_shuffled_coefficient": 0.30196109749109074
+    },
+    {
+      "fit_coefficient_mse": 0.3025753033302516,
+      "tune_coefficient_mse": 0.3222578937101491,
+      "tune_forecast_excess": 0.3238239325148831,
+      "key": "shuffled_L2H2_h65536",
+      "history": 65536,
+      "coefficient_mse_vs_bayes": 0.304193617705734,
+      "forecast_mse": 0.2719563780614008,
+      "forecast_excess_vs_bayes": 0.2717181810734544,
+      "log_variance_mse": 0.3273917452299039,
+      "selected_penalty": [
+        0.1,
+        1.0
+      ],
+      "tuning_mse": [
+        [
+          1.1380612628001088,
+          1.0173582557183256
+        ],
+        [
+          0.8845481118669767,
+          0.7982514847601679
+        ],
+        [
+          0.5449311697294583,
+          0.5111178301709887
+        ],
+        [
+          0.3845246543179929,
+          0.3847915251288284
+        ],
+        [
+          0.3375976768635697,
+          0.3413795956894985
+        ],
+        [
+          0.3246499395051399,
+          0.3210517200278059
+        ],
+        [
+          0.3222578926632995,
+          0.31370391199709696
+        ],
+        [
+          0.3223196821055718,
+          0.3126180041943814
+        ]
+      ],
+      "penalties": [
+        1e-07,
+        1e-06,
+        1e-05,
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ],
+      "feature_dimension": 8192,
+      "fit_series": 1024,
+      "tuning_series": 256,
+      "fit_mse_against_shuffled_coefficient": 0.2990204865423284
+    },
+    {
+      "fit_coefficient_mse": 0.30235695596170237,
+      "tune_coefficient_mse": 0.3226676288033085,
+      "tune_forecast_excess": 0.322718692230839,
+      "key": "shuffled_L2H3_h65536",
+      "history": 65536,
+      "coefficient_mse_vs_bayes": 0.3051889009151283,
+      "forecast_mse": 0.2736340447220519,
+      "forecast_excess_vs_bayes": 0.27339919141075175,
+      "log_variance_mse": 0.32732655812767775,
+      "selected_penalty": [
+        1.0,
+        1.0
+      ],
+      "tuning_mse": [
+        [
+          0.8631656183520954,
+          0.8514293205986624
+        ],
+        [
+          0.7745686621396909,
+          0.7382714989642729
+        ],
+        [
+          0.5485463198012,
+          0.5015117802882786
+        ],
+        [
+          0.39270301247654793,
+          0.38766050338617375
+        ],
+        [
+          0.3406862691815896,
+          0.3389719260865513
+        ],
+        [
+          0.32852289560829795,
+          0.31864328439416356
+        ],
+        [
+          0.3236368855615391,
+          0.3129609845209037
+        ],
+        [
+          0.32266762882260475,
+          0.3125887130605971
+        ]
+      ],
+      "penalties": [
+        1e-07,
+        1e-06,
+        1e-05,
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ],
+      "feature_dimension": 8192,
+      "fit_series": 1024,
+      "tuning_series": 256,
+      "fit_mse_against_shuffled_coefficient": 0.3017250263314317
+    },
+    {
+      "fit_coefficient_mse": 0.3040853450471214,
+      "tune_coefficient_mse": 0.32446454789056584,
+      "tune_forecast_excess": 0.3240980966587689,
+      "key": "shuffled_L2H4_h65536",
+      "history": 65536,
+      "coefficient_mse_vs_bayes": 0.30684955913129314,
+      "forecast_mse": 0.2748664740742088,
+      "forecast_excess_vs_bayes": 0.2746310095235047,
+      "log_variance_mse": 0.327953527067419,
+      "selected_penalty": [
+        1.0,
+        1.0
+      ],
+      "tuning_mse": [
+        [
+          0.728068228682631,
+          0.7740115223706854
+        ],
+        [
+          0.6716561150016849,
+          0.712260672838654
+        ],
+        [
+          0.5049033143789698,
+          0.53904129126057
+        ],
+        [
+          0.37624609533538433,
+          0.39796641898616664
+        ],
+        [
+          0.3359906530807913,
+          0.33784110513467136
+        ],
+        [
+          0.32883343867407083,
+          0.32079470585616077
+        ],
+        [
+          0.3273264396395418,
+          0.3148749021647012
+        ],
+        [
+          0.32446454782129763,
+          0.31304861341028034
+        ]
+      ],
+      "penalties": [
+        1e-07,
+        1e-06,
+        1e-05,
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ],
+      "feature_dimension": 8192,
+      "fit_series": 1024,
+      "tuning_series": 256,
+      "fit_mse_against_shuffled_coefficient": 0.3018223743283178
+    },
+    {
+      "fit_coefficient_mse": 0.3044865595623556,
+      "tune_coefficient_mse": 0.3250159586056044,
+      "tune_forecast_excess": 0.3240765785291433,
+      "key": "shuffled_L3H1_h65536",
+      "history": 65536,
+      "coefficient_mse_vs_bayes": 0.307216960543648,
+      "forecast_mse": 0.27498902201494535,
+      "forecast_excess_vs_bayes": 0.27475304847307014,
+      "log_variance_mse": 0.3268877308265838,
+      "selected_penalty": [
+        1.0,
+        0.1
+      ],
+      "tuning_mse": [
+        [
+          0.612534567020119,
+          0.6285219729144748
+        ],
+        [
+          0.5145436703245118,
+          0.526755962143939
+        ],
+        [
+          0.38694488316492803,
+          0.3795477646361336
+        ],
+        [
+          0.34324235646098,
+          0.31889844709425486
+        ],
+        [
+          0.3359345836814548,
+          0.3111226014837042
+        ],
+        [
+          0.3334863807948536,
+          0.3108468966397878
+        ],
+        [
+          0.3294248709645389,
+          0.3100757715408918
+        ],
+        [
+          0.3250159585784794,
+          0.31145421196279577
+        ]
+      ],
+      "penalties": [
+        1e-07,
+        1e-06,
+        1e-05,
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ],
+      "feature_dimension": 8192,
+      "fit_series": 1024,
+      "tuning_series": 256,
+      "fit_mse_against_shuffled_coefficient": 0.3019502508309869
+    },
+    {
+      "fit_coefficient_mse": 0.3045634654950738,
+      "tune_coefficient_mse": 0.32497498811237546,
+      "tune_forecast_excess": 0.32458788816066186,
+      "key": "shuffled_L3H2_h65536",
+      "history": 65536,
+      "coefficient_mse_vs_bayes": 0.30724436943813715,
+      "forecast_mse": 0.2752247578313352,
+      "forecast_excess_vs_bayes": 0.27498799681886915,
+      "log_variance_mse": 0.33007291199198596,
+      "selected_penalty": [
+        1.0,
+        0.01
+      ],
+      "tuning_mse": [
+        [
+          0.9823446803887295,
+          1.0705199709433246
+        ],
+        [
+          0.6837696439679298,
+          0.7096525773019404
+        ],
+        [
+          0.463179875156674,
+          0.41224469494613947
+        ],
+        [
+          0.3889641312312202,
+          0.3344845101826663
+        ],
+        [
+          0.34948345549703314,
+          0.31720657481574616
+        ],
+        [
+          0.3358210380056339,
+          0.3107861710177979
+        ],
+        [
+          0.3306104610270629,
+          0.31226832839036434
+        ],
+        [
+          0.3249749881155421,
+          0.31293864599288457
+        ]
+      ],
+      "penalties": [
+        1e-07,
+        1e-06,
+        1e-05,
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ],
+      "feature_dimension": 8192,
+      "fit_series": 1024,
+      "tuning_series": 256,
+      "fit_mse_against_shuffled_coefficient": 0.30177574754337305
+    },
+    {
+      "fit_coefficient_mse": 0.3040350290762259,
+      "tune_coefficient_mse": 0.32444500855200614,
+      "tune_forecast_excess": 0.32359556020551516,
+      "key": "shuffled_L3H3_h65536",
+      "history": 65536,
+      "coefficient_mse_vs_bayes": 0.3067641580727136,
+      "forecast_mse": 0.27406973099783283,
+      "forecast_excess_vs_bayes": 0.2738336890260179,
+      "log_variance_mse": 0.33007052596745184,
+      "selected_penalty": [
+        1.0,
+        0.01
+      ],
+      "tuning_mse": [
+        [
+          1.0331910604164345,
+          1.044640158286147
+        ],
+        [
+          0.7466897710988225,
+          0.6684899380179034
+        ],
+        [
+          0.47553412784420024,
+          0.40258904059145295
+        ],
+        [
+          0.3740969741800172,
+          0.3385425978847938
+        ],
+        [
+          0.3449761899730459,
+          0.31547382951312225
+        ],
+        [
+          0.333229983909183,
+          0.31145903367911465
+        ],
+        [
+          0.32879134814267164,
+          0.3128489998522518
+        ],
+        [
+          0.32444500845421886,
+          0.3126236761346352
+        ]
+      ],
+      "penalties": [
+        1e-07,
+        1e-06,
+        1e-05,
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ],
+      "feature_dimension": 8192,
+      "fit_series": 1024,
+      "tuning_series": 256,
+      "fit_mse_against_shuffled_coefficient": 0.30181393179549676
+    },
+    {
+      "fit_coefficient_mse": 0.30304295660721026,
+      "tune_coefficient_mse": 0.32338689009038285,
+      "tune_forecast_excess": 0.32257813145158476,
+      "key": "shuffled_L3H4_h65536",
+      "history": 65536,
+      "coefficient_mse_vs_bayes": 0.3057703620912171,
+      "forecast_mse": 0.2730842149961957,
+      "forecast_excess_vs_bayes": 0.27284862586942693,
+      "log_variance_mse": 0.3271888386765008,
+      "selected_penalty": [
+        1.0,
+        0.1
+      ],
+      "tuning_mse": [
+        [
+          1.094131082361625,
+          1.058581478327187
+        ],
+        [
+          0.8094425528805657,
+          0.7471746035797553
+        ],
+        [
+          0.5396187133925723,
+          0.4571788541327121
+        ],
+        [
+          0.4223466876032477,
+          0.3539972094367367
+        ],
+        [
+          0.3593850768384447,
+          0.32591561048149764
+        ],
+        [
+          0.33647244559321565,
+          0.31412347487977865
+        ],
+        [
+          0.327796641228549,
+          0.31044389964139796
+        ],
+        [
+          0.3233868899980804,
+          0.3118425547810034
+        ]
+      ],
+      "penalties": [
+        1e-07,
+        1e-06,
+        1e-05,
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ],
+      "feature_dimension": 8192,
+      "fit_series": 1024,
+      "tuning_series": 256,
+      "fit_mse_against_shuffled_coefficient": 0.3017377635756018
+    },
+    {
+      "fit_coefficient_mse": 0.30444851505629644,
+      "tune_coefficient_mse": 0.32484097329669626,
+      "tune_forecast_excess": 0.32442228559112574,
+      "key": "shuffled_L4H1_h65536",
+      "history": 65536,
+      "coefficient_mse_vs_bayes": 0.3071597190646971,
+      "forecast_mse": 0.274632678160014,
+      "forecast_excess_vs_bayes": 0.2743961200154169,
+      "log_variance_mse": 0.32932639806576036,
+      "selected_penalty": [
+        1.0,
+        0.1
+      ],
+      "tuning_mse": [
+        [
+          1.084276295085926,
+          0.9804030333193339
+        ],
+        [
+          0.6914569979912228,
+          0.5920948687728291
+        ],
+        [
+          0.46906018661823445,
+          0.3984103634697721
+        ],
+        [
+          0.38560533505703076,
+          0.3489605687251647
+        ],
+        [
+          0.34831463302977295,
+          0.3212194138029329
+        ],
+        [
+          0.3347102381236591,
+          0.3127480753722482
+        ],
+        [
+          0.3300083544981973,
+          0.3118553013392631
+        ],
+        [
+          0.32484097313283405,
+          0.31203677379630046
+        ]
+      ],
+      "penalties": [
+        1e-07,
+        1e-06,
+        1e-05,
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ],
+      "feature_dimension": 8192,
+      "fit_series": 1024,
+      "tuning_series": 256,
+      "fit_mse_against_shuffled_coefficient": 0.3017724501209583
+    },
+    {
+      "fit_coefficient_mse": 0.30549979403690286,
+      "tune_coefficient_mse": 0.3261270793868918,
+      "tune_forecast_excess": 0.3251965916845513,
+      "key": "shuffled_L4H2_h65536",
+      "history": 65536,
+      "coefficient_mse_vs_bayes": 0.30824096984903754,
+      "forecast_mse": 0.2757625772346266,
+      "forecast_excess_vs_bayes": 0.27552619087313984,
+      "log_variance_mse": 0.3291266980791149,
+      "selected_penalty": [
+        1.0,
+        0.1
+      ],
+      "tuning_mse": [
+        [
+          0.7408783259925982,
+          0.8481651645359922
+        ],
+        [
+          0.584144765948131,
+          0.6532072565059295
+        ],
+        [
+          0.4013767458802667,
+          0.4318639219740564
+        ],
+        [
+          0.33353229826057323,
+          0.34512409782238085
+        ],
+        [
+          0.3316025830274779,
+          0.3163624163700716
+        ],
+        [
+          0.333661004073986,
+          0.3130743104355894
+        ],
+        [
+          0.3312638436306763,
+          0.31273293647955813
+        ],
+        [
+          0.3261270789378402,
+          0.3131780761893458
+        ]
+      ],
+      "penalties": [
+        1e-07,
+        1e-06,
+        1e-05,
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ],
+      "feature_dimension": 8192,
+      "fit_series": 1024,
+      "tuning_series": 256,
+      "fit_mse_against_shuffled_coefficient": 0.3019096688517094
+    },
+    {
+      "fit_coefficient_mse": 0.3041844047205315,
+      "tune_coefficient_mse": 0.3246238446947911,
+      "tune_forecast_excess": 0.32486226963195497,
+      "key": "shuffled_L4H3_h65536",
+      "history": 65536,
+      "coefficient_mse_vs_bayes": 0.3068033959785151,
+      "forecast_mse": 0.2745798768530993,
+      "forecast_excess_vs_bayes": 0.27434330972646037,
+      "log_variance_mse": 0.3255572389352354,
+      "selected_penalty": [
+        1.0,
+        0.1
+      ],
+      "tuning_mse": [
+        [
+          1.1341875860885535,
+          1.707318135240864
+        ],
+        [
+          0.7437741621262176,
+          0.9801808519041092
+        ],
+        [
+          0.49918141029131957,
+          0.5139616345975708
+        ],
+        [
+          0.40410042501959753,
+          0.3662418024730413
+        ],
+        [
+          0.35472344788327237,
+          0.3285269330492455
+        ],
+        [
+          0.3366728113969647,
+          0.31238838256276785
+        ],
+        [
+          0.33045080789411424,
+          0.30902156759740085
+        ],
+        [
+          0.32462384464371163,
+          0.311357294449241
+        ]
+      ],
+      "penalties": [
+        1e-07,
+        1e-06,
+        1e-05,
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ],
+      "feature_dimension": 8192,
+      "fit_series": 1024,
+      "tuning_series": 256,
+      "fit_mse_against_shuffled_coefficient": 0.30167997585935746
+    },
+    {
+      "fit_coefficient_mse": 0.3054413809202491,
+      "tune_coefficient_mse": 0.3260886569944276,
+      "tune_forecast_excess": 0.3255696955113304,
+      "key": "shuffled_L4H4_h65536",
+      "history": 65536,
+      "coefficient_mse_vs_bayes": 0.30813557143229997,
+      "forecast_mse": 0.27635626333862073,
+      "forecast_excess_vs_bayes": 0.2761190227579181,
+      "log_variance_mse": 0.33133914630945915,
+      "selected_penalty": [
+        1.0,
+        0.01
+      ],
+      "tuning_mse": [
+        [
+          1.0182504586202168,
+          0.8496848391682846
+        ],
+        [
+          0.6791982027485124,
+          0.5149742053735147
+        ],
+        [
+          0.4266067196795831,
+          0.35983254601417936
+        ],
+        [
+          0.34557988172913223,
+          0.3272910831614694
+        ],
+        [
+          0.33707198681784756,
+          0.3141107006146961
+        ],
+        [
+          0.3356057208731461,
+          0.31185984422226015
+        ],
+        [
+          0.3320724203494546,
+          0.31260893411493856
+        ],
+        [
+          0.3260886569182797,
+          0.3126579498077932
+        ]
+      ],
+      "penalties": [
+        1e-07,
+        1e-06,
+        1e-05,
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ],
+      "feature_dimension": 8192,
+      "fit_series": 1024,
+      "tuning_series": 256,
+      "fit_mse_against_shuffled_coefficient": 0.3018758250813578
+    },
+    {
+      "fit_coefficient_mse": 0.30202594874691924,
+      "tune_coefficient_mse": 0.3223302582269454,
+      "tune_forecast_excess": 0.32173647134139055,
+      "key": "mean_only_h65536",
+      "history": 65536,
+      "coefficient_mse_vs_bayes": 0.30472628846986755,
+      "forecast_mse": 0.2731072197170409,
+      "forecast_excess_vs_bayes": 0.2728723550965846,
+      "log_variance_mse": 0.3270194818439735,
+      "fit_series": 1024
+    }
+  ]
+}

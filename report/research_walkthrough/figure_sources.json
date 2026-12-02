@@ -1,0 +1,142 @@
+[
+  {
+    "path": "report/research_walkthrough/assets/current_baseline.png",
+    "sha256": "97ad85e1da051ac4a2290bd82dfd9670a863402da08d9ca1fff717206c792f48",
+    "caption": "These are the current matched-cohort comparisons, not the severe degradation curves from the early report.",
+    "cohort": "Current shared cohort \u00b7 2,048 series \u00b7 3 seeds",
+    "provenance": "results/2026-11-30-fixed-cohort-comparison/metrics.csv"
+  },
+  {
+    "path": "results/2026-11-24-reference4x256-40k/long_history_lr0.0001.png",
+    "sha256": "c744473efa9e877108ee392d9fc80ed94a94f4451ea80f09046c7a9629ba3138",
+    "caption": "40k small-batch steps, alternating 64/2k histories. This motivated the investigation, but it is not the current baseline.",
+    "cohort": "Historical \u00b7 512 validation series \u00b7 3 seeds",
+    "provenance": "results/2026-11-24-reference4x256-40k/long_history_lr0.0001.png"
+  },
+  {
+    "path": "results/2026-11-25-fixed512-baseline-three-seeds/history.png",
+    "sha256": "860349a10858eaa685645203b830d0e4221fbb03c51f12a8ec84ef59932845a6",
+    "caption": "GDN retains some benefit from full history; resetting is no longer a general fix. The Transformer shown here stops at 16k; newer evaluations extend it to 64k.",
+    "cohort": "Earlier development cohort \u00b7 512 series \u00b7 3 seeds",
+    "provenance": "results/2026-11-25-fixed512-baseline-three-seeds/history.png"
+  },
+  {
+    "path": "report/research_walkthrough/assets/training_context.png",
+    "sha256": "70ef5416257ea4cae842488d925fce8cc0a7d4f42729c2fd9b913f7535d4a68f",
+    "caption": "The improvement extends beyond the training length, but GDN still gains much less from very long histories than the Transformer.",
+    "cohort": "Current shared cohort \u00b7 2,048 series \u00b7 3 seeds",
+    "provenance": "results/2026-11-30-fixed-cohort-comparison/metrics.csv"
+  },
+  {
+    "path": "results/2026-11-25-ar-context-sweep/full_history.png",
+    "sha256": "344b7552852d5164182b5fc8d1559502911488bbde1af3654323d95e15464fdb",
+    "caption": "This includes training-length changes for both architectures. The Transformer is less sensitive to training length in these runs; this is a separate earlier cohort.",
+    "cohort": "Earlier development cohort \u00b7 512 series \u00b7 2 seeds",
+    "provenance": "results/2026-11-25-ar-context-sweep/full_history.png"
+  },
+  {
+    "path": "results/2026-11-26-gdn-head-probes-five-seeds/training_lengths_overlaid.png",
+    "sha256": "10b6bbbec316f05ee564f117b040b093da20c77acadd24cfa8233104ea916919",
+    "caption": "Solid lines are native forecasts; dashed lines are supervised probes. The selected head and fitted readout can change with evaluation length. Seed variation is substantial.",
+    "cohort": "Probe cohort \u00b7 512 evaluation series \u00b7 5 seeds",
+    "provenance": "results/2026-11-26-gdn-head-probes-five-seeds/training_lengths_overlaid.png"
+  },
+  {
+    "path": "results/2026-11-26-gdn-final-head-refits/forecast_summary.png",
+    "sha256": "0eddd5cbdc6a0491ffe8e993f522dd83ab765962b9705c49419ab880d704150a",
+    "caption": "Refitting the final affine head helps, but leaves a large gap. A 64k-fitted head on the 512-trained backbone remains worse on average than the native 4k-trained model.",
+    "cohort": "Separate refit cohort \u00b7 2,048 evaluation series \u00b7 5 seeds",
+    "provenance": "results/2026-11-26-gdn-final-head-refits/forecast_summary.png"
+  },
+  {
+    "path": "results/2026-11-28-gdn-memory-diagnostics/final_layer_by_seed.png",
+    "sha256": "97188b89c975af9a4ee4a38fe5ec836340464d3c5a31b84cfe259308bb8bb361",
+    "caption": "This decomposes write-time contributions within a layer on recorded activations. Norm contributions are not amounts of useful information.",
+    "cohort": "Exploratory traces \u00b7 16 series per seed \u00b7 3 seeds",
+    "provenance": "results/2026-11-28-gdn-memory-diagnostics/final_layer_by_seed.png"
+  },
+  {
+    "path": "results/2026-11-28-gdn-keys-only/history_mean.png",
+    "sha256": "b82a0e01ae7c01f163ac521d7b5a2d4bd9aab1fa4a33bddf9dd02c30b2f27361",
+    "caption": "All adaptation arms use 16k history, 1,000 steps and 131.072M added positions. K-only is worse than K plus a learned scalar; K+a_proj is close in mean to full tuning.",
+    "cohort": "Historical adaptation cohort \u00b7 2,048 series \u00b7 3 seeds",
+    "provenance": "results/2026-11-28-gdn-keys-only/history_mean.png"
+  },
+  {
+    "path": "results/2026-11-27-gdn-adaptation-context/history_by_context.png",
+    "sha256": "d4c52a802991d01f16d4441a9395a169b37091e777e081e48ace8edab1a92572",
+    "caption": "Full and restricted runs match added positions and steps within the sweep. Their long-history curves remain approximately flat.",
+    "cohort": "Historical adaptation cohort \u00b7 2,048 series \u00b7 3 seeds",
+    "provenance": "results/2026-11-27-gdn-adaptation-context/history_by_context.png"
+  },
+  {
+    "path": "results/2026-11-28-gdn-parameter-swaps/history_mean.png",
+    "sha256": "a4f565e2316fa2e211db3b16dcbe8b0f21b3a9221cf55ff6691ce0a5bea7d2d1",
+    "caption": "Changing back only keys or only the decay scalar tests dependence on those components. A swapped checkpoint is not an independently trained K-only model.",
+    "cohort": "Separate swap cohort \u00b7 2,048 series \u00b7 3 seeds",
+    "provenance": "results/2026-11-28-gdn-parameter-swaps/history_mean.png"
+  },
+  {
+    "path": "report/research_walkthrough/assets/matched_continuation.png",
+    "sha256": "d1f522d30e1df7174c022610d1cef2c2b87f51a8b408d1d937103e392d36a744",
+    "caption": "At 64k, reset / detached carry / full backprop mean errors are 3.70\u00d710\u207b\u2074 / 1.41\u00d710\u207b\u2074 / 7.95\u00d710\u207b\u2075. The ordering holds in every seed. The Transformer is a separately trained reference.",
+    "cohort": "Current shared cohort \u00b7 2,048 series \u00b7 3 seeds",
+    "provenance": "results/2026-11-30-fixed-cohort-comparison/metrics.csv"
+  },
+  {
+    "path": "results/2026-11-30-cpu-predictor-audit/surrogate_agreement.png",
+    "sha256": "ff256e6f8c3056cb4920f0af83c6847f0a91ec845a66e2ace2b0fbb37431b029",
+    "caption": "Lower here means closer to the model\u2019s predictions, not lower forecasting error. A rule is selected on 512 series and compared on the remaining 1,536.",
+    "cohort": "Current cohort split \u00b7 24 checkpoints \u00b7 3 seeds per condition",
+    "provenance": "results/2026-11-30-cpu-predictor-audit/surrogate_agreement.png"
+  },
+  {
+    "path": "results/2026-11-30-sensitivity-audit/aligned_response.png",
+    "sha256": "d20a477f1dffa5db1c85bde509b3a49a04532f484af85adb53b8d40850b1bdae",
+    "caption": "The Transformer stays close to matched gain across age bands. Longer GDN training and full continuation reduce the imbalance but leave it substantial.",
+    "cohort": "Canonical subset \u00b7 128 series \u00b7 3 seeds",
+    "provenance": "results/2026-11-30-sensitivity-audit/aligned_response.png"
+  },
+  {
+    "path": "results/2026-11-30-sensitivity-audit/gain_by_history.png",
+    "sha256": "13211f27375a432652d6e8dae7cad120302c52f565bbfcd04255965aef80d26f",
+    "caption": "Reset continuation remains close to the original short-context model; detached carry is intermediate.",
+    "cohort": "Canonical subset \u00b7 128 series \u00b7 3 seeds",
+    "provenance": "results/2026-11-30-sensitivity-audit/gain_by_history.png"
+  },
+  {
+    "path": "results/2026-11-30-sensitivity-audit/sensitivity_by_seed.png",
+    "sha256": "4babdb14d6a6191e85e7f2c9c598ae605bb5e9bf0ea46a15670983bc7e35366e",
+    "caption": "Transformer\u2019s third seed is 187, versus GDN\u2019s 188; the panel labels make this explicit.",
+    "cohort": "Canonical subset \u00b7 128 series \u00b7 3 seeds",
+    "provenance": "results/2026-11-30-sensitivity-audit/sensitivity_by_seed.png"
+  },
+  {
+    "path": "results/2026-11-30-sensitivity-audit/perturbation_sizes.png",
+    "sha256": "e6a5b22cb0e3f15fde641468bb245d8d1fdab4221f000eb5debd76588ad9ed26",
+    "caption": "The smallest responses can be affected by finite-precision arithmetic.",
+    "cohort": "Canonical subset \u00b7 128 series \u00b7 3 seeds",
+    "provenance": "results/2026-11-30-sensitivity-audit/perturbation_sizes.png"
+  },
+  {
+    "path": "results/2026-11-30-sensitivity-audit/discounted_response_comparison.png",
+    "sha256": "0f3f5a65e28038c6d2135d4efb83c77ab8d8726cf5f9bc711fb82bfdeb03d1d9",
+    "caption": "The estimator half-lives are fixed from the earlier grid; no neural model is fitted here.",
+    "cohort": "Canonical subset \u00b7 128 series \u00b7 3 seeds",
+    "provenance": "results/2026-11-30-sensitivity-audit/discounted_response_comparison.png"
+  },
+  {
+    "path": "results/2026-11-30-sensitivity-audit/sensitivity_16k.png",
+    "sha256": "f3f651c3b3a6be5e4c0e57caac646ce0859cf645d9fc81e36cec3a0fbb2c09ef",
+    "caption": "The right-hand panel has a different interpretation: RMS response normalized by the aligned Bayes response. It is not forecasting accuracy.",
+    "cohort": "Canonical subset \u00b7 128 series \u00b7 3 seeds",
+    "provenance": "results/2026-11-30-sensitivity-audit/sensitivity_16k.png"
+  },
+  {
+    "path": "results/2026-11-28-nonlinear-replication/history_mean.png",
+    "sha256": "87cd58d6ebbb6b3026122a70b4c523a1ca129322352d0ae3bf3ec269e3b5303a",
+    "caption": "On the 32-feature task, the tested GDN baselines outperform the Transformer baseline. Both architectures remain far from Bayes, and Transformer no longer reliably benefits from long history.",
+    "cohort": "Separate nonlinear cohort \u00b7 2,048 series \u00b7 2 seeds",
+    "provenance": "results/2026-11-28-nonlinear-replication/history_mean.png"
+  }
+]

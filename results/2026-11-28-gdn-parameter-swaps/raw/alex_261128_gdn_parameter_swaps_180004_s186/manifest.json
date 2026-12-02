@@ -1,0 +1,328 @@
+{
+  "status": "finished",
+  "config": {
+    "protocol_version": 2,
+    "purpose": "Matched steps and positions across adaptation contexts and trainable subsets",
+    "model": {
+      "implementation": "reference",
+      "layers": 4,
+      "width": 256,
+      "heads": 4,
+      "key_dim": 64,
+      "expand_v": 2.0,
+      "intermediate_size": 768,
+      "chunk_size": 64,
+      "dtype": "float32",
+      "precision": "bfloat16",
+      "family": "gated_deltanet"
+    },
+    "data": {
+      "family": "ar1",
+      "bound": 0.95,
+      "noise_std": 0.5,
+      "initial_value": 0.0
+    },
+    "training": {
+      "data_seed": 410000000,
+      "lengths": [
+        512
+      ],
+      "tokens_per_step": 131072,
+      "steps": 2500,
+      "optimizer": "Adam",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "schedule": "warmup_cosine",
+      "grad_clip": 1.0,
+      "checkpoint_steps": [
+        625,
+        1250,
+        1875,
+        2500
+      ],
+      "log_every": 25,
+      "reset_every": 0,
+      "seed": 186,
+      "learning_rate": 0.0001,
+      "min_learning_rate": 1e-05,
+      "effective_data_seed": 410400000,
+      "total_training_tokens": 327680000,
+      "batch_size": 256,
+      "microbatch_size": 64,
+      "gradient_accumulation_steps": 4,
+      "warmup_positions": 8192000,
+      "sampler": "fixed_blocks_256_v1",
+      "series_per_run": 640000,
+      "expected_training_data_sha256": "169560a5c219daff3a35f8a889e565970f02c8b5a0ccbcaaf04ad79f28b99446"
+    },
+    "evaluation": {
+      "seed": 93080003,
+      "series": 2048,
+      "histories": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536
+      ]
+    },
+    "modal": {
+      "profile": "alexander-tian",
+      "gpu": "A100-80GB",
+      "cpu": 4,
+      "memory_mib": 24576,
+      "max_containers": 9,
+      "timeout_seconds": 2700,
+      "train_soft_limit_seconds": 2160,
+      "work_soft_limit_seconds": 2580,
+      "retries": 0
+    },
+    "wandb": {
+      "entity": "alexander-tian-ucb",
+      "project": "project182",
+      "username": "alexander-tian"
+    },
+    "source_sha256": {
+      "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+      "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+      "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+      "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+      "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+      "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+      "forecast_component_adapt.py": "ef06117294aa4c4411f4f7a5d9d71ead07f51edb0f7acd96a5e35074eb970b31",
+      "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002",
+      "forecast_memory_diagnostics.py": "18d1fc7482c954c3e96b389d02dd94231c2b998e8a1bb56e4f107da92d6ee235",
+      "forecast_scalar_decay.py": "617f1ae10ea23a78a001de7a60ce6587b2195e80f44a0ad7dc21cd53cc0a432a",
+      "forecast_parameter_swaps.py": "ef83cf13070f0b3c4bb7345f6f61b64e3ef2a9c2dd2dad0e742f1f2aa99c8020"
+    },
+    "arm": "all_keys_global_decay",
+    "run_name": "alex_261128_gdn_parameter_swaps_180004_s186",
+    "kind": "parameter_swaps",
+    "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186/state_step_2500.pt",
+    "checkpoint_sha256": "c2718b702ba7e0bdedb6ee9007d4322372a1849389f2a5411f07c73484c90578",
+    "original_run_name": "alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186",
+    "adaptation": {
+      "data_seed": 94030003,
+      "length": 16384,
+      "batch_size": 8,
+      "microbatch_size": 2,
+      "gradient_accumulation_steps": 4,
+      "steps": 1000,
+      "tokens_per_step": 131072,
+      "total_training_tokens": 131072000,
+      "optimizer": "Adam",
+      "fresh_optimizer": true,
+      "learning_rate": 3e-05,
+      "min_learning_rate": 3e-06,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "grad_clip": 1.0,
+      "schedule": "warmup_cosine",
+      "warmup_positions": 5242880,
+      "checkpoint_steps": [
+        25,
+        50,
+        100,
+        250,
+        500,
+        1000
+      ],
+      "objective": "all_position_noisy_next_observation_mse",
+      "scalar_learning_rate": 0.003
+    },
+    "adapt_eval": {
+      "validation_seed": 93040001,
+      "validation_series": 512,
+      "test_seed": 93040003,
+      "test_series": 2048,
+      "histories": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536
+      ],
+      "batch_size": 8,
+      "chunk_length": 4096,
+      "bootstrap_seed": 93040004,
+      "bootstrap_replicates": 2000,
+      "primary_step": 1000
+    },
+    "condition": "all_keys_global_decay",
+    "gate_profile": true,
+    "expected_trainable_names": [
+      "backbone.layers.0.attn.k_proj.weight",
+      "backbone.layers.1.attn.k_proj.weight",
+      "backbone.layers.2.attn.k_proj.weight",
+      "backbone.layers.3.attn.k_proj.weight",
+      "log_decay_scale"
+    ],
+    "adapted_path": "/artifacts/forecast_reference_train/alex_261128_gdn_scalar_decay_165119_all_keys_global_decay_s186/state_step_1000.pt",
+    "adapted_sha256": "9f6ea4c2b2282ed3dd202a128e693e7978aa7eeffed70532c7cbe566e9551ee2"
+  },
+  "run_name": "alex_261128_gdn_parameter_swaps_180004_s186",
+  "completed_variants": [
+    "keys0_decay0",
+    "keys1_decay0",
+    "keys0_decay1",
+    "keys1_decay1"
+  ],
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "cohort_sha256": "cf885401a606b8f969ad3c87b26bf2432992dfc91608214d74831933e6d92b0d",
+  "decay_multiplier": 0.43538564443588257,
+  "variant": "keys1_decay1",
+  "completed_series": 2048,
+  "metrics": {
+    "keys0_decay0": [
+      [
+        0.0005149375724959507,
+        0.0005149375724959507
+      ],
+      [
+        0.00037318566655814565,
+        0.0005451419827495618
+      ],
+      [
+        0.00034622583497518456,
+        0.0005661723760563659
+      ],
+      [
+        0.00039779716092969944,
+        0.0006302773974588887
+      ],
+      [
+        0.0003666235319587694,
+        0.0005852945354367679
+      ],
+      [
+        0.00041447626095369295,
+        0.0006098167664029204
+      ],
+      [
+        0.00038428215050539575,
+        0.0006137212636305461
+      ],
+      [
+        0.00036946991520646626,
+        0.0005487558472292249
+      ]
+    ],
+    "keys1_decay0": [
+      [
+        0.0009065097699476794,
+        0.0009065097699476794
+      ],
+      [
+        0.0007581953478292836,
+        0.0008887966260369351
+      ],
+      [
+        0.0006717934739377011,
+        0.0009453968087744435
+      ],
+      [
+        0.0007070943279175268,
+        0.0011102188097510072
+      ],
+      [
+        0.0006599760099929786,
+        0.000995214735465556
+      ],
+      [
+        0.0007328269146579279,
+        0.0010560202255978119
+      ],
+      [
+        0.0006286442942608575,
+        0.0009239404574034986
+      ],
+      [
+        0.0007023738978888163,
+        0.0009625267053778964
+      ]
+    ],
+    "keys0_decay1": [
+      [
+        0.000896725861468012,
+        0.000896725861468012
+      ],
+      [
+        0.0008636150778291557,
+        0.0008837219982558693
+      ],
+      [
+        0.0008436409801753955,
+        0.0008465995534872697
+      ],
+      [
+        0.000877001909198597,
+        0.0008654667913617043
+      ],
+      [
+        0.0008592531958992449,
+        0.0008513198762503329
+      ],
+      [
+        0.0008823795944854015,
+        0.0008594597465929801
+      ],
+      [
+        0.0009314055284340353,
+        0.0009429020558170649
+      ],
+      [
+        0.0008744045341227782,
+        0.0008333620765442094
+      ]
+    ],
+    "keys1_decay1": [
+      [
+        0.0004912649431999517,
+        0.0004912649431999517
+      ],
+      [
+        0.0002892320520011319,
+        0.0005323436201862212
+      ],
+      [
+        0.0001489137016478364,
+        0.0005182227573549984
+      ],
+      [
+        0.00010572354162442389,
+        0.0006214104642522006
+      ],
+      [
+        9.802787260223807e-05,
+        0.000539068322873009
+      ],
+      [
+        9.670356802572043e-05,
+        0.0005852028659224723
+      ],
+      [
+        9.555484647501042e-05,
+        0.0005819799203404155
+      ],
+      [
+        0.0001079741624749321,
+        0.0005229786456503533
+      ]
+    ]
+  },
+  "elapsed_seconds": 651.685410307
+}

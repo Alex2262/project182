@@ -1,0 +1,247 @@
+{
+  "status": "finished",
+  "run_name": "alex_261130_fixed_comparison_154156_gated_deltanet_l1024_s185",
+  "config": {
+    "protocol_version": 3,
+    "purpose": "AR(1) fixed-context sweep with identical total positions, positions per step, steps, and LR schedule",
+    "model": {
+      "implementation": "reference",
+      "layers": 4,
+      "width": 256,
+      "heads": 4,
+      "key_dim": 64,
+      "expand_v": 2.0,
+      "intermediate_size": 768,
+      "chunk_size": 64,
+      "dtype": "float32",
+      "precision": "bfloat16",
+      "family": "gated_deltanet"
+    },
+    "data": {
+      "family": "ar1",
+      "bound": 0.95,
+      "noise_std": 0.5,
+      "initial_value": 0.0
+    },
+    "training": {
+      "data_seed": 410000000,
+      "lengths": [
+        1024
+      ],
+      "tokens_per_step": 131072,
+      "steps": 2500,
+      "optimizer": "Adam",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "schedule": "warmup_cosine",
+      "grad_clip": 1.0,
+      "checkpoint_steps": [
+        625,
+        1250,
+        1875,
+        2500
+      ],
+      "log_every": 25,
+      "reset_every": 0,
+      "seed": 185,
+      "learning_rate": 0.0001,
+      "min_learning_rate": 1e-05,
+      "effective_data_seed": 410300000,
+      "total_training_tokens": 327680000,
+      "batch_size": 128,
+      "microbatch_size": 32,
+      "gradient_accumulation_steps": 4,
+      "warmup_positions": 8192000,
+      "sampler": "fixed_blocks_256_v1",
+      "series_per_run": 320000,
+      "expected_training_data_sha256": null
+    },
+    "evaluation": {
+      "origins": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536
+      ],
+      "policies": [
+        "full",
+        "window512"
+      ],
+      "window": 512,
+      "seed": 920000000,
+      "series": 512,
+      "confirmation_set_opened": false,
+      "precision_audit_seed": 185,
+      "precision_audit_origins": [
+        2048,
+        16384
+      ],
+      "precision_audit_series": 4,
+      "during_training_every": 125,
+      "precision_audit_arm": "lr1e4",
+      "batch_size": 8,
+      "precision_audit_enabled": false,
+      "checkpoint_origins": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384
+      ]
+    },
+    "modal": {
+      "profile": "alexander-tian",
+      "gpu": "H100",
+      "cpu": 4,
+      "memory_mib": 24576,
+      "max_containers": 12,
+      "timeout_seconds": 3600,
+      "train_soft_limit_seconds": 2160,
+      "work_soft_limit_seconds": 3540,
+      "retries": 0,
+      "budget_usd": 40
+    },
+    "wandb": {
+      "entity": "alexander-tian-ucb",
+      "project": "project182",
+      "username": "alexander-tian"
+    },
+    "source_sha256": {
+      "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+      "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+      "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+      "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+      "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+      "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+      "forecast_component_adapt.py": "ef06117294aa4c4411f4f7a5d9d71ead07f51edb0f7acd96a5e35074eb970b31",
+      "forecast_matched_baseline_eval.py": "b65a22a01401e15611ac8c5db1278668a7545f6bb2cc8fb86dbc8cd9777e1e69"
+    },
+    "arm": "baseline_gated_deltanet",
+    "run_name": "alex_261130_fixed_comparison_154156_gated_deltanet_l1024_s185",
+    "kind": "matched_baseline_evaluation",
+    "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_ar_context_191454_l1024_gated_deltanet_s185/state_step_2500.pt",
+    "checkpoint_sha256": "0badd426082911554a3ca0906c8ac9ae7163e567dca57f4052ddfdc007eea996",
+    "comparison_protocol": {
+      "protocol_id": "ar1_comparison_v1",
+      "purpose": "Fixed repeatedly inspected comparison/validation cohort; final confirmation must use a separate unopened cohort",
+      "series_seed": 93090003,
+      "series_count": 2048,
+      "histories": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536
+      ],
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "history_semantics": "Nested prefixes of the same series. At history t, forecast y[t+1] from y[0:t+1]. Full-history inference, no resets between query positions.",
+      "reference_array_sha256": {
+        "theta": "57a8348aacd3a6b67b25c43023dea01f578fa92c979c447116f9c849244f37c1",
+        "query": "0475f1dcd32152cd584f82a730b72b028c007592b30ae5c5dd04e400c5e0aa29",
+        "oracle": "66a97529cd90caa97b5588eb0f4a79b2d9235c51fda05f390895a81a2d52e2e3",
+        "bayes": "da907001d0eec0c54c93a1c831e64998789aa7a8bbe95bc9317b4ba493d54056",
+        "histories": "3064473724e67a7988867629b2513cefed04b7c398bb80f88ce08ebbf6c2ebf0"
+      },
+      "sampler_source_sha256": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+      "sampler_numpy_version": "2.2.6",
+      "reference_source": "results/2026-11-29-gdn-history-gradient/raw/alex_261129_history_gradient_185702_full_s185/test_reference.npz",
+      "comparison_rule": "Evaluate every checkpoint on this entire fixed cohort before plotting or computing paired comparisons. A seed alone is insufficient: preserve series count, sampler version, query positions, and hashes."
+    },
+    "adapt_eval": {
+      "test_seed": 93090003,
+      "test_series": 2048,
+      "histories": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536
+      ],
+      "batch_size": 8,
+      "chunk_length": 4096
+    }
+  },
+  "completed_steps": 0,
+  "completed_series": 2048,
+  "model_sha256_before": "1ae3cc53998e70a1b114c1e125b63dee192973ec430631ccbfefff406331e87d",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "5.6.2",
+    "fla-core": "0.6.0",
+    "triton": "3.7.1"
+  },
+  "comparison_protocol_verified": {
+    "theta": "57a8348aacd3a6b67b25c43023dea01f578fa92c979c447116f9c849244f37c1",
+    "query": "0475f1dcd32152cd584f82a730b72b028c007592b30ae5c5dd04e400c5e0aa29",
+    "oracle": "66a97529cd90caa97b5588eb0f4a79b2d9235c51fda05f390895a81a2d52e2e3",
+    "bayes": "da907001d0eec0c54c93a1c831e64998789aa7a8bbe95bc9317b4ba493d54056",
+    "histories": "3064473724e67a7988867629b2513cefed04b7c398bb80f88ce08ebbf6c2ebf0"
+  },
+  "complete_stream_sha256": "5aceb957f34077581c9b3a62603fde610a60c2a852517142dc7e24371cb2045f",
+  "test_cohort_sha256": "f9610f6bfaa1d8b85a50769fc7c80f3c70c037df71127e54725e54abcbc4c6c6",
+  "elapsed_seconds": 280.828234667,
+  "test": [
+    {
+      "history": 512,
+      "oracle_mse": 0.0005043487984449418,
+      "bayes_distance": 4.819359428597784e-05
+    },
+    {
+      "history": 1024,
+      "oracle_mse": 0.00027325680322875227,
+      "bayes_distance": 5.0077172442336196e-05
+    },
+    {
+      "history": 2048,
+      "oracle_mse": 0.000219476403287049,
+      "bayes_distance": 8.804522112517861e-05
+    },
+    {
+      "history": 4096,
+      "oracle_mse": 0.00020226647240445588,
+      "bayes_distance": 0.00014295543157217242
+    },
+    {
+      "history": 8192,
+      "oracle_mse": 0.0002193298690344218,
+      "bayes_distance": 0.0001968440930511545
+    },
+    {
+      "history": 16384,
+      "oracle_mse": 0.000271134821122531,
+      "bayes_distance": 0.0002630149089552486
+    },
+    {
+      "history": 32768,
+      "oracle_mse": 0.00029848255829061906,
+      "bayes_distance": 0.00028888317793856414
+    },
+    {
+      "history": 65536,
+      "oracle_mse": 0.00031722636450912947,
+      "bayes_distance": 0.0003109549630525777
+    }
+  ],
+  "model_sha256_after": "1ae3cc53998e70a1b114c1e125b63dee192973ec430631ccbfefff406331e87d"
+}

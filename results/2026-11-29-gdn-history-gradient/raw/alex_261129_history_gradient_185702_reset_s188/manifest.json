@@ -1,0 +1,522 @@
+{
+  "status": "finished",
+  "run_name": "alex_261129_history_gradient_185702_reset_s188",
+  "config": {
+    "protocol_version": 3,
+    "purpose": "Matched steps and positions across adaptation contexts and trainable subsets",
+    "model": {
+      "implementation": "reference",
+      "layers": 4,
+      "width": 256,
+      "heads": 4,
+      "key_dim": 64,
+      "expand_v": 2.0,
+      "intermediate_size": 768,
+      "chunk_size": 64,
+      "dtype": "float32",
+      "precision": "bfloat16",
+      "family": "gated_deltanet"
+    },
+    "data": {
+      "family": "ar1",
+      "bound": 0.95,
+      "noise_std": 0.5,
+      "initial_value": 0.0
+    },
+    "training": {
+      "data_seed": 410000000,
+      "lengths": [
+        512
+      ],
+      "tokens_per_step": 131072,
+      "steps": 2500,
+      "optimizer": "Adam",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "schedule": "warmup_cosine",
+      "grad_clip": 1.0,
+      "checkpoint_steps": [
+        625,
+        1250,
+        1875,
+        2500
+      ],
+      "log_every": 25,
+      "reset_every": 0,
+      "seed": 188,
+      "learning_rate": 0.0001,
+      "min_learning_rate": 1e-05,
+      "effective_data_seed": 410600000,
+      "total_training_tokens": 327680000,
+      "batch_size": 256,
+      "microbatch_size": 64,
+      "gradient_accumulation_steps": 4,
+      "warmup_positions": 8192000,
+      "sampler": "fixed_blocks_256_v1",
+      "series_per_run": 640000,
+      "expected_training_data_sha256": null
+    },
+    "evaluation": {
+      "origins": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536
+      ],
+      "policies": [
+        "full",
+        "window512"
+      ],
+      "window": 512,
+      "seed": 920000000,
+      "series": 512,
+      "confirmation_set_opened": false,
+      "precision_audit_seed": 185,
+      "precision_audit_origins": [
+        2048,
+        16384
+      ],
+      "precision_audit_series": 4,
+      "during_training_every": 125,
+      "precision_audit_arm": "lr1e4",
+      "batch_size": 8,
+      "precision_audit_enabled": false,
+      "checkpoint_origins": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384
+      ]
+    },
+    "modal": {
+      "profile": "alexander-tian",
+      "gpu": "A100-80GB",
+      "cpu": 4,
+      "memory_mib": 24576,
+      "max_containers": 9,
+      "timeout_seconds": 5400,
+      "train_soft_limit_seconds": 5280,
+      "work_soft_limit_seconds": 5280,
+      "retries": 0
+    },
+    "wandb": {
+      "entity": "alexander-tian-ucb",
+      "project": "project182",
+      "username": "alexander-tian"
+    },
+    "source_sha256": {
+      "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+      "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+      "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+      "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+      "forecast_component_adapt.py": "ef06117294aa4c4411f4f7a5d9d71ead07f51edb0f7acd96a5e35074eb970b31",
+      "forecast_history_gradient.py": "6eee1b7b581145f299bada446587d1671d55499df642dfee8c0d2a529580bdef",
+      "forecast_history_gradient_fast.py": "c4fc6a43e6e3689614db606635382aa934c4e7fbbcd41019c53d4c45afde37af"
+    },
+    "arm": "reset",
+    "run_name": "alex_261129_history_gradient_185702_reset_s188",
+    "kind": "history_gradient",
+    "checkpoint_path": "/artifacts/forecast_reference_train/alex_261126_gdn_endpoint_seeds_152610_l512_gated_deltanet_s188/state_step_2500.pt",
+    "checkpoint_sha256": "72ad4947ba5a1d9c133a350fe6fd6a8578c621f32a2502f2caa09ae7971d5ca7",
+    "adaptation": {
+      "data_seed": 94030003,
+      "length": 16384,
+      "batch_size": 8,
+      "microbatch_size": 2,
+      "gradient_accumulation_steps": 4,
+      "steps": 1000,
+      "tokens_per_step": 131072,
+      "total_training_tokens": 131072000,
+      "optimizer": "Adam",
+      "fresh_optimizer": true,
+      "learning_rate": 3e-05,
+      "min_learning_rate": 3e-06,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "grad_clip": 1.0,
+      "schedule": "warmup_cosine",
+      "warmup_positions": 5242880,
+      "checkpoint_steps": [
+        100,
+        250,
+        500,
+        1000
+      ],
+      "objective": "all_position_noisy_next_observation_mse"
+    },
+    "adapt_eval": {
+      "validation_seed": 93090001,
+      "validation_series": 256,
+      "test_seed": 93090003,
+      "test_series": 2048,
+      "histories": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536
+      ],
+      "batch_size": 8,
+      "chunk_length": 4096,
+      "bootstrap_seed": 93090004,
+      "bootstrap_replicates": 2000,
+      "primary_step": 1000,
+      "validation_histories": [
+        512,
+        4096,
+        16384,
+        65536
+      ]
+    },
+    "condition": "reset",
+    "gate_profile": false,
+    "expected_trainable_names": [
+      "backbone.layers.0.attn.A_log",
+      "backbone.layers.0.attn.a_proj.weight",
+      "backbone.layers.0.attn.b_proj.weight",
+      "backbone.layers.0.attn.dt_bias",
+      "backbone.layers.0.attn.g_proj.weight",
+      "backbone.layers.0.attn.k_conv1d.weight",
+      "backbone.layers.0.attn.k_proj.weight",
+      "backbone.layers.0.attn.o_norm.weight",
+      "backbone.layers.0.attn.o_proj.weight",
+      "backbone.layers.0.attn.q_conv1d.weight",
+      "backbone.layers.0.attn.q_proj.weight",
+      "backbone.layers.0.attn.v_conv1d.weight",
+      "backbone.layers.0.attn.v_proj.weight",
+      "backbone.layers.0.attn_norm.weight",
+      "backbone.layers.0.mlp.down_proj.weight",
+      "backbone.layers.0.mlp.gate_proj.weight",
+      "backbone.layers.0.mlp.up_proj.weight",
+      "backbone.layers.0.mlp_norm.weight",
+      "backbone.layers.1.attn.A_log",
+      "backbone.layers.1.attn.a_proj.weight",
+      "backbone.layers.1.attn.b_proj.weight",
+      "backbone.layers.1.attn.dt_bias",
+      "backbone.layers.1.attn.g_proj.weight",
+      "backbone.layers.1.attn.k_conv1d.weight",
+      "backbone.layers.1.attn.k_proj.weight",
+      "backbone.layers.1.attn.o_norm.weight",
+      "backbone.layers.1.attn.o_proj.weight",
+      "backbone.layers.1.attn.q_conv1d.weight",
+      "backbone.layers.1.attn.q_proj.weight",
+      "backbone.layers.1.attn.v_conv1d.weight",
+      "backbone.layers.1.attn.v_proj.weight",
+      "backbone.layers.1.attn_norm.weight",
+      "backbone.layers.1.mlp.down_proj.weight",
+      "backbone.layers.1.mlp.gate_proj.weight",
+      "backbone.layers.1.mlp.up_proj.weight",
+      "backbone.layers.1.mlp_norm.weight",
+      "backbone.layers.2.attn.A_log",
+      "backbone.layers.2.attn.a_proj.weight",
+      "backbone.layers.2.attn.b_proj.weight",
+      "backbone.layers.2.attn.dt_bias",
+      "backbone.layers.2.attn.g_proj.weight",
+      "backbone.layers.2.attn.k_conv1d.weight",
+      "backbone.layers.2.attn.k_proj.weight",
+      "backbone.layers.2.attn.o_norm.weight",
+      "backbone.layers.2.attn.o_proj.weight",
+      "backbone.layers.2.attn.q_conv1d.weight",
+      "backbone.layers.2.attn.q_proj.weight",
+      "backbone.layers.2.attn.v_conv1d.weight",
+      "backbone.layers.2.attn.v_proj.weight",
+      "backbone.layers.2.attn_norm.weight",
+      "backbone.layers.2.mlp.down_proj.weight",
+      "backbone.layers.2.mlp.gate_proj.weight",
+      "backbone.layers.2.mlp.up_proj.weight",
+      "backbone.layers.2.mlp_norm.weight",
+      "backbone.layers.3.attn.A_log",
+      "backbone.layers.3.attn.a_proj.weight",
+      "backbone.layers.3.attn.b_proj.weight",
+      "backbone.layers.3.attn.dt_bias",
+      "backbone.layers.3.attn.g_proj.weight",
+      "backbone.layers.3.attn.k_conv1d.weight",
+      "backbone.layers.3.attn.k_proj.weight",
+      "backbone.layers.3.attn.o_norm.weight",
+      "backbone.layers.3.attn.o_proj.weight",
+      "backbone.layers.3.attn.q_conv1d.weight",
+      "backbone.layers.3.attn.q_proj.weight",
+      "backbone.layers.3.attn.v_conv1d.weight",
+      "backbone.layers.3.attn.v_proj.weight",
+      "backbone.layers.3.attn_norm.weight",
+      "backbone.layers.3.mlp.down_proj.weight",
+      "backbone.layers.3.mlp.gate_proj.weight",
+      "backbone.layers.3.mlp.up_proj.weight",
+      "backbone.layers.3.mlp_norm.weight",
+      "backbone.norm.weight",
+      "input.bias",
+      "input.weight",
+      "output.bias",
+      "output.weight"
+    ],
+    "preflight": false,
+    "forward_execution": "layerwise_batched_v1",
+    "implementation_benchmark": {
+      "run_name": "alex_261129_history_gradient_bench_182249",
+      "path": "/artifacts/history_gradient_benchmarks/alex_261129_history_gradient_bench_182249/benchmark.json"
+    }
+  },
+  "completed_steps": 1000,
+  "training_positions": 131072000,
+  "validation": {
+    "0": [
+      {
+        "history": 512,
+        "oracle_mse": 0.0005818656765380478,
+        "bayes_distance": 7.366327713987617e-05,
+        "bayes_mse": 0.00044454730112487005
+      },
+      {
+        "history": 4096,
+        "oracle_mse": 0.0005744186300361162,
+        "bayes_distance": 0.00042556239977300354,
+        "bayes_mse": 6.700019466991897e-05
+      },
+      {
+        "history": 16384,
+        "oracle_mse": 0.0004949557902412262,
+        "bayes_distance": 0.0004750118779240515,
+        "bayes_mse": 1.839147238551356e-05
+      },
+      {
+        "history": 65536,
+        "oracle_mse": 0.0005778200365952489,
+        "bayes_distance": 0.0005693991964033095,
+        "bayes_mse": 3.833352072987179e-06
+      }
+    ],
+    "100": [
+      {
+        "history": 512,
+        "oracle_mse": 0.0012005799470634882,
+        "bayes_distance": 0.0007673126597435518,
+        "bayes_mse": 0.00044454730112487005
+      },
+      {
+        "history": 4096,
+        "oracle_mse": 0.0010988363472931265,
+        "bayes_distance": 0.000960592132056704,
+        "bayes_mse": 6.700019466991897e-05
+      },
+      {
+        "history": 16384,
+        "oracle_mse": 0.0013791612378947977,
+        "bayes_distance": 0.0013629361068554992,
+        "bayes_mse": 1.839147238551356e-05
+      },
+      {
+        "history": 65536,
+        "oracle_mse": 0.0013047588327200084,
+        "bayes_distance": 0.0013055206962801918,
+        "bayes_mse": 3.833352072987179e-06
+      }
+    ],
+    "250": [
+      {
+        "history": 512,
+        "oracle_mse": 0.0007745047521652091,
+        "bayes_distance": 0.00032169138252127955,
+        "bayes_mse": 0.00044454730112487005
+      },
+      {
+        "history": 4096,
+        "oracle_mse": 0.0012579972337700748,
+        "bayes_distance": 0.0010896599072236029,
+        "bayes_mse": 6.700019466991897e-05
+      },
+      {
+        "history": 16384,
+        "oracle_mse": 0.0008614378756643031,
+        "bayes_distance": 0.0008389104653809703,
+        "bayes_mse": 1.839147238551356e-05
+      },
+      {
+        "history": 65536,
+        "oracle_mse": 0.00101327375579523,
+        "bayes_distance": 0.0010233482557570463,
+        "bayes_mse": 3.833352072987179e-06
+      }
+    ],
+    "500": [
+      {
+        "history": 512,
+        "oracle_mse": 0.0007029044224635359,
+        "bayes_distance": 0.0002832572327618727,
+        "bayes_mse": 0.00044454730112487005
+      },
+      {
+        "history": 4096,
+        "oracle_mse": 0.001007342935411811,
+        "bayes_distance": 0.0008787236503219012,
+        "bayes_mse": 6.700019466991897e-05
+      },
+      {
+        "history": 16384,
+        "oracle_mse": 0.0009102355685739916,
+        "bayes_distance": 0.0008922192772331707,
+        "bayes_mse": 1.839147238551356e-05
+      },
+      {
+        "history": 65536,
+        "oracle_mse": 0.0011613699105258658,
+        "bayes_distance": 0.0011618093754318607,
+        "bayes_mse": 3.833352072987179e-06
+      }
+    ],
+    "1000": [
+      {
+        "history": 512,
+        "oracle_mse": 0.0005408583276006254,
+        "bayes_distance": 4.926933191952659e-05,
+        "bayes_mse": 0.00044454730112487005
+      },
+      {
+        "history": 4096,
+        "oracle_mse": 0.0004779597551295762,
+        "bayes_distance": 0.00035388759729934453,
+        "bayes_mse": 6.700019466991897e-05
+      },
+      {
+        "history": 16384,
+        "oracle_mse": 0.0004889573916903883,
+        "bayes_distance": 0.00047371820937266805,
+        "bayes_mse": 1.839147238551356e-05
+      },
+      {
+        "history": 65536,
+        "oracle_mse": 0.0005714426454528897,
+        "bayes_distance": 0.0005651320064524643,
+        "bayes_mse": 3.833352072987179e-06
+      }
+    ]
+  },
+  "test": {
+    "1000": [
+      {
+        "history": 512,
+        "oracle_mse": 0.0004991652011614093,
+        "bayes_distance": 4.757602235349942e-05,
+        "bayes_mse": 0.00048084032338955733
+      },
+      {
+        "history": 1024,
+        "oracle_mse": 0.00033528745087059816,
+        "bayes_distance": 0.00012076098008552283,
+        "bayes_mse": 0.0002269382282962011
+      },
+      {
+        "history": 2048,
+        "oracle_mse": 0.00045311127280906133,
+        "bayes_distance": 0.00033826978605689507,
+        "bayes_mse": 0.00013498030229147658
+      },
+      {
+        "history": 4096,
+        "oracle_mse": 0.0005025459240436589,
+        "bayes_distance": 0.00044041401922600276,
+        "bayes_mse": 6.26388620315727e-05
+      },
+      {
+        "history": 8192,
+        "oracle_mse": 0.000453667604999651,
+        "bayes_distance": 0.0004314923550993214,
+        "bayes_mse": 2.6257054572129286e-05
+      },
+      {
+        "history": 16384,
+        "oracle_mse": 0.00048020666110492114,
+        "bayes_distance": 0.00046561684598171737,
+        "bayes_mse": 1.3266406156434373e-05
+      },
+      {
+        "history": 32768,
+        "oracle_mse": 0.0005026592330594109,
+        "bayes_distance": 0.0004923768419334514,
+        "bayes_mse": 7.508271031435386e-06
+      },
+      {
+        "history": 65536,
+        "oracle_mse": 0.0004669769702258927,
+        "bayes_distance": 0.0004699448081189563,
+        "bayes_mse": 3.814067954883973e-06
+      }
+    ],
+    "0": [
+      {
+        "history": 512,
+        "oracle_mse": 0.0005528951909924494,
+        "bayes_distance": 8.853358839457406e-05,
+        "bayes_mse": 0.00048084032338955733
+      },
+      {
+        "history": 1024,
+        "oracle_mse": 0.00037395083758577603,
+        "bayes_distance": 0.00015549222253810385,
+        "bayes_mse": 0.0002269382282962011
+      },
+      {
+        "history": 2048,
+        "oracle_mse": 0.00045956405329609197,
+        "bayes_distance": 0.0003474117339036383,
+        "bayes_mse": 0.00013498030229147658
+      },
+      {
+        "history": 4096,
+        "oracle_mse": 0.00047150448744053935,
+        "bayes_distance": 0.000406500770957464,
+        "bayes_mse": 6.26388620315727e-05
+      },
+      {
+        "history": 8192,
+        "oracle_mse": 0.0004486209820785516,
+        "bayes_distance": 0.00042752116560070127,
+        "bayes_mse": 2.6257054572129286e-05
+      },
+      {
+        "history": 16384,
+        "oracle_mse": 0.0004678677939086434,
+        "bayes_distance": 0.00045058025185932144,
+        "bayes_mse": 1.3266406156434373e-05
+      },
+      {
+        "history": 32768,
+        "oracle_mse": 0.00046859660448627326,
+        "bayes_distance": 0.0004601544726210651,
+        "bayes_mse": 7.508271031435386e-06
+      },
+      {
+        "history": 65536,
+        "oracle_mse": 0.00046341286761238527,
+        "bayes_distance": 0.00046486120064430185,
+        "bayes_mse": 3.814067954883973e-06
+      }
+    ]
+  },
+  "parameters": 4484897,
+  "implementation_validation": {
+    "benchmark": {
+      "run_name": "alex_261129_history_gradient_bench_182249",
+      "path": "/artifacts/history_gradient_benchmarks/alex_261129_history_gradient_bench_182249/benchmark.json"
+    },
+    "status": "passed"
+  },
+  "training_data_sha256": "94fcebeda04c6479c3233bc829a5f8aaf441d26fb21ac1a5bc3f5ccfe6728407",
+  "elapsed_seconds": 768.316811315
+}

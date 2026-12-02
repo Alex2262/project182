@@ -1,0 +1,80 @@
+{
+  "status": "finished",
+  "config": {
+    "run_name": "alex_261128_gdn_key_structure_165218_s185",
+    "seed": 185,
+    "model": {
+      "implementation": "reference",
+      "layers": 4,
+      "width": 256,
+      "heads": 4,
+      "key_dim": 64,
+      "expand_v": 2.0,
+      "intermediate_size": 768,
+      "chunk_size": 64,
+      "dtype": "float32",
+      "precision": "bfloat16",
+      "family": "gated_deltanet"
+    },
+    "data": {
+      "family": "ar1",
+      "bound": 0.95,
+      "noise_std": 0.5,
+      "initial_value": 0.0
+    },
+    "profile": "alexander-tian",
+    "checkpoints": {
+      "original": {
+        "path": "/artifacts/forecast_reference_train/alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185/state_step_2500.pt",
+        "sha256": "15f3ce3cfcdf0ba849f8f2061cda83672a2a8059f90c5ec404befce5690a6852",
+        "steps": 2500
+      },
+      "adapt4096": {
+        "path": "/artifacts/forecast_reference_train/alex_261127_gdn_adapt_context_223234_key_alpha_l4096_s185/state_step_1000.pt",
+        "sha256": "dde0c0e942812d5463a79a099cac60095049e59edc589cff50fcec46fe0f932f",
+        "steps": 1000
+      },
+      "adapt8192": {
+        "path": "/artifacts/forecast_reference_train/alex_261127_gdn_adapt_context_223234_key_alpha_l8192_s185/state_step_1000.pt",
+        "sha256": "771ec8a05d14a686d34a84b93bd8aa073b87301e2c8679a6bfdfd0056f179c04",
+        "steps": 1000
+      },
+      "adapt16384": {
+        "path": "/artifacts/forecast_reference_train/alex_261127_gdn_adapt_context_223234_key_alpha_l16384_s185/state_step_1000.pt",
+        "sha256": "383bdc092ea7a97463abdb8c423d7a03bcb1f60249b950cd0e24217032252807",
+        "steps": 1000
+      }
+    },
+    "data_seed": 93060003,
+    "evaluation_series": 512,
+    "histories": [
+      512,
+      1024,
+      2048,
+      4096,
+      8192,
+      16384,
+      32768,
+      65536
+    ],
+    "soft_limit_seconds": 2580,
+    "source_sha256": {
+      "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+      "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+      "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+      "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+      "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+      "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+      "forecast_component_adapt.py": "ef06117294aa4c4411f4f7a5d9d71ead07f51edb0f7acd96a5e35074eb970b31",
+      "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002",
+      "forecast_memory_diagnostics.py": "18d1fc7482c954c3e96b389d02dd94231c2b998e8a1bb56e4f107da92d6ee235",
+      "forecast_key_structure.py": "c56a4799bd21e249529cbba95134ec0d8c9f0f5267519228f1533ce687389ffe"
+    }
+  },
+  "run_name": "alex_261128_gdn_key_structure_165218_s185",
+  "elapsed_seconds": 532.744532736,
+  "condition": "adapt16384_rank16",
+  "completed_variants": 15,
+  "total_variants": 15,
+  "quadrature_max_abs": 2.6645352591003757e-15
+}

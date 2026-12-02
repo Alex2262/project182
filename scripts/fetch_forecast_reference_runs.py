@@ -4,6 +4,9 @@ from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
+import time
+import io
+import zipfile
 from pathlib import Path
 import modal
 
@@ -22,10 +25,24 @@ def main():
     def fetch(c):
         name=c['run_name'];out=control/'artifacts'/name;out.mkdir(parents=True,exist_ok=True)
         def read(filename,optional=False):
-            try: raw=b''.join(volume.read_file(f'forecast_reference_train/{name}/{filename}'))
-            except Exception as exc:
-                if optional and isinstance(exc,(FileNotFoundError,modal.exception.NotFoundError)):return None
-                raise
+            # Volume snapshots can briefly expose incomplete data during writes.
+            # Validate before replacing a previously downloaded good artifact.
+            for attempt in range(4):
+                try:
+                    raw=b''.join(volume.read_file(f'forecast_reference_train/{name}/{filename}'))
+                    if filename.endswith('.json'):json.loads(raw)
+                    if filename.endswith('.npz'):
+                        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                            if z.testzip() is not None:raise zipfile.BadZipFile('CRC failure')
+                    if filename in c['source_sha256']:
+                        assert hashlib.sha256(raw).hexdigest()==c['source_sha256'][filename]
+                    break
+                except (FileNotFoundError,modal.exception.NotFoundError):
+                    if optional:return None
+                    raise
+                except (UnicodeDecodeError,json.JSONDecodeError,zipfile.BadZipFile,AssertionError):
+                    if attempt==3:raise
+                    time.sleep(1+attempt)
             temporary=out/(filename+'.download');temporary.write_bytes(raw);temporary.replace(out/filename)
             return raw
         raw=read('manifest.json',optional=True)

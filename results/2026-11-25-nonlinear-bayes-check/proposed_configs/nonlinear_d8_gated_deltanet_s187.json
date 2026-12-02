@@ -1,0 +1,120 @@
+{
+  "proposal_id": "nonlinear_d8_gated_deltanet_s187",
+  "status": "proposed_not_launched",
+  "model": {
+    "implementation": "reference",
+    "layers": 4,
+    "width": 256,
+    "heads": 4,
+    "key_dim": 64,
+    "expand_v": 2.0,
+    "intermediate_size": 768,
+    "chunk_size": 64,
+    "dtype": "float32",
+    "precision": "bfloat16",
+    "family": "gated_deltanet"
+  },
+  "data": {
+    "family": "fourier_transition_ar",
+    "dimension": 8,
+    "period": 8.0,
+    "harmonics": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "feature_order": "interleaved_cos_sin",
+    "feature_scale": 0.5,
+    "weights_prior": "iid_standard_normal_per_series",
+    "noise_std": 0.5,
+    "initial_value": 0.0,
+    "input": "(y[t-1],y[t])",
+    "target": "y[t+1]",
+    "loss": "noisy_target_MSE_all_512_positions",
+    "data_source": "src/forecast_nonlinear_data.py",
+    "weight_rng_rule": "first d of 32 normals per series",
+    "seed_rule": "effective_data_seed + block_index; 256 series per block"
+  },
+  "training": {
+    "lengths": [
+      512
+    ],
+    "tokens_per_step": 131072,
+    "steps": 2500,
+    "optimizer": "Adam",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.0,
+    "schedule": "warmup_cosine",
+    "grad_clip": 1.0,
+    "checkpoint_steps": [
+      625,
+      1250,
+      1875,
+      2500
+    ],
+    "log_every": 25,
+    "reset_every": 0,
+    "seed": 187,
+    "learning_rate": 0.0001,
+    "min_learning_rate": 1e-05,
+    "effective_data_seed": 410500000,
+    "total_training_tokens": 327680000,
+    "batch_size": 256,
+    "microbatch_size": 64,
+    "gradient_accumulation_steps": 4,
+    "warmup_positions": 8192000,
+    "sampler": "fourier_transition_fixed_blocks_256_v1",
+    "series_per_run": 640000
+  },
+  "evaluation": {
+    "origins": [
+      512,
+      1024,
+      2048,
+      4096,
+      8192,
+      16384
+    ],
+    "policies": [
+      "full",
+      "window512"
+    ],
+    "window": 512,
+    "series": 512,
+    "during_training_every": 125,
+    "batch_size": 8,
+    "seed": 920100000,
+    "confirmation_set_opened": false,
+    "metric": "MSE versus w^T phi(y_t)",
+    "bayes_reference": "exact_full_history_Gaussian_posterior",
+    "suffix_bayes_reference": null
+  },
+  "runtime": {
+    "modal_profile": "alexander-tian",
+    "gpu": "H100",
+    "cpu": 4,
+    "memory_mib": 16384,
+    "timeout_seconds": 2700,
+    "train_soft_limit_seconds": 2160,
+    "work_soft_limit_seconds": 2600,
+    "retries": 0,
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "transformers": "5.6.2",
+      "fla-core": "0.6.0",
+      "triton": "3.7.1",
+      "numpy": "2.2.6"
+    },
+    "tf32": false
+  },
+  "wandb": {
+    "entity": "alexander-tian-ucb",
+    "project": "project182",
+    "username": "alexander-tian"
+  }
+}

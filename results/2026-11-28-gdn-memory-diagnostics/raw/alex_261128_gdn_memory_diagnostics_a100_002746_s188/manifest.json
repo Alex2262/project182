@@ -1,0 +1,288 @@
+{
+  "status": "finished",
+  "config": {
+    "run_name": "alex_261128_gdn_memory_diagnostics_a100_002746_s188",
+    "seed": 188,
+    "model": {
+      "implementation": "reference",
+      "layers": 4,
+      "width": 256,
+      "heads": 4,
+      "key_dim": 64,
+      "expand_v": 2.0,
+      "intermediate_size": 768,
+      "chunk_size": 64,
+      "dtype": "float32",
+      "precision": "bfloat16",
+      "family": "gated_deltanet"
+    },
+    "data": {
+      "family": "ar1",
+      "bound": 0.95,
+      "noise_std": 0.5,
+      "initial_value": 0.0
+    },
+    "profile": "alexander-tian",
+    "original_path": "/artifacts/forecast_reference_train/alex_261126_gdn_endpoint_seeds_152610_l512_gated_deltanet_s188/state_step_2500.pt",
+    "original_sha256": "72ad4947ba5a1d9c133a350fe6fd6a8578c621f32a2502f2caa09ae7971d5ca7",
+    "adapted_path": "/artifacts/forecast_reference_train/alex_261127_gdn_adapt_context_223234_key_alpha_l16384_s188/state_step_1000.pt",
+    "adapted_sha256": "5cb44e155b5ed69b3ba17efd6451cab9d3fc10a70e95f3316b2e5578afb090c7",
+    "data_seed": 93050003,
+    "evaluation_series": 512,
+    "histories": [
+      512,
+      1024,
+      2048,
+      4096,
+      8192,
+      16384,
+      32768,
+      65536
+    ],
+    "trace_series": 16,
+    "trace_batch": 2,
+    "trace_queries": [
+      16384,
+      65536
+    ],
+    "soft_limit_seconds": 2580,
+    "source_sha256": {
+      "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+      "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+      "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+      "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+      "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+      "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+      "forecast_component_adapt.py": "ef06117294aa4c4411f4f7a5d9d71ead07f51edb0f7acd96a5e35074eb970b31",
+      "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002",
+      "forecast_memory_diagnostics.py": "18d1fc7482c954c3e96b389d02dd94231c2b998e8a1bb56e4f107da92d6ee235"
+    }
+  },
+  "run_name": "alex_261128_gdn_memory_diagnostics_a100_002746_s188",
+  "completed_trace_series": 16,
+  "elapsed_seconds": 339.714564923,
+  "changed_parameter_names": [
+    "backbone.layers.0.attn.k_proj.weight",
+    "backbone.layers.0.attn.a_proj.weight",
+    "backbone.layers.1.attn.k_proj.weight",
+    "backbone.layers.1.attn.a_proj.weight",
+    "backbone.layers.2.attn.k_proj.weight",
+    "backbone.layers.2.attn.a_proj.weight",
+    "backbone.layers.3.attn.k_proj.weight",
+    "backbone.layers.3.attn.a_proj.weight"
+  ],
+  "condition": "original_k_adapted_a",
+  "variant": "adapted",
+  "trace_batch_start": 14,
+  "parameter_sha256_before": [
+    "d0affe4bca04ae422e5bd74bfe936c8f555918df35fa4411bf13757f1dd689fd",
+    "fb0b5308574f9d1dd2ced2de9e0f52e0f7837a7d05401b74ccd50c4ef4532e55"
+  ],
+  "parameter_sha256_after": [
+    "d0affe4bca04ae422e5bd74bfe936c8f555918df35fa4411bf13757f1dd689fd",
+    "fb0b5308574f9d1dd2ced2de9e0f52e0f7837a7d05401b74ccd50c4ef4532e55"
+  ],
+  "cohort_sha256": "fc5167faacb45cda1a607ddc06b7a6e2470b876df1d74a89ebf7a7f2b990a903",
+  "metrics": {
+    "original": [
+      {
+        "history": 512,
+        "oracle_mse": 0.0006433117792693883,
+        "bayes_distance": 0.00010335354786826734,
+        "bayes_mse": 0.0004938082552512424
+      },
+      {
+        "history": 1024,
+        "oracle_mse": 0.00041989652698764526,
+        "bayes_distance": 0.00015164293764587328,
+        "bayes_mse": 0.00026681660646590957
+      },
+      {
+        "history": 2048,
+        "oracle_mse": 0.0004355041605005075,
+        "bayes_distance": 0.0003177856372055336,
+        "bayes_mse": 0.0001111706296208904
+      },
+      {
+        "history": 4096,
+        "oracle_mse": 0.0005499512371912436,
+        "bayes_distance": 0.00044470702092941794,
+        "bayes_mse": 6.146071502680062e-05
+      },
+      {
+        "history": 8192,
+        "oracle_mse": 0.0003971408421973087,
+        "bayes_distance": 0.00036117380590351065,
+        "bayes_mse": 2.5646900716973898e-05
+      },
+      {
+        "history": 16384,
+        "oracle_mse": 0.0004213873614401045,
+        "bayes_distance": 0.0004116491442651194,
+        "bayes_mse": 1.2754036345899116e-05
+      },
+      {
+        "history": 32768,
+        "oracle_mse": 0.0004419804500399869,
+        "bayes_distance": 0.00042433923157608755,
+        "bayes_mse": 7.922186091829619e-06
+      },
+      {
+        "history": 65536,
+        "oracle_mse": 0.00043716150959479305,
+        "bayes_distance": 0.0004342685483312305,
+        "bayes_mse": 3.7700463068761314e-06
+      }
+    ],
+    "adapted": [
+      {
+        "history": 512,
+        "oracle_mse": 0.0005323547836934626,
+        "bayes_distance": 7.14663514048693e-05,
+        "bayes_mse": 0.0004938082552512424
+      },
+      {
+        "history": 1024,
+        "oracle_mse": 0.0003371746695782833,
+        "bayes_distance": 4.5549633496458206e-05,
+        "bayes_mse": 0.00026681660646590957
+      },
+      {
+        "history": 2048,
+        "oracle_mse": 0.00013760137053782948,
+        "bayes_distance": 2.8099864827458182e-05,
+        "bayes_mse": 0.0001111706296208904
+      },
+      {
+        "history": 4096,
+        "oracle_mse": 0.00010729828465947042,
+        "bayes_distance": 3.8193582065456955e-05,
+        "bayes_mse": 6.146071502680062e-05
+      },
+      {
+        "history": 8192,
+        "oracle_mse": 7.423246464118572e-05,
+        "bayes_distance": 4.929641650921831e-05,
+        "bayes_mse": 2.5646900716973898e-05
+      },
+      {
+        "history": 16384,
+        "oracle_mse": 8.330592052904758e-05,
+        "bayes_distance": 6.686978260825805e-05,
+        "bayes_mse": 1.2754036345899116e-05
+      },
+      {
+        "history": 32768,
+        "oracle_mse": 9.703552896763458e-05,
+        "bayes_distance": 8.786822802137703e-05,
+        "bayes_mse": 7.922186091829619e-06
+      },
+      {
+        "history": 65536,
+        "oracle_mse": 6.975742668706317e-05,
+        "bayes_distance": 6.567534167242479e-05,
+        "bayes_mse": 3.7700463068761314e-06
+      }
+    ],
+    "adapted_k_original_a": [
+      {
+        "history": 512,
+        "oracle_mse": 0.000578450746002871,
+        "bayes_distance": 8.960689129015704e-05,
+        "bayes_mse": 0.0004938082552512424
+      },
+      {
+        "history": 1024,
+        "oracle_mse": 0.0004173109782298546,
+        "bayes_distance": 0.00011702721144340244,
+        "bayes_mse": 0.00026681660646590957
+      },
+      {
+        "history": 2048,
+        "oracle_mse": 0.00032521584426264293,
+        "bayes_distance": 0.0002072132363940289,
+        "bayes_mse": 0.0001111706296208904
+      },
+      {
+        "history": 4096,
+        "oracle_mse": 0.00043756777955036424,
+        "bayes_distance": 0.00033849567195472197,
+        "bayes_mse": 6.146071502680062e-05
+      },
+      {
+        "history": 8192,
+        "oracle_mse": 0.0003029863319850189,
+        "bayes_distance": 0.00027665220864582946,
+        "bayes_mse": 2.5646900716973898e-05
+      },
+      {
+        "history": 16384,
+        "oracle_mse": 0.00034483304543111006,
+        "bayes_distance": 0.00033189962561988026,
+        "bayes_mse": 1.2754036345899116e-05
+      },
+      {
+        "history": 32768,
+        "oracle_mse": 0.0003862317916233719,
+        "bayes_distance": 0.00036874953550545533,
+        "bayes_mse": 7.922186091829619e-06
+      },
+      {
+        "history": 65536,
+        "oracle_mse": 0.00032440015427657635,
+        "bayes_distance": 0.0003184226688962168,
+        "bayes_mse": 3.7700463068761314e-06
+      }
+    ],
+    "original_k_adapted_a": [
+      {
+        "history": 512,
+        "oracle_mse": 0.0005940031175108486,
+        "bayes_distance": 0.00010318731456847034,
+        "bayes_mse": 0.0004938082552512424
+      },
+      {
+        "history": 1024,
+        "oracle_mse": 0.000366819348414077,
+        "bayes_distance": 0.00010919161919482797,
+        "bayes_mse": 0.00026681660646590957
+      },
+      {
+        "history": 2048,
+        "oracle_mse": 0.00033098463031614063,
+        "bayes_distance": 0.00021856700824068287,
+        "bayes_mse": 0.0001111706296208904
+      },
+      {
+        "history": 4096,
+        "oracle_mse": 0.000497208857675642,
+        "bayes_distance": 0.0004070625108198822,
+        "bayes_mse": 6.146071502680062e-05
+      },
+      {
+        "history": 8192,
+        "oracle_mse": 0.0004721355715829105,
+        "bayes_distance": 0.0004363992997277184,
+        "bayes_mse": 2.5646900716973898e-05
+      },
+      {
+        "history": 16384,
+        "oracle_mse": 0.00039305571621028033,
+        "bayes_distance": 0.0003822117612318316,
+        "bayes_mse": 1.2754036345899116e-05
+      },
+      {
+        "history": 32768,
+        "oracle_mse": 0.0005288937406745162,
+        "bayes_distance": 0.0005172811152757905,
+        "bayes_mse": 7.922186091829619e-06
+      },
+      {
+        "history": 65536,
+        "oracle_mse": 0.0004935072937250311,
+        "bayes_distance": 0.0004926633953428808,
+        "bayes_mse": 3.7700463068761314e-06
+      }
+    ]
+  }
+}

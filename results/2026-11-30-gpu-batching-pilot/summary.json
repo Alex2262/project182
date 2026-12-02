@@ -1,0 +1,69 @@
+{
+  "batch": "alex_261130_gpu_batching_retry_172842",
+  "hardware": {
+    "H100": {
+      "status": "TIMEOUT",
+      "gpu_actual": "NVIDIA H100 80GB HBM3",
+      "worker_seconds": 900,
+      "last_saved_seconds": 339.363513077,
+      "estimated_processing_usd": 1.082412,
+      "best": [
+        {
+          "phase": "forward_benchmark",
+          "model": "gated_deltanet_512",
+          "batch": 8,
+          "seconds_per_series": 0.0353239966718748,
+          "projected_2048_series_usd": 0.08700613492189263
+        },
+        {
+          "phase": "forward_benchmark",
+          "model": "transformer_nope_512",
+          "batch": 4,
+          "seconds_per_series": 0.14531668710937495,
+          "projected_2048_series_usd": 0.35792788122153585
+        }
+      ]
+    },
+    "A100-80GB": {
+      "status": "TIMEOUT",
+      "gpu_actual": "NVIDIA A100-SXM4-80GB",
+      "worker_seconds": 900,
+      "last_saved_seconds": 399.63088632,
+      "estimated_processing_usd": 0.719712,
+      "best": [
+        {
+          "phase": "forward_benchmark",
+          "model": "gated_deltanet_512",
+          "batch": 32,
+          "seconds_per_series": 0.011050400203124866,
+          "projected_2048_series_usd": 0.01809773370252266
+        },
+        {
+          "phase": "forward_benchmark",
+          "model": "transformer_nope_512",
+          "batch": 16,
+          "seconds_per_series": 0.22786942245312414,
+          "projected_2048_series_usd": 0.37319192524249967
+        }
+      ]
+    }
+  },
+  "sensitivity": [],
+  "cross_hardware_predictions": [
+    {
+      "model": "gated_deltanet_512",
+      "max_abs": 0.005829334259033203,
+      "rms_difference": 0.0013455412108647861
+    },
+    {
+      "model": "gated_deltanet_4096",
+      "max_abs": 0.0046765804290771484,
+      "rms_difference": 0.0013182606298559067
+    },
+    {
+      "model": "transformer_nope_512",
+      "max_abs": 0.004857122898101807,
+      "rms_difference": 0.000941821700143596
+    }
+  ]
+}

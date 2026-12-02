@@ -1,0 +1,536 @@
+{
+  "status": "finished",
+  "config": {
+    "proposal_id": "nonlinear_d32_gated_deltanet_s185",
+    "status": "approved",
+    "model": {
+      "implementation": "reference",
+      "layers": 4,
+      "width": 256,
+      "heads": 4,
+      "key_dim": 64,
+      "expand_v": 2.0,
+      "intermediate_size": 768,
+      "chunk_size": 64,
+      "dtype": "float32",
+      "precision": "bfloat16",
+      "family": "gated_deltanet"
+    },
+    "data": {
+      "family": "fourier_transition_ar",
+      "dimension": 32,
+      "period": 8.0,
+      "harmonics": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "feature_order": "interleaved_cos_sin",
+      "feature_scale": 0.25,
+      "weights_prior": "iid_standard_normal_per_series",
+      "noise_std": 0.5,
+      "initial_value": 0.0,
+      "input": "(y[t-1],y[t])",
+      "target": "y[t+1]",
+      "loss": "noisy_target_MSE_all_512_positions",
+      "data_source": "src/forecast_nonlinear_data.py",
+      "weight_rng_rule": "first d of 32 normals per series",
+      "seed_rule": "effective_data_seed + block_index; 256 series per block"
+    },
+    "training": {
+      "lengths": [
+        512
+      ],
+      "tokens_per_step": 131072,
+      "steps": 2500,
+      "optimizer": "Adam",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "schedule": "warmup_cosine",
+      "grad_clip": 1.0,
+      "checkpoint_steps": [
+        625,
+        1250,
+        1875,
+        2500
+      ],
+      "log_every": 25,
+      "reset_every": 0,
+      "seed": 185,
+      "learning_rate": 0.0001,
+      "min_learning_rate": 1e-05,
+      "effective_data_seed": 410300000,
+      "total_training_tokens": 327680000,
+      "batch_size": 256,
+      "microbatch_size": 64,
+      "gradient_accumulation_steps": 4,
+      "warmup_positions": 8192000,
+      "sampler": "fourier_transition_fixed_blocks_256_v1",
+      "series_per_run": 640000
+    },
+    "evaluation": {
+      "histories": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536
+      ],
+      "validation_seed": 93070001,
+      "validation_series": 512,
+      "test_seed": 93070003,
+      "test_series": 2048,
+      "policies": [
+        "full",
+        "window512"
+      ],
+      "batch_size": 8,
+      "chunk_length": 4096
+    },
+    "runtime": {
+      "modal_profile": "alexander-tian",
+      "gpu": "H100",
+      "cpu": 4,
+      "memory_mib": 16384,
+      "timeout_seconds": 2700,
+      "train_soft_limit_seconds": 2160,
+      "work_soft_limit_seconds": 2600,
+      "retries": 0,
+      "versions": {
+        "torch": "2.10.0+cu128",
+        "transformers": "5.6.2",
+        "fla-core": "0.6.0",
+        "triton": "3.7.1",
+        "numpy": "2.2.6"
+      },
+      "tf32": false
+    },
+    "wandb": {
+      "entity": "alexander-tian-ucb",
+      "project": "project182",
+      "username": "alexander-tian"
+    },
+    "arm": "keys",
+    "purpose": "Fixed-baseline nonlinear forecasting with two seeds",
+    "modal": {
+      "profile": "alexander-tian",
+      "gpu": "A100-80GB",
+      "cpu": 4,
+      "memory_mib": 24576,
+      "timeout_seconds": 2700,
+      "train_soft_limit_seconds": 2160,
+      "work_soft_limit_seconds": 2580,
+      "retries": 0
+    },
+    "source_sha256": {
+      "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+      "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+      "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+      "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+      "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+      "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+      "forecast_component_adapt.py": "ef06117294aa4c4411f4f7a5d9d71ead07f51edb0f7acd96a5e35074eb970b31",
+      "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002",
+      "forecast_memory_diagnostics.py": "18d1fc7482c954c3e96b389d02dd94231c2b998e8a1bb56e4f107da92d6ee235",
+      "forecast_scalar_decay.py": "617f1ae10ea23a78a001de7a60ce6587b2195e80f44a0ad7dc21cd53cc0a432a",
+      "forecast_parameter_swaps.py": "ef83cf13070f0b3c4bb7345f6f61b64e3ef2a9c2dd2dad0e742f1f2aa99c8020",
+      "forecast_nonlinear_data.py": "62586a30f8fcedde82e9e21506721dce32e3d249822fd3b24350f4baa8eaa9e8",
+      "forecast_nonlinear_replication.py": "8c2dd78682a1dc7b92ce9a74c5d7b5b2b1d43e667ff42822cae162c3edfc1667"
+    },
+    "run_name": "alex_261128_nonlinear_replication_180130_d32_keys_s185",
+    "original_run_name": "alex_261125_nonlinear512_184642_d32_gated_deltanet_s185",
+    "kind": "nonlinear_replication",
+    "dataset_root": "/artifacts/nonlinear_replication_data/alex_261128_nonlinear_replication_180130",
+    "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_nonlinear512_resume_185742_d32_gated_deltanet_s185/state_step_2500.pt",
+    "checkpoint_sha256": "b1f0613fe91b95383c466883803b7ad8659518f3bf1c53916583af601d45237d",
+    "recipe": {
+      "steps": 1000,
+      "length": 16384,
+      "batch_size": 8,
+      "microbatch_size": 2,
+      "gradient_accumulation_steps": 4,
+      "tokens_per_step": 131072,
+      "total_training_tokens": 131072000,
+      "optimizer": "Adam",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "grad_clip": 1.0,
+      "fresh_optimizer": true,
+      "learning_rate": 3e-05,
+      "min_learning_rate": 3e-06,
+      "schedule": "warmup_cosine",
+      "warmup_positions": 5242880,
+      "data_seed": 94070003,
+      "checkpoint_steps": [
+        25,
+        50,
+        100,
+        250,
+        500,
+        1000
+      ],
+      "objective": "all_position_noisy_target_mse"
+    }
+  },
+  "run_name": "alex_261128_nonlinear_replication_180130_d32_keys_s185",
+  "completed_steps": 1000,
+  "trainable_names": [
+    "backbone.layers.0.attn.k_proj.weight",
+    "backbone.layers.1.attn.k_proj.weight",
+    "backbone.layers.2.attn.k_proj.weight",
+    "backbone.layers.3.attn.k_proj.weight"
+  ],
+  "trainable_parameters": 262144,
+  "frozen_sha256_before": "a38485bfff5cc607ca3fa42c3fa7fdf3605cd69107ab88c7a4eeb2ffa819dc46",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "validation": {
+    "0": [
+      [
+        0.02475348608766338,
+        0.02475348608766338
+      ],
+      [
+        0.029765667998993505,
+        0.03836456080114366
+      ],
+      [
+        0.036007426670977956,
+        0.043334024566625565
+      ],
+      [
+        0.024698636345680113,
+        0.030467603911691295
+      ],
+      [
+        0.027045374560971006,
+        0.03520709895071244
+      ],
+      [
+        0.029114723599693887,
+        0.031205462688566808
+      ],
+      [
+        0.029749186695081798,
+        0.036946082632026915
+      ],
+      [
+        0.046614836878836864,
+        0.05558213826656816
+      ]
+    ],
+    "25": [
+      [
+        0.027016719267244364,
+        0.027016719267244364
+      ],
+      [
+        0.029991521068731104,
+        0.039217369940893455
+      ],
+      [
+        0.0331443141045637,
+        0.04556985592645538
+      ],
+      [
+        0.020788753597534473,
+        0.03229936568571592
+      ],
+      [
+        0.020817433822844483,
+        0.03716759058259888
+      ],
+      [
+        0.02222926280875449,
+        0.03192189881925776
+      ],
+      [
+        0.022716855484512872,
+        0.03832166411689377
+      ],
+      [
+        0.04217185269742231,
+        0.05667855397071114
+      ]
+    ],
+    "50": [
+      [
+        0.026426689645911054,
+        0.026426689645911054
+      ],
+      [
+        0.029164018608365,
+        0.03872698119568921
+      ],
+      [
+        0.031603663489011766,
+        0.04497351100732316
+      ],
+      [
+        0.01910205123630308,
+        0.0321950160071896
+      ],
+      [
+        0.019313356976033477,
+        0.03656007642201449
+      ],
+      [
+        0.020006422004089922,
+        0.029629688698118207
+      ],
+      [
+        0.020986279425822887,
+        0.037155355852949705
+      ],
+      [
+        0.039273877209450865,
+        0.055060781602288396
+      ]
+    ],
+    "100": [
+      [
+        0.02722948942447256,
+        0.02722948942447256
+      ],
+      [
+        0.029320027740907546,
+        0.039224374962028366
+      ],
+      [
+        0.03268788625244498,
+        0.04587750318825751
+      ],
+      [
+        0.01743032416452634,
+        0.03151682502469987
+      ],
+      [
+        0.018788719470181403,
+        0.0368956076619602
+      ],
+      [
+        0.01891287167529378,
+        0.030182327889051633
+      ],
+      [
+        0.01875278013997232,
+        0.03593365102886202
+      ],
+      [
+        0.039717691167100305,
+        0.05539676716046278
+      ]
+    ],
+    "250": [
+      [
+        0.026902158882003903,
+        0.026902158882003903
+      ],
+      [
+        0.028551974269676175,
+        0.03829812523888519
+      ],
+      [
+        0.031771303005397114,
+        0.046816866244442194
+      ],
+      [
+        0.017032413730976526,
+        0.03269290589930079
+      ],
+      [
+        0.01756113644025482,
+        0.03614709945069783
+      ],
+      [
+        0.01753251967883056,
+        0.030606339385541012
+      ],
+      [
+        0.01748360474088872,
+        0.03570990028709838
+      ],
+      [
+        0.0379230514634409,
+        0.05513276964133757
+      ]
+    ],
+    "500": [
+      [
+        0.026843319200418485,
+        0.026843319200418485
+      ],
+      [
+        0.029561534784981608,
+        0.040141108866552616
+      ],
+      [
+        0.03059446148174283,
+        0.046170281818540014
+      ],
+      [
+        0.016101080333048627,
+        0.031822616967545674
+      ],
+      [
+        0.016839419092621207,
+        0.035355777279305514
+      ],
+      [
+        0.01670684429057238,
+        0.03010100137308202
+      ],
+      [
+        0.017196587662745868,
+        0.03547045323047224
+      ],
+      [
+        0.036962511498092626,
+        0.054869698563444404
+      ]
+    ],
+    "1000": [
+      [
+        0.02678216329709904,
+        0.02678216329709904
+      ],
+      [
+        0.02868509683384481,
+        0.039240776987497485
+      ],
+      [
+        0.031142909276334105,
+        0.047654858349508604
+      ],
+      [
+        0.015598312446720271,
+        0.03188017843036445
+      ],
+      [
+        0.016555105529798657,
+        0.03565145755529607
+      ],
+      [
+        0.016305796513384003,
+        0.03027928271141149
+      ],
+      [
+        0.016649492320345214,
+        0.035416510127879074
+      ],
+      [
+        0.036917428296119825,
+        0.055222602232963165
+      ]
+    ]
+  },
+  "test": {
+    "0": [
+      [
+        0.0407797714005163,
+        0.0407797714005163
+      ],
+      [
+        0.026182129054133387,
+        0.03467505146712121
+      ],
+      [
+        0.021762308568051596,
+        0.03236310275401173
+      ],
+      [
+        0.03079423459101001,
+        0.0347729252665479
+      ],
+      [
+        0.03255241118297919,
+        0.03726483141624493
+      ],
+      [
+        0.040462984830820864,
+        0.042358442967720344
+      ],
+      [
+        0.03131173923751253,
+        0.035571361756024704
+      ],
+      [
+        0.03476683739443844,
+        0.036609539783690054
+      ]
+    ],
+    "1000": [
+      [
+        0.04272411384166273,
+        0.04272411384166273
+      ],
+      [
+        0.024850048684569213,
+        0.03636046312071853
+      ],
+      [
+        0.016323277332053427,
+        0.03381374431742181
+      ],
+      [
+        0.019708359652449603,
+        0.03670743593920363
+      ],
+      [
+        0.020561129049364538,
+        0.04005783834269598
+      ],
+      [
+        0.027028762163368678,
+        0.042708413586720166
+      ],
+      [
+        0.020196100419044606,
+        0.0360494722202381
+      ],
+      [
+        0.02002920902383272,
+        0.03564533875993577
+      ]
+    ]
+  },
+  "validation_cohort_sha256": "5a6c262f0a9b4fbede55dfcee0cd6434e15be7d3bd70f26c86b7d886566b036c",
+  "evaluating_step": 1000,
+  "evaluation_series": 2048,
+  "test_cohort_sha256": "8713ebfd3c23d72f526f45c00fa321cbc26df9b732edb079c3e397dced61b0dd",
+  "training_positions": 131072000,
+  "checkpoints": {
+    "25": "aad3ace3670e53483fbc434c45799cd8b03abe75dda8adfb7baeb9efdf15d538",
+    "50": "c22244e8cd808072c5de4bad1d9222afe9885b18f27a9a9333c7ea08cb3d8024",
+    "100": "baf04df3f56f6f22c8f66f99691e873fd244c85170f3e3edfb6bdf12da8742de",
+    "250": "6546bfe7f390447c63b105574070e059dae81237d768feea5a239d1f64cd9543",
+    "500": "a362a6cdbaf8241e38f417793dc8d7ec03befcb936a79cf74f063ab896963f00",
+    "1000": "f602cb051372892c4d87b7b218bec616dd7ba61031cbee7d853581ae7e09b6e7"
+  },
+  "training_data_sha256": "77e20b5c5d545b8406415cb8c7c032c4c5d6c5bdccb0abf5727118e789a0b6e3",
+  "frozen_sha256_after": "a38485bfff5cc607ca3fa42c3fa7fdf3605cd69107ab88c7a4eeb2ffa819dc46",
+  "elapsed_seconds": 909.686689828
+}

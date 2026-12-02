@@ -1,0 +1,954 @@
+{
+  "batch_name": "alex_261125_nonlinear512_resume_185742",
+  "original_batch": "alex_261125_nonlinear512_184642",
+  "configs": [
+    {
+      "proposal_id": "nonlinear_d8_gated_deltanet_s185",
+      "status": "approved",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "fourier_transition_ar",
+        "dimension": 8,
+        "period": 8.0,
+        "harmonics": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "feature_order": "interleaved_cos_sin",
+        "feature_scale": 0.5,
+        "weights_prior": "iid_standard_normal_per_series",
+        "noise_std": 0.5,
+        "initial_value": 0.0,
+        "input": "(y[t-1],y[t])",
+        "target": "y[t+1]",
+        "loss": "noisy_target_MSE_all_512_positions",
+        "data_source": "src/forecast_nonlinear_data.py",
+        "weight_rng_rule": "first d of 32 normals per series",
+        "seed_rule": "effective_data_seed + block_index; 256 series per block"
+      },
+      "training": {
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fourier_transition_fixed_blocks_256_v1",
+        "series_per_run": 640000
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "series": 512,
+        "during_training_every": 125,
+        "batch_size": 8,
+        "seed": 920100000,
+        "confirmation_set_opened": false,
+        "metric": "MSE versus w^T phi(y_t)",
+        "bayes_reference": "exact_full_history_Gaussian_posterior",
+        "suffix_bayes_reference": null,
+        "dataset_path": "/root/project/data/d8_evaluation.npz",
+        "dataset_sha256": "994464856769a6862a3b814becc372ec0b55e3f0cbd9590b54c8a6971662fea6",
+        "precision_audit_enabled": false
+      },
+      "runtime": {
+        "modal_profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0,
+        "versions": {
+          "torch": "2.10.0+cu128",
+          "transformers": "5.6.2",
+          "fla-core": "0.6.0",
+          "triton": "3.7.1",
+          "numpy": "2.2.6"
+        },
+        "tf32": false
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "arm": "d8_lr1e4",
+      "purpose": "Fixed-baseline nonlinear forecasting with two seeds",
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "aeeacf61b91d72100bf453e926ca20d93cc67aecbf02062ac136106e9c4b0b2c",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_nonlinear_data.py": "62586a30f8fcedde82e9e21506721dce32e3d249822fd3b24350f4baa8eaa9e8",
+        "forecast_nonlinear_train.py": "bd07935a3841a50142f2bee0f7033ef3c578d56b9e3f5558a1a26fe5a95fe039"
+      },
+      "run_name": "alex_261125_nonlinear512_resume_185742_d8_gated_deltanet_s185",
+      "original_run_name": "alex_261125_nonlinear512_184642_d8_gated_deltanet_s185",
+      "resume_step": 625,
+      "resume_sha256": "304442c75425768d25796faf6b1567c2909bd3041776b0651ca0fec213fe0d63",
+      "resume_from": "/artifacts/forecast_reference_train/alex_261125_nonlinear512_184642_d8_gated_deltanet_s185/state_step_625.pt",
+      "resume_training_data_sha256": "376304f786b0ebc44886164f0c9f40cf950c23b5a3d10978fa2640d8e0d3d250"
+    },
+    {
+      "proposal_id": "nonlinear_d8_gated_deltanet_s186",
+      "status": "approved",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "fourier_transition_ar",
+        "dimension": 8,
+        "period": 8.0,
+        "harmonics": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "feature_order": "interleaved_cos_sin",
+        "feature_scale": 0.5,
+        "weights_prior": "iid_standard_normal_per_series",
+        "noise_std": 0.5,
+        "initial_value": 0.0,
+        "input": "(y[t-1],y[t])",
+        "target": "y[t+1]",
+        "loss": "noisy_target_MSE_all_512_positions",
+        "data_source": "src/forecast_nonlinear_data.py",
+        "weight_rng_rule": "first d of 32 normals per series",
+        "seed_rule": "effective_data_seed + block_index; 256 series per block"
+      },
+      "training": {
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fourier_transition_fixed_blocks_256_v1",
+        "series_per_run": 640000
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "series": 512,
+        "during_training_every": 125,
+        "batch_size": 8,
+        "seed": 920100000,
+        "confirmation_set_opened": false,
+        "metric": "MSE versus w^T phi(y_t)",
+        "bayes_reference": "exact_full_history_Gaussian_posterior",
+        "suffix_bayes_reference": null,
+        "dataset_path": "/root/project/data/d8_evaluation.npz",
+        "dataset_sha256": "994464856769a6862a3b814becc372ec0b55e3f0cbd9590b54c8a6971662fea6",
+        "precision_audit_enabled": false
+      },
+      "runtime": {
+        "modal_profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0,
+        "versions": {
+          "torch": "2.10.0+cu128",
+          "transformers": "5.6.2",
+          "fla-core": "0.6.0",
+          "triton": "3.7.1",
+          "numpy": "2.2.6"
+        },
+        "tf32": false
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "arm": "d8_lr1e4",
+      "purpose": "Fixed-baseline nonlinear forecasting with two seeds",
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "aeeacf61b91d72100bf453e926ca20d93cc67aecbf02062ac136106e9c4b0b2c",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_nonlinear_data.py": "62586a30f8fcedde82e9e21506721dce32e3d249822fd3b24350f4baa8eaa9e8",
+        "forecast_nonlinear_train.py": "bd07935a3841a50142f2bee0f7033ef3c578d56b9e3f5558a1a26fe5a95fe039"
+      },
+      "run_name": "alex_261125_nonlinear512_resume_185742_d8_gated_deltanet_s186",
+      "original_run_name": "alex_261125_nonlinear512_184642_d8_gated_deltanet_s186",
+      "resume_step": 625,
+      "resume_sha256": "d94e865cb1092bf87fa50d0c17556f219d50bf63641d3d5251101a1e886cfe59",
+      "resume_from": "/artifacts/forecast_reference_train/alex_261125_nonlinear512_184642_d8_gated_deltanet_s186/state_step_625.pt",
+      "resume_training_data_sha256": "3695b291e5dc3479bbbad7e61cd1ee0e51cd2fe7bade4b56ab55a37f57ce8605"
+    },
+    {
+      "proposal_id": "nonlinear_d32_transformer_nope_s185",
+      "status": "approved",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "transformer_nope"
+      },
+      "data": {
+        "family": "fourier_transition_ar",
+        "dimension": 32,
+        "period": 8.0,
+        "harmonics": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "feature_order": "interleaved_cos_sin",
+        "feature_scale": 0.25,
+        "weights_prior": "iid_standard_normal_per_series",
+        "noise_std": 0.5,
+        "initial_value": 0.0,
+        "input": "(y[t-1],y[t])",
+        "target": "y[t+1]",
+        "loss": "noisy_target_MSE_all_512_positions",
+        "data_source": "src/forecast_nonlinear_data.py",
+        "weight_rng_rule": "first d of 32 normals per series",
+        "seed_rule": "effective_data_seed + block_index; 256 series per block"
+      },
+      "training": {
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fourier_transition_fixed_blocks_256_v1",
+        "series_per_run": 640000
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "series": 512,
+        "during_training_every": 125,
+        "batch_size": 8,
+        "seed": 920100000,
+        "confirmation_set_opened": false,
+        "metric": "MSE versus w^T phi(y_t)",
+        "bayes_reference": "exact_full_history_Gaussian_posterior",
+        "suffix_bayes_reference": null,
+        "dataset_path": "/root/project/data/d32_evaluation.npz",
+        "dataset_sha256": "9071ca290108ed091bf4d8840d6c884b5f4fb02fd4fa51ba68a1fb20e167ca22",
+        "precision_audit_enabled": false
+      },
+      "runtime": {
+        "modal_profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0,
+        "versions": {
+          "torch": "2.10.0+cu128",
+          "transformers": "5.6.2",
+          "fla-core": "0.6.0",
+          "triton": "3.7.1",
+          "numpy": "2.2.6"
+        },
+        "tf32": false
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "arm": "d32_lr1e4",
+      "purpose": "Fixed-baseline nonlinear forecasting with two seeds",
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "aeeacf61b91d72100bf453e926ca20d93cc67aecbf02062ac136106e9c4b0b2c",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_nonlinear_data.py": "62586a30f8fcedde82e9e21506721dce32e3d249822fd3b24350f4baa8eaa9e8",
+        "forecast_nonlinear_train.py": "bd07935a3841a50142f2bee0f7033ef3c578d56b9e3f5558a1a26fe5a95fe039"
+      },
+      "run_name": "alex_261125_nonlinear512_resume_185742_d32_transformer_nope_s185",
+      "original_run_name": "alex_261125_nonlinear512_184642_d32_transformer_nope_s185",
+      "resume_step": 1875,
+      "resume_sha256": "ec8d3e45af1db030508ee6dbd4bb4d3bcceec4e4849feec023ae6db7f2d9c9ac",
+      "resume_from": "/artifacts/forecast_reference_train/alex_261125_nonlinear512_184642_d32_transformer_nope_s185/state_step_1875.pt",
+      "resume_training_data_sha256": "4afbb7c0518c485ba51834d8166af6154809e28b0cc666ac6320015131b472ca"
+    },
+    {
+      "proposal_id": "nonlinear_d32_transformer_nope_s186",
+      "status": "approved",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "transformer_nope"
+      },
+      "data": {
+        "family": "fourier_transition_ar",
+        "dimension": 32,
+        "period": 8.0,
+        "harmonics": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "feature_order": "interleaved_cos_sin",
+        "feature_scale": 0.25,
+        "weights_prior": "iid_standard_normal_per_series",
+        "noise_std": 0.5,
+        "initial_value": 0.0,
+        "input": "(y[t-1],y[t])",
+        "target": "y[t+1]",
+        "loss": "noisy_target_MSE_all_512_positions",
+        "data_source": "src/forecast_nonlinear_data.py",
+        "weight_rng_rule": "first d of 32 normals per series",
+        "seed_rule": "effective_data_seed + block_index; 256 series per block"
+      },
+      "training": {
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fourier_transition_fixed_blocks_256_v1",
+        "series_per_run": 640000
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "series": 512,
+        "during_training_every": 125,
+        "batch_size": 8,
+        "seed": 920100000,
+        "confirmation_set_opened": false,
+        "metric": "MSE versus w^T phi(y_t)",
+        "bayes_reference": "exact_full_history_Gaussian_posterior",
+        "suffix_bayes_reference": null,
+        "dataset_path": "/root/project/data/d32_evaluation.npz",
+        "dataset_sha256": "9071ca290108ed091bf4d8840d6c884b5f4fb02fd4fa51ba68a1fb20e167ca22",
+        "precision_audit_enabled": false
+      },
+      "runtime": {
+        "modal_profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0,
+        "versions": {
+          "torch": "2.10.0+cu128",
+          "transformers": "5.6.2",
+          "fla-core": "0.6.0",
+          "triton": "3.7.1",
+          "numpy": "2.2.6"
+        },
+        "tf32": false
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "arm": "d32_lr1e4",
+      "purpose": "Fixed-baseline nonlinear forecasting with two seeds",
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "aeeacf61b91d72100bf453e926ca20d93cc67aecbf02062ac136106e9c4b0b2c",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_nonlinear_data.py": "62586a30f8fcedde82e9e21506721dce32e3d249822fd3b24350f4baa8eaa9e8",
+        "forecast_nonlinear_train.py": "bd07935a3841a50142f2bee0f7033ef3c578d56b9e3f5558a1a26fe5a95fe039"
+      },
+      "run_name": "alex_261125_nonlinear512_resume_185742_d32_transformer_nope_s186",
+      "original_run_name": "alex_261125_nonlinear512_184642_d32_transformer_nope_s186",
+      "resume_step": 2500,
+      "resume_sha256": "6812acb7307a44baa6a7c6cefbc8879a8faba604725de41e75fd18ae2b7ede3d",
+      "resume_from": "/artifacts/forecast_reference_train/alex_261125_nonlinear512_184642_d32_transformer_nope_s186/state_step_2500.pt",
+      "resume_training_data_sha256": "179f4529b9b6edc55364982a2866a9d1e8fb33487a4945ab984b0fb8a88b349b"
+    },
+    {
+      "proposal_id": "nonlinear_d32_gated_deltanet_s185",
+      "status": "approved",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "fourier_transition_ar",
+        "dimension": 32,
+        "period": 8.0,
+        "harmonics": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "feature_order": "interleaved_cos_sin",
+        "feature_scale": 0.25,
+        "weights_prior": "iid_standard_normal_per_series",
+        "noise_std": 0.5,
+        "initial_value": 0.0,
+        "input": "(y[t-1],y[t])",
+        "target": "y[t+1]",
+        "loss": "noisy_target_MSE_all_512_positions",
+        "data_source": "src/forecast_nonlinear_data.py",
+        "weight_rng_rule": "first d of 32 normals per series",
+        "seed_rule": "effective_data_seed + block_index; 256 series per block"
+      },
+      "training": {
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fourier_transition_fixed_blocks_256_v1",
+        "series_per_run": 640000
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "series": 512,
+        "during_training_every": 125,
+        "batch_size": 8,
+        "seed": 920100000,
+        "confirmation_set_opened": false,
+        "metric": "MSE versus w^T phi(y_t)",
+        "bayes_reference": "exact_full_history_Gaussian_posterior",
+        "suffix_bayes_reference": null,
+        "dataset_path": "/root/project/data/d32_evaluation.npz",
+        "dataset_sha256": "9071ca290108ed091bf4d8840d6c884b5f4fb02fd4fa51ba68a1fb20e167ca22",
+        "precision_audit_enabled": false
+      },
+      "runtime": {
+        "modal_profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0,
+        "versions": {
+          "torch": "2.10.0+cu128",
+          "transformers": "5.6.2",
+          "fla-core": "0.6.0",
+          "triton": "3.7.1",
+          "numpy": "2.2.6"
+        },
+        "tf32": false
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "arm": "d32_lr1e4",
+      "purpose": "Fixed-baseline nonlinear forecasting with two seeds",
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "aeeacf61b91d72100bf453e926ca20d93cc67aecbf02062ac136106e9c4b0b2c",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_nonlinear_data.py": "62586a30f8fcedde82e9e21506721dce32e3d249822fd3b24350f4baa8eaa9e8",
+        "forecast_nonlinear_train.py": "bd07935a3841a50142f2bee0f7033ef3c578d56b9e3f5558a1a26fe5a95fe039"
+      },
+      "run_name": "alex_261125_nonlinear512_resume_185742_d32_gated_deltanet_s185",
+      "original_run_name": "alex_261125_nonlinear512_184642_d32_gated_deltanet_s185",
+      "resume_step": 625,
+      "resume_sha256": "c2a2689842b1318f975ba191aba1d67739b3c265180c4d4d5b6d4120f10c8735",
+      "resume_from": "/artifacts/forecast_reference_train/alex_261125_nonlinear512_184642_d32_gated_deltanet_s185/state_step_625.pt",
+      "resume_training_data_sha256": "a8a5ffba12453a1136ffbde824b33a2dcfd9211e1f0b1e05646880f0d42f073a"
+    },
+    {
+      "proposal_id": "nonlinear_d32_gated_deltanet_s186",
+      "status": "approved",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "fourier_transition_ar",
+        "dimension": 32,
+        "period": 8.0,
+        "harmonics": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "feature_order": "interleaved_cos_sin",
+        "feature_scale": 0.25,
+        "weights_prior": "iid_standard_normal_per_series",
+        "noise_std": 0.5,
+        "initial_value": 0.0,
+        "input": "(y[t-1],y[t])",
+        "target": "y[t+1]",
+        "loss": "noisy_target_MSE_all_512_positions",
+        "data_source": "src/forecast_nonlinear_data.py",
+        "weight_rng_rule": "first d of 32 normals per series",
+        "seed_rule": "effective_data_seed + block_index; 256 series per block"
+      },
+      "training": {
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fourier_transition_fixed_blocks_256_v1",
+        "series_per_run": 640000
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "series": 512,
+        "during_training_every": 125,
+        "batch_size": 8,
+        "seed": 920100000,
+        "confirmation_set_opened": false,
+        "metric": "MSE versus w^T phi(y_t)",
+        "bayes_reference": "exact_full_history_Gaussian_posterior",
+        "suffix_bayes_reference": null,
+        "dataset_path": "/root/project/data/d32_evaluation.npz",
+        "dataset_sha256": "9071ca290108ed091bf4d8840d6c884b5f4fb02fd4fa51ba68a1fb20e167ca22",
+        "precision_audit_enabled": false
+      },
+      "runtime": {
+        "modal_profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0,
+        "versions": {
+          "torch": "2.10.0+cu128",
+          "transformers": "5.6.2",
+          "fla-core": "0.6.0",
+          "triton": "3.7.1",
+          "numpy": "2.2.6"
+        },
+        "tf32": false
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "arm": "d32_lr1e4",
+      "purpose": "Fixed-baseline nonlinear forecasting with two seeds",
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "H100",
+        "cpu": 4,
+        "memory_mib": 16384,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2600,
+        "retries": 0
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "aeeacf61b91d72100bf453e926ca20d93cc67aecbf02062ac136106e9c4b0b2c",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_nonlinear_data.py": "62586a30f8fcedde82e9e21506721dce32e3d249822fd3b24350f4baa8eaa9e8",
+        "forecast_nonlinear_train.py": "bd07935a3841a50142f2bee0f7033ef3c578d56b9e3f5558a1a26fe5a95fe039"
+      },
+      "run_name": "alex_261125_nonlinear512_resume_185742_d32_gated_deltanet_s186",
+      "original_run_name": "alex_261125_nonlinear512_184642_d32_gated_deltanet_s186",
+      "resume_step": 625,
+      "resume_sha256": "914a1d1d1cf8efd4c4fad8cc7b152397e44f450374ef5faf6201005254761440",
+      "resume_from": "/artifacts/forecast_reference_train/alex_261125_nonlinear512_184642_d32_gated_deltanet_s186/state_step_625.pt",
+      "resume_training_data_sha256": "5a33f8b8b21e5c49de19d62bacb16d032d26821d454e1397bb50444e4347dfd7"
+    }
+  ],
+  "workers": 6,
+  "concurrent_workers": 6,
+  "budget_usd": 25,
+  "estimated_max_compute_usd": 19.209923040000003,
+  "cost_basis": "Existing project H100/CPU/RAM estimate; excludes storage",
+  "launcher_sha256": "2297e35b874e529baea6cda81f9329ea247cd06a6b026e4ac2909bd39e0675a6"
+}

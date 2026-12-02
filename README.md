@@ -2,7 +2,8 @@
 
 We study whether a recurrent forecaster keeps benefiting from a longer observation history, and how training history and optimization affect that behavior. The controlled AR(1) task has an exact Bayesian reference using compact running statistics.
 
-- **[Latest result: long-context adaptation and matched reset controls](results/2026-11-24-long-context-adaptation/README.md)** — all ten follow-up jobs completed: fresh 80k baselines, paired long-context/reset adaptations, and layer-state ablations. Long-context adaptation repairs the tested GDN failure in both seeds.
+- **[Latest comparison: fixed 2,048-series cohort](results/2026-11-30-fixed-cohort-comparison/README.md)** — Transformer and 512/1k/2k/4k-trained GDN baselines compared with full-backprop, carried-state/detached-gradient, and reset continuations on identical series through 64k.
+- **[November 24: long-context adaptation and matched reset controls](results/2026-11-24-long-context-adaptation/README.md)** — all ten follow-up jobs completed: fresh 80k baselines, paired long-context/reset adaptations, and layer-state ablations. Long-context adaptation repairs the tested GDN failure in both seeds.
 - **[40k baseline: 4×256 reference models](results/2026-11-24-reference4x256-40k/FINDINGS.md)** — 12 runs across three seeds and two learning rates: latest-2k replay improves all six GDN models at 64k, while full history improves all six Transformers. Includes learning curves, per-seed plots, predictions and verified run records.
 - **[All experiment reports, plots, and tables](results/README.md)** — includes the forecasting pilots, training-history sweep, optimization continuations, and original regression control.
 - **[Forecasting setup and statistical reference](docs/forecast_pilot.md)** and **[latest evaluation protocol](docs/forecast_windows.md)**.
@@ -13,6 +14,12 @@ The reports include saved predictions and references so teammates can inspect re
 python scripts/evaluate_forecast_windows.py --repo . \
   --output results/2026-11-24-forecast-windows --summarize-only
 ```
+
+## Fixed AR(1) comparison cohort
+
+New AR(1) model comparisons use [the fixed comparison protocol](config/evaluation/ar1_comparison_v1.json): 2,048 series, seed 93090003, and histories 512, 1,024, 2,048, 4,096, 8,192, 16,384, 32,768, and 65,536. Each history is a nested prefix of the same generated series; a history of length t predicts the next value at t+1. All models use identical observations and queries at each length. Reference-array hashes enforce the common cohort. Reevaluate older checkpoints before adding them to a matched comparison.
+
+This is a repeatedly inspected validation cohort, not an untouched final test set. Final confirmation should use a separately reserved cohort. Model seed ranges and training-data budgets must still be reported when they differ.
 
 The latest results remain exploratory: three training seeds on the existing validation cohort, with independent confirmation pending. Raw model checkpoints are excluded from Git; their locations and hashes are recorded in the experiment manifests.
 

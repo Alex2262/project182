@@ -1,0 +1,733 @@
+{
+  "status": "starting",
+  "gpu_requested": "H100",
+  "gpu_actual": "NVIDIA H100 80GB HBM3",
+  "plan": {
+    "status": "APPROVED",
+    "purpose": "Compare cost per completed forward evaluation and input-sensitivity pilot on the same hardware-independent workload",
+    "profile": "alexander-tian",
+    "workers": [
+      {
+        "gpu": "H100",
+        "count": 1
+      },
+      {
+        "gpu": "A100-80GB",
+        "count": 1
+      }
+    ],
+    "resources": {
+      "cpu": 4,
+      "memory_mib": 24576,
+      "timeout_seconds": 900,
+      "soft_stop_seconds": 840,
+      "retries": 0,
+      "scaledown_window_seconds": 2
+    },
+    "execution": "Two workers in parallel; checkpoints and phases sequential within each worker; no multi-model concurrency",
+    "model": {
+      "layers": 4,
+      "width": 256,
+      "steps": 2500,
+      "weights": "frozen",
+      "tf32": false
+    },
+    "checkpoints": [
+      {
+        "family": "gated_deltanet",
+        "training_history": 512,
+        "seed": 185,
+        "path": "/artifacts/forecast_reference_train/alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185/state_step_2500.pt",
+        "sha256": "15f3ce3cfcdf0ba849f8f2061cda83672a2a8059f90c5ec404befce5690a6852"
+      },
+      {
+        "family": "gated_deltanet",
+        "training_history": 4096,
+        "seed": 185,
+        "path": "/artifacts/forecast_reference_train/alex_261125_ar_context_191454_l4096_gated_deltanet_s185/state_step_2500.pt",
+        "sha256": "90c77babe6e07fc055d6e70f0fa1c5a3f70f5d38a515f72d2dd35100f2dc0cd3"
+      },
+      {
+        "family": "transformer_nope",
+        "training_history": 512,
+        "seed": 185,
+        "path": "/artifacts/forecast_reference_train/alex_261125_tf512_refine_165100_r05_b256_lr0.0001_s185/state_step_2500.pt",
+        "sha256": "5141584ecff6e99efd0bc95af3c88f8047679b239c59e623428b57fd6c5cc38d"
+      }
+    ],
+    "cohort": {
+      "protocol": "config/evaluation/ar1_comparison_v1.json",
+      "seed": 93090003,
+      "generate_series": 2048,
+      "generate_history": 65536,
+      "verify_all_reference_hashes_before_subsetting": true,
+      "subset_results_label": "paired pilot subset, not full-cohort comparison"
+    },
+    "forward_batching": {
+      "checkpoints": [
+        "gated_deltanet_512",
+        "transformer_nope_512"
+      ],
+      "histories": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536
+      ],
+      "precision": "BF16 backbone; FP32 parameters, inputs, scalar readout; no gradients",
+      "series_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "gated_deltanet": {
+        "batch_sizes": [
+          8,
+          16,
+          32
+        ],
+        "chunk_length": 4096
+      },
+      "transformer_nope": {
+        "batch_sizes": [
+          4,
+          8,
+          16
+        ],
+        "chunk_length": 2048
+      },
+      "warmup_passes_per_batch": 1,
+      "timed_passes_per_batch": 2,
+      "legacy_comparison": {
+        "series_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "criterion": "same-batch predictions allclose atol=1e-6 rtol=1e-5; fail closed otherwise"
+      },
+      "batch_agreement": "Record max absolute difference and oracle MSE change; reject candidate if RMS prediction difference exceeds 1% of baseline oracle RMSE",
+      "selection": "Smallest passing batch within 5% of best warm seconds/series; skip larger batches after OOM; no process restart",
+      "timing": "Synchronize at timing boundaries; include device input assembly; report transfers, load/compile, persistence and end-to-end time separately"
+    },
+    "useful_forward_results": {
+      "checkpoints": "all three",
+      "series_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127
+      ],
+      "histories": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536
+      ],
+      "batch": "selected per architecture; reuse GDN selection for 4k checkpoint",
+      "outputs": [
+        "predictions",
+        "oracle MSE",
+        "Bayes MSE",
+        "checkpoint and cohort hashes"
+      ]
+    },
+    "sensitivity_pilot": {
+      "checkpoints": "all three",
+      "precision": "FP32, TF32 off; frozen parameters; gradients only to raw observations",
+      "batching_check": {
+        "checkpoints": [
+          "gated_deltanet_512",
+          "transformer_nope_512"
+        ],
+        "series_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "history": 16384,
+        "batch_sizes": [
+          1,
+          2,
+          4
+        ],
+        "warmup_passes": 1,
+        "timed_passes": 1,
+        "agreement": "relative L2 gradient difference <=1e-3 against batch 1; report absolute errors too"
+      },
+      "series_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "histories": [
+        2048,
+        8192,
+        16384
+      ],
+      "derivative": "d f(y[0:t+1]) / d y[0:t+1], build overlapping transition tokens differentiably; grad(sum of terminal predictions), independent series; no state detachment",
+      "forward": "full sequence, no KV/recurrent caching; unchanged reference implementations; record attention backend when observable",
+      "outputs": [
+        "raw input gradients",
+        "predictions",
+        "FP32 versus BF16 prediction differences",
+        "per-age gradient energy and alignment against Bayes input gradients"
+      ],
+      "bayes_derivatives": "Compute locally from exact AR posterior using prefix sufficient statistics; verify on finite differences before interpreting alignment",
+      "scope": "Feasibility and initial paired diagnostic only; 16 series and one seed do not replace the planned larger audit"
+    },
+    "stop_rules": [
+      "No launches or retries until explicit approval",
+      "Save every 60 seconds or 256 completed series and on completion/failure",
+      "Stop starting new benchmark cases at 780 seconds; soft stop 840 seconds; preserve partial results",
+      "On OOM free case tensors and caches; skip larger batches for that model/mode; do not change precision, chunk size, or derivative",
+      "If FP32 batch 1 fails skip that model sensitivity phase and report it; no backend or kernel changes",
+      "No automatic replacement of historical results or full-cohort plots"
+    ],
+    "metrics": [
+      "cold setup seconds",
+      "warm seconds per series",
+      "peak CUDA allocated and reserved bytes",
+      "end-to-end worker seconds",
+      "GPU model actually assigned",
+      "estimated dollars per 2048-series evaluation",
+      "numerical agreement"
+    ],
+    "cost": {
+      "h100_configured_usd_per_hour": 4.329648,
+      "a100_80gb_configured_usd_per_hour": 2.878848,
+      "both_15_min_processing_usd": 1.802124,
+      "planning_allowance_usd": 2.5,
+      "caveat": "Processing estimate excludes startup and extra container lifetime; timeout is not a dollar billing cap"
+    },
+    "implementation_note": "Corrected standalone launcher; isolated remote-style import passed. Explicit approval for these two replacement submissions.",
+    "approval": "User explicitly approved retrying both corrected pilots with unchanged personal account and 15-minute caps.",
+    "batch_name": "alex_261130_gpu_batching_retry_172842",
+    "comparison_protocol": {
+      "protocol_id": "ar1_comparison_v1",
+      "purpose": "Fixed repeatedly inspected comparison/validation cohort; final confirmation must use a separate unopened cohort",
+      "series_seed": 93090003,
+      "series_count": 2048,
+      "histories": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536
+      ],
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "history_semantics": "Nested prefixes of the same series. At history t, forecast y[t+1] from y[0:t+1]. Full-history inference, no resets between query positions.",
+      "reference_array_sha256": {
+        "theta": "57a8348aacd3a6b67b25c43023dea01f578fa92c979c447116f9c849244f37c1",
+        "query": "0475f1dcd32152cd584f82a730b72b028c007592b30ae5c5dd04e400c5e0aa29",
+        "oracle": "66a97529cd90caa97b5588eb0f4a79b2d9235c51fda05f390895a81a2d52e2e3",
+        "bayes": "da907001d0eec0c54c93a1c831e64998789aa7a8bbe95bc9317b4ba493d54056",
+        "histories": "3064473724e67a7988867629b2513cefed04b7c398bb80f88ce08ebbf6c2ebf0"
+      },
+      "sampler_source_sha256": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+      "sampler_numpy_version": "2.2.6",
+      "reference_source": "results/2026-11-29-gdn-history-gradient/raw/alex_261129_history_gradient_185702_full_s185/test_reference.npz",
+      "comparison_rule": "Evaluate every checkpoint on this entire fixed cohort before plotting or computing paired comparisons. A seed alone is insufficient: preserve series count, sampler version, query positions, and hashes."
+    },
+    "source_sha256": {
+      "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+      "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+      "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+      "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+      "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+      "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+      "forecast_component_adapt.py": "ef06117294aa4c4411f4f7a5d9d71ead07f51edb0f7acd96a5e35074eb970b31",
+      "forecast_eval_stream.py": "b7f26f73caa70c3afdd8dd44867070b7fb5cfcbe73a9708a5abf2c152c7d69f2",
+      "forecast_matched_baseline_eval.py": "d7ccd90884201fe56a7217b7faef21fc94147b65394cee48ee535a729329f37c",
+      "forecast_gpu_pilot.py": "b54fa57c047578a7422f9a2862df26f9dd49d6cf36baa3d595f39d7c125542d9"
+    },
+    "launcher_sha256": "79a65418254dc651566bb9979f245b8824e58e3da7ad473e6d0fcad4b200034b",
+    "retry_of": "alex_261130_gpu_batching_171230"
+  },
+  "records": [
+    {
+      "phase": "load",
+      "model": "gated_deltanet_512",
+      "seconds": 11.018040751000001,
+      "parameter_sha256": "63181ecc55797643746f51a654abbb6cd69c1624543e8b7f32b5d292d4d208ca"
+    },
+    {
+      "phase": "legacy_check",
+      "model": "gated_deltanet_512",
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "phase": "forward_benchmark",
+      "model": "gated_deltanet_512",
+      "batch": 8,
+      "series": 32,
+      "warmup": {
+        "seconds": 27.064947046999976,
+        "allocated_bytes": 1064767488,
+        "reserved_bytes": 1409286144
+      },
+      "trials": [
+        {
+          "seconds": 1.1191111439999872,
+          "allocated_bytes": 916788736,
+          "reserved_bytes": 1409286144
+        },
+        {
+          "seconds": 1.141624643,
+          "allocated_bytes": 916788736,
+          "reserved_bytes": 1409286144
+        }
+      ],
+      "seconds_per_series": 0.0353239966718748,
+      "max_abs": 0.0,
+      "rms_difference": 0.0,
+      "oracle_mse": 0.0003989330779341414,
+      "passed": true
+    },
+    {
+      "phase": "forward_benchmark",
+      "model": "gated_deltanet_512",
+      "batch": 16,
+      "series": 32,
+      "warmup": {
+        "seconds": 27.794752938999977,
+        "allocated_bytes": 1271664640,
+        "reserved_bytes": 1677721600
+      },
+      "trials": [
+        {
+          "seconds": 0.5639324480000028,
+          "allocated_bytes": 1244140032,
+          "reserved_bytes": 1677721600
+        },
+        {
+          "seconds": 0.56067951899999,
+          "allocated_bytes": 1244140032,
+          "reserved_bytes": 1677721600
+        }
+      ],
+      "seconds_per_series": 0.017572061984374887,
+      "max_abs": 0.0019702911376953125,
+      "rms_difference": 0.0003090018426839496,
+      "oracle_mse": 0.0003990913641081388,
+      "passed": false
+    },
+    {
+      "phase": "forward_benchmark",
+      "model": "gated_deltanet_512",
+      "batch": 32,
+      "series": 32,
+      "warmup": {
+        "seconds": 25.724574083999983,
+        "allocated_bytes": 1898844672,
+        "reserved_bytes": 1946157056
+      },
+      "trials": [
+        {
+          "seconds": 0.28223592500000905,
+          "allocated_bytes": 1898844672,
+          "reserved_bytes": 1946157056
+        },
+        {
+          "seconds": 0.30106819200000245,
+          "allocated_bytes": 1898844672,
+          "reserved_bytes": 1946157056
+        }
+      ],
+      "seconds_per_series": 0.00911412682812518,
+      "max_abs": 0.0020816922187805176,
+      "rms_difference": 0.0003152713075485083,
+      "oracle_mse": 0.00039831242597754773,
+      "passed": false
+    },
+    {
+      "phase": "useful_forward",
+      "model": "gated_deltanet_512",
+      "batch": 8,
+      "series": 128,
+      "seconds": 4.540420376999975,
+      "allocated_bytes": 916794880,
+      "reserved_bytes": 1946157056,
+      "oracle_mse": [
+        0.0004602123309863794,
+        0.0003582136613444935,
+        0.00026417670975295235,
+        0.0004571668625724578,
+        0.00028750788469128247,
+        0.0003574048333136435,
+        0.0004910558864105928,
+        0.0005576032220249796
+      ]
+    },
+    {
+      "phase": "load",
+      "model": "transformer_nope_512",
+      "seconds": 0.43731224099997235,
+      "parameter_sha256": "edb8a9bb66adaa9a538a768aa296661564098d94c979fb67c951718812313349"
+    },
+    {
+      "phase": "legacy_check",
+      "model": "transformer_nope_512",
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "phase": "forward_benchmark",
+      "model": "transformer_nope_512",
+      "batch": 4,
+      "series": 32,
+      "warmup": {
+        "seconds": 4.650259865999999,
+        "allocated_bytes": 2892645888,
+        "reserved_bytes": 18473811968
+      },
+      "trials": [
+        {
+          "seconds": 4.650276184000006,
+          "allocated_bytes": 2892645888,
+          "reserved_bytes": 18473811968
+        },
+        {
+          "seconds": 4.649991790999991,
+          "allocated_bytes": 2892645888,
+          "reserved_bytes": 18473811968
+        }
+      ],
+      "seconds_per_series": 0.14531668710937495,
+      "max_abs": 0.0,
+      "rms_difference": 0.0,
+      "oracle_mse": 0.00012757202465728853,
+      "passed": true
+    },
+    {
+      "phase": "forward_benchmark",
+      "model": "transformer_nope_512",
+      "batch": 8,
+      "series": 32,
+      "warmup": {
+        "seconds": 4.55804264599999,
+        "allocated_bytes": 5065391616,
+        "reserved_bytes": 44780486656
+      },
+      "trials": [
+        {
+          "seconds": 4.551025557999992,
+          "allocated_bytes": 5065391616,
+          "reserved_bytes": 44780486656
+        },
+        {
+          "seconds": 4.550848912000049,
+          "allocated_bytes": 5065391616,
+          "reserved_bytes": 44780486656
+        }
+      ],
+      "seconds_per_series": 0.14221678859375064,
+      "max_abs": 0.0024573206901550293,
+      "rms_difference": 0.0006690633329883642,
+      "oracle_mse": 0.00012739362883636796,
+      "passed": false
+    },
+    {
+      "phase": "forward_benchmark",
+      "model": "transformer_nope_512",
+      "batch": 16,
+      "series": 32,
+      "warmup": {
+        "seconds": 4.671489249999979,
+        "allocated_bytes": 9410886144,
+        "reserved_bytes": 81019273216
+      },
+      "trials": [
+        {
+          "seconds": 4.5070830899999805,
+          "allocated_bytes": 9410886144,
+          "reserved_bytes": 26275217408
+        },
+        {
+          "seconds": 4.50682976500002,
+          "allocated_bytes": 9410886144,
+          "reserved_bytes": 26275217408
+        }
+      ],
+      "seconds_per_series": 0.14084238835937501,
+      "max_abs": 0.0024573206901550293,
+      "rms_difference": 0.0006690633329883642,
+      "oracle_mse": 0.00012739362883636796,
+      "passed": false
+    },
+    {
+      "phase": "useful_forward",
+      "model": "transformer_nope_512",
+      "batch": 4,
+      "series": 128,
+      "seconds": 18.675290865000022,
+      "allocated_bytes": 2892658176,
+      "reserved_bytes": 26291994624,
+      "oracle_mse": [
+        0.0003988342895525515,
+        0.0003063942249995163,
+        0.00015669098898284548,
+        9.473751805645185e-05,
+        5.470653866917161e-05,
+        3.1715709535836935e-05,
+        4.7262049301063465e-05,
+        7.999753066084441e-05
+      ]
+    },
+    {
+      "phase": "load",
+      "model": "gated_deltanet_4096",
+      "seconds": 0.45183231699996895,
+      "parameter_sha256": "bda652163b330b291476533b3da7f78dd132dc0ca9536d9c2a6ee25c6a2d780c"
+    },
+    {
+      "phase": "useful_forward",
+      "model": "gated_deltanet_4096",
+      "batch": 8,
+      "series": 128,
+      "seconds": 4.574370672999976,
+      "allocated_bytes": 916794880,
+      "reserved_bytes": 1163919360,
+      "oracle_mse": [
+        0.000395263236961849,
+        0.00031784156111137825,
+        0.00015521446325320113,
+        0.00010233883993299977,
+        0.00016294079782045394,
+        0.0001335276002600624,
+        0.00013643773261516148,
+        0.00017667030883416142
+      ]
+    },
+    {
+      "phase": "load",
+      "model": "gated_deltanet_512",
+      "seconds": 0.22080867199997556,
+      "parameter_sha256": "63181ecc55797643746f51a654abbb6cd69c1624543e8b7f32b5d292d4d208ca"
+    }
+  ],
+  "files": [
+    "reference.npz",
+    "gated_deltanet_512_forward.npz",
+    "transformer_nope_512_forward.npz",
+    "gated_deltanet_4096_forward.npz"
+  ],
+  "selected_forward": {
+    "gated_deltanet": 8,
+    "transformer_nope": 4
+  },
+  "selected_gradient": {},
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "5.6.2",
+    "fla-core": "0.6.0",
+    "triton": "3.7.1",
+    "numpy": "2.2.6"
+  },
+  "elapsed_seconds": 339.363513077,
+  "persist_seconds": 2.0494399269999803,
+  "preparation_seconds": 5.473955941,
+  "verified_reference_hashes": {
+    "theta": "57a8348aacd3a6b67b25c43023dea01f578fa92c979c447116f9c849244f37c1",
+    "query": "0475f1dcd32152cd584f82a730b72b028c007592b30ae5c5dd04e400c5e0aa29",
+    "oracle": "66a97529cd90caa97b5588eb0f4a79b2d9235c51fda05f390895a81a2d52e2e3",
+    "bayes": "da907001d0eec0c54c93a1c831e64998789aa7a8bbe95bc9317b4ba493d54056",
+    "histories": "3064473724e67a7988867629b2513cefed04b7c398bb80f88ce08ebbf6c2ebf0"
+  },
+  "complete_stream_sha256": "5aceb957f34077581c9b3a62603fde610a60c2a852517142dc7e24371cb2045f"
+}
