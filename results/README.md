@@ -1,5 +1,7 @@
 # Experiment results
 
+- **[December 2–3: shrinking GDN write strength over time (local beta-decay pilot)](2026-12-02-local-beta-decay-pilot/README.md)**: a 4×128 GDN trained on 128- and 512-step histories, with a built-in `beta_t ~ t^-p` schedule. This covers nine arms × 3 seeds, including the [p-init and training-length follow-up](2026-12-03-p-init-and-training/README.md). Small p (about 0.1) or `alpha = 1` with 1/t writes (`rls`) keeps improving to about 16× the training length. Training barely moves p. There is a [plain-language summary](2026-12-02-local-beta-decay-pilot/SUMMARY.md). Laptop runs on a dev cohort, not `ar1_comparison_v1`.
+
 - **[November 30: fixed-cohort baseline and history-gradient comparison](2026-11-30-fixed-cohort-comparison/README.md)** — all curves use the same 2,048 series at nested prefixes from 512 to 64k; aggregate and per-seed plots, predictions, and verified cohort hashes.
 
 - **[V1 figures and CPU reproduction](../report/v1/README.md)** — the four manuscript figures with a single script that rebuilds them from committed predictions and logs.
