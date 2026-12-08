@@ -1,0 +1,411 @@
+{
+  "job": {
+    "kind": "shift",
+    "models": [
+      {
+        "label": "base_alex",
+        "seed": 185,
+        "checkpoint": "/clusterfs/bebb/users/pghosh2/182_project/checkpoints/alex/alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185/state_step_2500.pt",
+        "sha256": "15f3ce3cfcdf0ba849f8f2061cda83672a2a8059f90c5ec404befce5690a6852",
+        "conditions": [
+          {
+            "label": "baseline",
+            "name": "baseline",
+            "beta": "const",
+            "alpha": "const",
+            "heads": "all",
+            "t0": null,
+            "p": null
+          },
+          {
+            "label": "coupled_eq",
+            "name": "coupled_eq",
+            "beta": "scaled",
+            "alpha": "scaled",
+            "heads": "all",
+            "t0": 1024,
+            "p": 0.5
+          }
+        ]
+      },
+      {
+        "label": "trained_base",
+        "seed": 185,
+        "checkpoint": "/clusterfs/bebb/users/pghosh2/182_project/project182/results/2026-12-07-decay-ablations-full-scale/train/base_s185/state_step_2500.pt",
+        "sha256": "a854299c6f84c7e013fdf97f6a7c7a6b2958f2b5841e9cd93ca47f4b2e3fa0f5",
+        "conditions": [
+          {
+            "label": "trained_schedule",
+            "beta": "const",
+            "alpha": "const",
+            "heads": "none"
+          }
+        ]
+      },
+      {
+        "label": "trained_rls",
+        "seed": 185,
+        "checkpoint": "/clusterfs/bebb/users/pghosh2/182_project/project182/results/2026-12-07-decay-ablations-full-scale/train/rls_s185/state_step_2500.pt",
+        "sha256": "88d1d94e50159a00f5149315f088149a9131ede4eb89fd2aebae8387716620af",
+        "conditions": [
+          {
+            "label": "trained_schedule",
+            "beta": "const",
+            "alpha": "const",
+            "heads": "none"
+          }
+        ]
+      },
+      {
+        "label": "trained_coupled_train",
+        "seed": 185,
+        "checkpoint": "/clusterfs/bebb/users/pghosh2/182_project/project182/results/2026-12-07-decay-ablations-full-scale/train/coupled_train_s185/state_step_2500.pt",
+        "sha256": "7af7632bcd41076c8242190646430aa9f4c141c78b12db9a41c6b9c71938559b",
+        "conditions": [
+          {
+            "label": "trained_schedule",
+            "beta": "const",
+            "alpha": "const",
+            "heads": "none"
+          }
+        ]
+      }
+    ],
+    "cohort": {
+      "name": "shift_93094003",
+      "seed": 93094003,
+      "series": 256,
+      "switch": 8192,
+      "histories": [
+        4096,
+        8191,
+        8448,
+        9216,
+        12288,
+        16384,
+        32768
+      ]
+    },
+    "batch_size": 32,
+    "chunk_length": 4096,
+    "output": "/clusterfs/bebb/users/pghosh2/182_project/project182/results/2026-12-07-decay-ablations-full-scale/diagnostics/shift_s185"
+  },
+  "rows": [
+    {
+      "model": "base_alex",
+      "seed": 185,
+      "condition": "baseline",
+      "history": 4096,
+      "lag_after_switch": -4096,
+      "mse": 0.00037139225394715715,
+      "series_se": 5.1437453837919233e-05
+    },
+    {
+      "model": "base_alex",
+      "seed": 185,
+      "condition": "baseline",
+      "history": 8191,
+      "lag_after_switch": -1,
+      "mse": 0.00030461567366320426,
+      "series_se": 5.252827521955796e-05
+    },
+    {
+      "model": "base_alex",
+      "seed": 185,
+      "condition": "baseline",
+      "history": 8448,
+      "lag_after_switch": 256,
+      "mse": 0.06475974708959338,
+      "series_se": 0.01077355302899557
+    },
+    {
+      "model": "base_alex",
+      "seed": 185,
+      "condition": "baseline",
+      "history": 9216,
+      "lag_after_switch": 1024,
+      "mse": 0.008430136095551115,
+      "series_se": 0.0010979619876226683
+    },
+    {
+      "model": "base_alex",
+      "seed": 185,
+      "condition": "baseline",
+      "history": 12288,
+      "lag_after_switch": 4096,
+      "mse": 0.0008538314419143083,
+      "series_se": 0.00011085036087298195
+    },
+    {
+      "model": "base_alex",
+      "seed": 185,
+      "condition": "baseline",
+      "history": 16384,
+      "lag_after_switch": 8192,
+      "mse": 0.0007282854453233931,
+      "series_se": 0.0001083939875828919
+    },
+    {
+      "model": "base_alex",
+      "seed": 185,
+      "condition": "baseline",
+      "history": 32768,
+      "lag_after_switch": 24576,
+      "mse": 0.00040665222737967484,
+      "series_se": 5.545354844379834e-05
+    },
+    {
+      "model": "base_alex",
+      "seed": 185,
+      "condition": "coupled_eq",
+      "history": 4096,
+      "lag_after_switch": -4096,
+      "mse": 0.0003111414907940124,
+      "series_se": 4.4083163130523004e-05
+    },
+    {
+      "model": "base_alex",
+      "seed": 185,
+      "condition": "coupled_eq",
+      "history": 8191,
+      "lag_after_switch": -1,
+      "mse": 0.00029973047768509374,
+      "series_se": 6.140755860647546e-05
+    },
+    {
+      "model": "base_alex",
+      "seed": 185,
+      "condition": "coupled_eq",
+      "history": 8448,
+      "lag_after_switch": 256,
+      "mse": 0.15513241192214722,
+      "series_se": 0.03290942132072374
+    },
+    {
+      "model": "base_alex",
+      "seed": 185,
+      "condition": "coupled_eq",
+      "history": 9216,
+      "lag_after_switch": 1024,
+      "mse": 0.0547213094968549,
+      "series_se": 0.007504801036911353
+    },
+    {
+      "model": "base_alex",
+      "seed": 185,
+      "condition": "coupled_eq",
+      "history": 12288,
+      "lag_after_switch": 4096,
+      "mse": 0.006189620405886892,
+      "series_se": 0.000802455081712801
+    },
+    {
+      "model": "base_alex",
+      "seed": 185,
+      "condition": "coupled_eq",
+      "history": 16384,
+      "lag_after_switch": 8192,
+      "mse": 0.002406751041358173,
+      "series_se": 0.0003658459551549125
+    },
+    {
+      "model": "base_alex",
+      "seed": 185,
+      "condition": "coupled_eq",
+      "history": 32768,
+      "lag_after_switch": 24576,
+      "mse": 0.0009500680549934827,
+      "series_se": 0.00011338863104402463
+    },
+    {
+      "model": "trained_base",
+      "seed": 185,
+      "condition": "trained_schedule",
+      "history": 4096,
+      "lag_after_switch": -4096,
+      "mse": 0.00037244009401253433,
+      "series_se": 5.140804781484351e-05
+    },
+    {
+      "model": "trained_base",
+      "seed": 185,
+      "condition": "trained_schedule",
+      "history": 8191,
+      "lag_after_switch": -1,
+      "mse": 0.0003103465702750633,
+      "series_se": 5.2899889196883296e-05
+    },
+    {
+      "model": "trained_base",
+      "seed": 185,
+      "condition": "trained_schedule",
+      "history": 8448,
+      "lag_after_switch": 256,
+      "mse": 0.06456508018373772,
+      "series_se": 0.010745735463119141
+    },
+    {
+      "model": "trained_base",
+      "seed": 185,
+      "condition": "trained_schedule",
+      "history": 9216,
+      "lag_after_switch": 1024,
+      "mse": 0.00842628421334483,
+      "series_se": 0.0010936486892121288
+    },
+    {
+      "model": "trained_base",
+      "seed": 185,
+      "condition": "trained_schedule",
+      "history": 12288,
+      "lag_after_switch": 4096,
+      "mse": 0.0008675817421228398,
+      "series_se": 0.00011058764284106853
+    },
+    {
+      "model": "trained_base",
+      "seed": 185,
+      "condition": "trained_schedule",
+      "history": 16384,
+      "lag_after_switch": 8192,
+      "mse": 0.0007405654000568305,
+      "series_se": 0.00011100012178353808
+    },
+    {
+      "model": "trained_base",
+      "seed": 185,
+      "condition": "trained_schedule",
+      "history": 32768,
+      "lag_after_switch": 24576,
+      "mse": 0.00042341025005027474,
+      "series_se": 5.826422370197825e-05
+    },
+    {
+      "model": "trained_rls",
+      "seed": 185,
+      "condition": "trained_schedule",
+      "history": 4096,
+      "lag_after_switch": -4096,
+      "mse": 0.0002440434671886929,
+      "series_se": 4.1122806806505994e-05
+    },
+    {
+      "model": "trained_rls",
+      "seed": 185,
+      "condition": "trained_schedule",
+      "history": 8191,
+      "lag_after_switch": -1,
+      "mse": 0.00019842456575029258,
+      "series_se": 3.497251256469924e-05
+    },
+    {
+      "model": "trained_rls",
+      "seed": 185,
+      "condition": "trained_schedule",
+      "history": 8448,
+      "lag_after_switch": 256,
+      "mse": 0.16972622959460595,
+      "series_se": 0.03791379197574957
+    },
+    {
+      "model": "trained_rls",
+      "seed": 185,
+      "condition": "trained_schedule",
+      "history": 9216,
+      "lag_after_switch": 1024,
+      "mse": 0.11895726771765447,
+      "series_se": 0.01836407517138309
+    },
+    {
+      "model": "trained_rls",
+      "seed": 185,
+      "condition": "trained_schedule",
+      "history": 12288,
+      "lag_after_switch": 4096,
+      "mse": 0.058393769919144994,
+      "series_se": 0.009337477394061993
+    },
+    {
+      "model": "trained_rls",
+      "seed": 185,
+      "condition": "trained_schedule",
+      "history": 16384,
+      "lag_after_switch": 8192,
+      "mse": 0.03605387870651065,
+      "series_se": 0.006961135004008646
+    },
+    {
+      "model": "trained_rls",
+      "seed": 185,
+      "condition": "trained_schedule",
+      "history": 32768,
+      "lag_after_switch": 24576,
+      "mse": 0.010665495902754892,
+      "series_se": 0.0015377509328414665
+    },
+    {
+      "model": "trained_coupled_train",
+      "seed": 185,
+      "condition": "trained_schedule",
+      "history": 4096,
+      "lag_after_switch": -4096,
+      "mse": 0.0001967721186379603,
+      "series_se": 3.2559648485908816e-05
+    },
+    {
+      "model": "trained_coupled_train",
+      "seed": 185,
+      "condition": "trained_schedule",
+      "history": 8191,
+      "lag_after_switch": -1,
+      "mse": 0.00011946835514810541,
+      "series_se": 1.768461730625502e-05
+    },
+    {
+      "model": "trained_coupled_train",
+      "seed": 185,
+      "condition": "trained_schedule",
+      "history": 8448,
+      "lag_after_switch": 256,
+      "mse": 0.2268339623430231,
+      "series_se": 0.05654183276093988
+    },
+    {
+      "model": "trained_coupled_train",
+      "seed": 185,
+      "condition": "trained_schedule",
+      "history": 9216,
+      "lag_after_switch": 1024,
+      "mse": 0.15232930512233217,
+      "series_se": 0.02411319241217853
+    },
+    {
+      "model": "trained_coupled_train",
+      "seed": 185,
+      "condition": "trained_schedule",
+      "history": 12288,
+      "lag_after_switch": 4096,
+      "mse": 0.06142929684761389,
+      "series_se": 0.010641735792924958
+    },
+    {
+      "model": "trained_coupled_train",
+      "seed": 185,
+      "condition": "trained_schedule",
+      "history": 16384,
+      "lag_after_switch": 8192,
+      "mse": 0.029392737496793105,
+      "series_se": 0.0057338085907418825
+    },
+    {
+      "model": "trained_coupled_train",
+      "seed": 185,
+      "condition": "trained_schedule",
+      "history": 32768,
+      "lag_after_switch": 24576,
+      "mse": 0.0050137947220663375,
+      "series_se": 0.0007243714951437234
+    }
+  ],
+  "status": "finished"
+}

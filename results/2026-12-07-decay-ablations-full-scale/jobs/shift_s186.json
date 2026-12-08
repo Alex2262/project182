@@ -1,0 +1,91 @@
+{
+  "kind": "shift",
+  "models": [
+    {
+      "label": "base_alex",
+      "seed": 186,
+      "checkpoint": "/clusterfs/bebb/users/pghosh2/182_project/checkpoints/alex/alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186/state_step_2500.pt",
+      "sha256": "c2718b702ba7e0bdedb6ee9007d4322372a1849389f2a5411f07c73484c90578",
+      "conditions": [
+        {
+          "label": "baseline",
+          "name": "baseline",
+          "beta": "const",
+          "alpha": "const",
+          "heads": "all",
+          "t0": null,
+          "p": null
+        },
+        {
+          "label": "coupled_eq",
+          "name": "coupled_eq",
+          "beta": "scaled",
+          "alpha": "scaled",
+          "heads": "all",
+          "t0": 1024,
+          "p": 0.5
+        }
+      ]
+    },
+    {
+      "label": "trained_base",
+      "seed": 186,
+      "checkpoint": "/clusterfs/bebb/users/pghosh2/182_project/project182/results/2026-12-07-decay-ablations-full-scale/train/base_s186/state_step_2500.pt",
+      "sha256": "eac9cc88ec557a27d1d92583dcec3877ee0a24ecf2236e67c7232dd9b6ff890c",
+      "conditions": [
+        {
+          "label": "trained_schedule",
+          "beta": "const",
+          "alpha": "const",
+          "heads": "none"
+        }
+      ]
+    },
+    {
+      "label": "trained_rls",
+      "seed": 186,
+      "checkpoint": "/clusterfs/bebb/users/pghosh2/182_project/project182/results/2026-12-07-decay-ablations-full-scale/train/rls_s186/state_step_2500.pt",
+      "sha256": "906232f40716d176e71ee1e6e401dd4cac4ec2c65e8a2399e349b42019193533",
+      "conditions": [
+        {
+          "label": "trained_schedule",
+          "beta": "const",
+          "alpha": "const",
+          "heads": "none"
+        }
+      ]
+    },
+    {
+      "label": "trained_coupled_train",
+      "seed": 186,
+      "checkpoint": "/clusterfs/bebb/users/pghosh2/182_project/project182/results/2026-12-07-decay-ablations-full-scale/train/coupled_train_s186/state_step_2500.pt",
+      "sha256": "0f98270925389b7d8aeaf78a15516266e9089202a65cdcb67b1354e87dd0df4c",
+      "conditions": [
+        {
+          "label": "trained_schedule",
+          "beta": "const",
+          "alpha": "const",
+          "heads": "none"
+        }
+      ]
+    }
+  ],
+  "cohort": {
+    "name": "shift_93094003",
+    "seed": 93094003,
+    "series": 256,
+    "switch": 8192,
+    "histories": [
+      4096,
+      8191,
+      8448,
+      9216,
+      12288,
+      16384,
+      32768
+    ]
+  },
+  "batch_size": 32,
+  "chunk_length": 4096,
+  "output": "/clusterfs/bebb/users/pghosh2/182_project/project182/results/2026-12-07-decay-ablations-full-scale/diagnostics/shift_s186"
+}

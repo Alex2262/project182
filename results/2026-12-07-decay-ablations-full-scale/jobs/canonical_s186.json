@@ -1,0 +1,79 @@
+{
+  "kind": "eval",
+  "model_label": "base_alex",
+  "seed": 186,
+  "checkpoint": "/clusterfs/bebb/users/pghosh2/182_project/checkpoints/alex/alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186/state_step_2500.pt",
+  "checkpoint_sha256": "c2718b702ba7e0bdedb6ee9007d4322372a1849389f2a5411f07c73484c90578",
+  "cohort": {
+    "name": "ar1_comparison_v1"
+  },
+  "conditions": [
+    {
+      "label": "baseline_inkernel",
+      "name": "baseline_inkernel",
+      "beta": "const",
+      "alpha": "const",
+      "heads": "all",
+      "t0": null,
+      "p": null,
+      "in_kernel": true
+    },
+    {
+      "label": "baseline",
+      "name": "baseline",
+      "beta": "const",
+      "alpha": "const",
+      "heads": "all",
+      "t0": null,
+      "p": null
+    },
+    {
+      "label": "beta_only",
+      "name": "beta_only",
+      "beta": "scaled",
+      "alpha": "const",
+      "heads": "all",
+      "t0": 1024,
+      "p": 0.5
+    },
+    {
+      "label": "alpha_slow_only",
+      "name": "alpha_slow_only",
+      "beta": "const",
+      "alpha": "scaled",
+      "heads": "all",
+      "t0": 1024,
+      "p": 0.5
+    },
+    {
+      "label": "coupled_eq",
+      "name": "coupled_eq",
+      "beta": "scaled",
+      "alpha": "scaled",
+      "heads": "all",
+      "t0": 1024,
+      "p": 0.5
+    },
+    {
+      "label": "alpha1_only",
+      "name": "alpha1_only",
+      "beta": "const",
+      "alpha": "one",
+      "heads": "all",
+      "t0": 1024,
+      "p": 1.0
+    },
+    {
+      "label": "beta_alpha1",
+      "name": "beta_alpha1",
+      "beta": "scaled",
+      "alpha": "one",
+      "heads": "all",
+      "t0": 256,
+      "p": 1.0
+    }
+  ],
+  "batch_size": 32,
+  "chunk_length": 4096,
+  "output": "/clusterfs/bebb/users/pghosh2/182_project/project182/results/2026-12-07-decay-ablations-full-scale/canonical/base_s186"
+}

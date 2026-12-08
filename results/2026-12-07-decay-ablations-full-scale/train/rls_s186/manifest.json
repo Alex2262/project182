@@ -1,0 +1,221 @@
+{
+  "status": "finished",
+  "arm": "rls",
+  "seed": 186,
+  "decay": {
+    "arm": "rls",
+    "t0": 16,
+    "p": 1.0,
+    "p_init": 0.1,
+    "heads": "half"
+  },
+  "base_checkpoint": "/clusterfs/bebb/users/pghosh2/182_project/checkpoints/alex/alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186/state_step_2500.pt",
+  "init_parameter_sha256": "114d19268c411861ef93fd61a380bb176f124a3f4f9bd1248ab7bde4271b4d96",
+  "gpu": "NVIDIA RTX A4500",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "5.6.2",
+    "fla-core": "0.6.0",
+    "flash-linear-attention": "0.6.0",
+    "triton": "3.7.1",
+    "numpy": "2.2.6",
+    "scipy": "1.16.3"
+  },
+  "config": {
+    "protocol_version": 2,
+    "purpose": "Fixed-512 GDN LR search with two seeds at identical 327680000 positions",
+    "model": {
+      "implementation": "reference",
+      "layers": 4,
+      "width": 256,
+      "heads": 4,
+      "key_dim": 64,
+      "expand_v": 2.0,
+      "intermediate_size": 768,
+      "chunk_size": 64,
+      "dtype": "float32",
+      "precision": "bfloat16",
+      "family": "gated_deltanet"
+    },
+    "data": {
+      "family": "ar1",
+      "bound": 0.95,
+      "noise_std": 0.5,
+      "initial_value": 0.0
+    },
+    "training": {
+      "data_seed": 410000000,
+      "lengths": [
+        512
+      ],
+      "tokens_per_step": 131072,
+      "steps": 2500,
+      "optimizer": "Adam",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "schedule": "warmup_cosine",
+      "grad_clip": 1.0,
+      "checkpoint_steps": [
+        625,
+        1250,
+        1875,
+        2500
+      ],
+      "log_every": 25,
+      "reset_every": 0,
+      "seed": 186,
+      "learning_rate": 0.0001,
+      "min_learning_rate": 1e-05,
+      "effective_data_seed": 410400000,
+      "total_training_tokens": 327680000,
+      "batch_size": 256,
+      "microbatch_size": 64,
+      "gradient_accumulation_steps": 4,
+      "warmup_positions": 8192000,
+      "sampler": "fixed_blocks_256_v1",
+      "series_per_run": 640000,
+      "expected_training_data_sha256": "169560a5c219daff3a35f8a889e565970f02c8b5a0ccbcaaf04ad79f28b99446"
+    },
+    "evaluation": {
+      "origins": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384
+      ],
+      "policies": [
+        "full",
+        "window512"
+      ],
+      "window": 512,
+      "seed": 920000000,
+      "series": 512,
+      "confirmation_set_opened": false,
+      "precision_audit_seed": 185,
+      "precision_audit_origins": [
+        2048,
+        16384
+      ],
+      "precision_audit_series": 4,
+      "during_training_every": 125,
+      "precision_audit_arm": "lr1e4",
+      "batch_size": 8,
+      "precision_audit_enabled": false
+    },
+    "modal": {
+      "profile": "alexander-tian",
+      "gpu": "H100",
+      "cpu": 4,
+      "memory_mib": 16384,
+      "max_containers": 10,
+      "timeout_seconds": 2700,
+      "train_soft_limit_seconds": 2160,
+      "work_soft_limit_seconds": 2600,
+      "retries": 0,
+      "budget_usd": 40
+    },
+    "wandb": {
+      "entity": "alexander-tian-ucb",
+      "project": "project182",
+      "username": "alexander-tian"
+    },
+    "source_sha256": {
+      "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+      "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+      "forecast_fixed512_data.py": "aeeacf61b91d72100bf453e926ca20d93cc67aecbf02062ac136106e9c4b0b2c",
+      "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b"
+    },
+    "arm": "b256_lr0.0001",
+    "run_name": "alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186"
+  },
+  "slurm_job": "56367",
+  "step0_loss_unscheduled": 0.6408056616783142,
+  "step0_loss_scheduled": 0.6043040156364441,
+  "completed_steps": 2500,
+  "training_data_sha256": "169560a5c219daff3a35f8a889e565970f02c8b5a0ccbcaaf04ad79f28b99446",
+  "training_data_matches_base": true,
+  "training_elapsed_seconds": 566.4453241638839,
+  "checkpoint": "/clusterfs/bebb/users/pghosh2/182_project/project182/results/2026-12-07-decay-ablations-full-scale/train/rls_s186/state_step_2500.pt",
+  "checkpoint_sha256": "906232f40716d176e71ee1e6e401dd4cac4ec2c65e8a2399e349b42019193533",
+  "canonical": [
+    {
+      "arm": "rls",
+      "seed": 186,
+      "condition": "trained_schedule",
+      "history": 512,
+      "mse": 0.0005456844951737181,
+      "series_se": 3.0973140722351404e-05
+    },
+    {
+      "arm": "rls",
+      "seed": 186,
+      "condition": "trained_schedule",
+      "history": 1024,
+      "mse": 0.00030839943819250474,
+      "series_se": 1.5721168369737742e-05
+    },
+    {
+      "arm": "rls",
+      "seed": 186,
+      "condition": "trained_schedule",
+      "history": 2048,
+      "mse": 0.00022240480323048564,
+      "series_se": 1.1440226715405698e-05
+    },
+    {
+      "arm": "rls",
+      "seed": 186,
+      "condition": "trained_schedule",
+      "history": 4096,
+      "mse": 0.0001651503128904755,
+      "series_se": 1.0377225173323117e-05
+    },
+    {
+      "arm": "rls",
+      "seed": 186,
+      "condition": "trained_schedule",
+      "history": 8192,
+      "mse": 0.000143430513630288,
+      "series_se": 7.947578450150577e-06
+    },
+    {
+      "arm": "rls",
+      "seed": 186,
+      "condition": "trained_schedule",
+      "history": 16384,
+      "mse": 0.00015797627221760498,
+      "series_se": 8.145424813023313e-06
+    },
+    {
+      "arm": "rls",
+      "seed": 186,
+      "condition": "trained_schedule",
+      "history": 32768,
+      "mse": 0.00017636150668514852,
+      "series_se": 1.150428179923564e-05
+    },
+    {
+      "arm": "rls",
+      "seed": 186,
+      "condition": "trained_schedule",
+      "history": 65536,
+      "mse": 0.00017690643284521296,
+      "series_se": 9.881367124415179e-06
+    }
+  ],
+  "cohort_stream_sha256": "5aceb957f34077581c9b3a62603fde610a60c2a852517142dc7e24371cb2045f",
+  "cohort_verified": {
+    "theta": "57a8348aacd3a6b67b25c43023dea01f578fa92c979c447116f9c849244f37c1",
+    "query": "0475f1dcd32152cd584f82a730b72b028c007592b30ae5c5dd04e400c5e0aa29",
+    "oracle": "66a97529cd90caa97b5588eb0f4a79b2d9235c51fda05f390895a81a2d52e2e3",
+    "bayes": "da907001d0eec0c54c93a1c831e64998789aa7a8bbe95bc9317b4ba493d54056",
+    "histories": "3064473724e67a7988867629b2513cefed04b7c398bb80f88ce08ebbf6c2ebf0"
+  },
+  "elapsed_seconds": 658.5595728233457
+}

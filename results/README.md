@@ -1,5 +1,7 @@
 # Experiment results
 
+- **[December 7: full-scale decay ablations (test-time grid, train-time arms, diagnostics)](2026-12-07-decay-ablations-full-scale/README.md)**: These ran on Alex's 4×256 GDN checkpoints (seeds 185/186/188) and `ar1_comparison_v1`. Decaying β and α *together* gives the gains: about 0.78× MSE at 65k as a test-time patch, and about 0.23× when trained in (`coupled_train`). Decaying β alone or α alone hurts. A pre-registered confirmation cohort reproduces these results, and a regime-shift test shows the expected slower tracking. There is also a [partial 4×512 laptop pilot](2026-12-04-beta-decay-4x512-64k/README.md).
+
 - **[December 2–3: shrinking GDN write strength over time (local beta-decay pilot)](2026-12-02-local-beta-decay-pilot/README.md)**: a 4×128 GDN trained on 128- and 512-step histories, with a built-in `beta_t ~ t^-p` schedule. This covers nine arms × 3 seeds, including the [p-init and training-length follow-up](2026-12-03-p-init-and-training/README.md). Small p (about 0.1) or `alpha = 1` with 1/t writes (`rls`) keeps improving to about 16× the training length. Training barely moves p. There is a [plain-language summary](2026-12-02-local-beta-decay-pilot/SUMMARY.md). Laptop runs on a dev cohort, not `ar1_comparison_v1`.
 
 - **[November 30: fixed-cohort baseline and history-gradient comparison](2026-11-30-fixed-cohort-comparison/README.md)** — all curves use the same 2,048 series at nested prefixes from 512 to 64k; aggregate and per-seed plots, predictions, and verified cohort hashes.

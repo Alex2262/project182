@@ -1,0 +1,111 @@
+{
+  "kind": "eval",
+  "model_label": "base_alex",
+  "seed": 185,
+  "checkpoint": "/clusterfs/bebb/users/pghosh2/182_project/checkpoints/alex/alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185/state_step_2500.pt",
+  "checkpoint_sha256": "15f3ce3cfcdf0ba849f8f2061cda83672a2a8059f90c5ec404befce5690a6852",
+  "cohort": {
+    "name": "ar1_comparison_v1"
+  },
+  "conditions": [
+    {
+      "label": "baseline_inkernel",
+      "name": "baseline_inkernel",
+      "beta": "const",
+      "alpha": "const",
+      "heads": "all",
+      "t0": null,
+      "p": null,
+      "in_kernel": true
+    },
+    {
+      "label": "baseline",
+      "name": "baseline",
+      "beta": "const",
+      "alpha": "const",
+      "heads": "all",
+      "t0": null,
+      "p": null
+    },
+    {
+      "label": "beta_only",
+      "name": "beta_only",
+      "beta": "scaled",
+      "alpha": "const",
+      "heads": "all",
+      "t0": 1024,
+      "p": 0.5
+    },
+    {
+      "label": "alpha_slow_only",
+      "name": "alpha_slow_only",
+      "beta": "const",
+      "alpha": "scaled",
+      "heads": "all",
+      "t0": 1024,
+      "p": 0.5
+    },
+    {
+      "label": "coupled_eq",
+      "name": "coupled_eq",
+      "beta": "scaled",
+      "alpha": "scaled",
+      "heads": "all",
+      "t0": 1024,
+      "p": 0.5
+    },
+    {
+      "label": "alpha1_only",
+      "name": "alpha1_only",
+      "beta": "const",
+      "alpha": "one",
+      "heads": "all",
+      "t0": 1024,
+      "p": 1.0
+    },
+    {
+      "label": "beta_alpha1",
+      "name": "beta_alpha1",
+      "beta": "scaled",
+      "alpha": "one",
+      "heads": "all",
+      "t0": 256,
+      "p": 1.0
+    },
+    {
+      "label": "beta_only_selected",
+      "name": "beta_only_selected",
+      "beta": "scaled",
+      "alpha": "const",
+      "heads": [
+        [],
+        [],
+        [],
+        [
+          3
+        ]
+      ],
+      "t0": 512,
+      "p": 1.0
+    },
+    {
+      "label": "coupled_eq_selected",
+      "name": "coupled_eq_selected",
+      "beta": "scaled",
+      "alpha": "scaled",
+      "heads": [
+        [],
+        [],
+        [],
+        [
+          3
+        ]
+      ],
+      "t0": 1024,
+      "p": 0.5
+    }
+  ],
+  "batch_size": 32,
+  "chunk_length": 4096,
+  "output": "/clusterfs/bebb/users/pghosh2/182_project/project182/results/2026-12-07-decay-ablations-full-scale/canonical/base_s185"
+}

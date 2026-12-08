@@ -1,0 +1,47 @@
+{
+  "kind": "eval",
+  "models": [
+    {
+      "label": "trained_rls",
+      "seed": 185,
+      "checkpoint": "/clusterfs/bebb/users/pghosh2/182_project/project182/results/2026-12-07-decay-ablations-full-scale/train/rls_s185/state_step_2500.pt",
+      "sha256": "88d1d94e50159a00f5149315f088149a9131ede4eb89fd2aebae8387716620af",
+      "conditions": [
+        {
+          "label": "trained+coupled_eq",
+          "name": "coupled_eq",
+          "beta": "scaled",
+          "alpha": "scaled",
+          "heads": "all",
+          "t0": 1024,
+          "p": 0.5,
+          "stack_on_trained": true
+        }
+      ]
+    },
+    {
+      "label": "trained_coupled_train",
+      "seed": 185,
+      "checkpoint": "/clusterfs/bebb/users/pghosh2/182_project/project182/results/2026-12-07-decay-ablations-full-scale/train/coupled_train_s185/state_step_2500.pt",
+      "sha256": "7af7632bcd41076c8242190646430aa9f4c141c78b12db9a41c6b9c71938559b",
+      "conditions": [
+        {
+          "label": "trained+coupled_eq",
+          "name": "coupled_eq",
+          "beta": "scaled",
+          "alpha": "scaled",
+          "heads": "all",
+          "t0": 1024,
+          "p": 0.5,
+          "stack_on_trained": true
+        }
+      ]
+    }
+  ],
+  "cohort": {
+    "name": "ar1_comparison_v1"
+  },
+  "batch_size": 32,
+  "chunk_length": 4096,
+  "output": "/clusterfs/bebb/users/pghosh2/182_project/project182/results/2026-12-07-decay-ablations-full-scale/stack/s185"
+}

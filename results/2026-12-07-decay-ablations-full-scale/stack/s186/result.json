@@ -1,0 +1,261 @@
+{
+  "job": {
+    "kind": "eval",
+    "models": [
+      {
+        "label": "trained_rls",
+        "seed": 186,
+        "checkpoint": "/clusterfs/bebb/users/pghosh2/182_project/project182/results/2026-12-07-decay-ablations-full-scale/train/rls_s186/state_step_2500.pt",
+        "sha256": "906232f40716d176e71ee1e6e401dd4cac4ec2c65e8a2399e349b42019193533",
+        "conditions": [
+          {
+            "label": "trained+coupled_eq",
+            "name": "coupled_eq",
+            "beta": "scaled",
+            "alpha": "scaled",
+            "heads": "all",
+            "t0": 1024,
+            "p": 0.5,
+            "stack_on_trained": true
+          }
+        ]
+      },
+      {
+        "label": "trained_coupled_train",
+        "seed": 186,
+        "checkpoint": "/clusterfs/bebb/users/pghosh2/182_project/project182/results/2026-12-07-decay-ablations-full-scale/train/coupled_train_s186/state_step_2500.pt",
+        "sha256": "0f98270925389b7d8aeaf78a15516266e9089202a65cdcb67b1354e87dd0df4c",
+        "conditions": [
+          {
+            "label": "trained+coupled_eq",
+            "name": "coupled_eq",
+            "beta": "scaled",
+            "alpha": "scaled",
+            "heads": "all",
+            "t0": 1024,
+            "p": 0.5,
+            "stack_on_trained": true
+          }
+        ]
+      }
+    ],
+    "cohort": {
+      "name": "ar1_comparison_v1"
+    },
+    "batch_size": 32,
+    "chunk_length": 4096,
+    "output": "/clusterfs/bebb/users/pghosh2/182_project/project182/results/2026-12-07-decay-ablations-full-scale/stack/s186"
+  },
+  "gpu": "NVIDIA RTX A4500",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "5.6.2",
+    "fla-core": "0.6.0",
+    "flash-linear-attention": "0.6.0",
+    "triton": "3.7.1",
+    "numpy": "2.2.6",
+    "scipy": "1.16.3"
+  },
+  "cohort": {
+    "name": "ar1_comparison_v1",
+    "seed": 93090003,
+    "histories": [
+      512,
+      1024,
+      2048,
+      4096,
+      8192,
+      16384,
+      32768,
+      65536
+    ],
+    "stream_sha256": "5aceb957f34077581c9b3a62603fde610a60c2a852517142dc7e24371cb2045f",
+    "verified": {
+      "theta": "57a8348aacd3a6b67b25c43023dea01f578fa92c979c447116f9c849244f37c1",
+      "query": "0475f1dcd32152cd584f82a730b72b028c007592b30ae5c5dd04e400c5e0aa29",
+      "oracle": "66a97529cd90caa97b5588eb0f4a79b2d9235c51fda05f390895a81a2d52e2e3",
+      "bayes": "da907001d0eec0c54c93a1c831e64998789aa7a8bbe95bc9317b4ba493d54056",
+      "histories": "3064473724e67a7988867629b2513cefed04b7c398bb80f88ce08ebbf6c2ebf0"
+    }
+  },
+  "rows": [
+    {
+      "model": "trained_rls",
+      "seed": 186,
+      "condition": "trained+coupled_eq",
+      "t0": 1024,
+      "p": 0.5,
+      "checkpoint_sha256": "906232f40716d176e71ee1e6e401dd4cac4ec2c65e8a2399e349b42019193533",
+      "history": 512,
+      "mse": 0.0005456844951737181,
+      "series_se": 3.0973140722351404e-05
+    },
+    {
+      "model": "trained_rls",
+      "seed": 186,
+      "condition": "trained+coupled_eq",
+      "t0": 1024,
+      "p": 0.5,
+      "checkpoint_sha256": "906232f40716d176e71ee1e6e401dd4cac4ec2c65e8a2399e349b42019193533",
+      "history": 1024,
+      "mse": 0.00030839943819250474,
+      "series_se": 1.5721168369737742e-05
+    },
+    {
+      "model": "trained_rls",
+      "seed": 186,
+      "condition": "trained+coupled_eq",
+      "t0": 1024,
+      "p": 0.5,
+      "checkpoint_sha256": "906232f40716d176e71ee1e6e401dd4cac4ec2c65e8a2399e349b42019193533",
+      "history": 2048,
+      "mse": 0.00021350400772990048,
+      "series_se": 1.1098727787279953e-05
+    },
+    {
+      "model": "trained_rls",
+      "seed": 186,
+      "condition": "trained+coupled_eq",
+      "t0": 1024,
+      "p": 0.5,
+      "checkpoint_sha256": "906232f40716d176e71ee1e6e401dd4cac4ec2c65e8a2399e349b42019193533",
+      "history": 4096,
+      "mse": 0.00014549877012931452,
+      "series_se": 8.346151648933992e-06
+    },
+    {
+      "model": "trained_rls",
+      "seed": 186,
+      "condition": "trained+coupled_eq",
+      "t0": 1024,
+      "p": 0.5,
+      "checkpoint_sha256": "906232f40716d176e71ee1e6e401dd4cac4ec2c65e8a2399e349b42019193533",
+      "history": 8192,
+      "mse": 0.00012134164362016522,
+      "series_se": 7.284120894032578e-06
+    },
+    {
+      "model": "trained_rls",
+      "seed": 186,
+      "condition": "trained+coupled_eq",
+      "t0": 1024,
+      "p": 0.5,
+      "checkpoint_sha256": "906232f40716d176e71ee1e6e401dd4cac4ec2c65e8a2399e349b42019193533",
+      "history": 16384,
+      "mse": 0.00011090470028726876,
+      "series_se": 7.309527118605486e-06
+    },
+    {
+      "model": "trained_rls",
+      "seed": 186,
+      "condition": "trained+coupled_eq",
+      "t0": 1024,
+      "p": 0.5,
+      "checkpoint_sha256": "906232f40716d176e71ee1e6e401dd4cac4ec2c65e8a2399e349b42019193533",
+      "history": 32768,
+      "mse": 9.904929263049515e-05,
+      "series_se": 4.9426268425302575e-06
+    },
+    {
+      "model": "trained_rls",
+      "seed": 186,
+      "condition": "trained+coupled_eq",
+      "t0": 1024,
+      "p": 0.5,
+      "checkpoint_sha256": "906232f40716d176e71ee1e6e401dd4cac4ec2c65e8a2399e349b42019193533",
+      "history": 65536,
+      "mse": 9.892648078961219e-05,
+      "series_se": 5.3381132968448355e-06
+    },
+    {
+      "model": "trained_coupled_train",
+      "seed": 186,
+      "condition": "trained+coupled_eq",
+      "t0": 1024,
+      "p": 0.5,
+      "checkpoint_sha256": "0f98270925389b7d8aeaf78a15516266e9089202a65cdcb67b1354e87dd0df4c",
+      "history": 512,
+      "mse": 0.0005383859326978566,
+      "series_se": 3.0336521826144285e-05
+    },
+    {
+      "model": "trained_coupled_train",
+      "seed": 186,
+      "condition": "trained+coupled_eq",
+      "t0": 1024,
+      "p": 0.5,
+      "checkpoint_sha256": "0f98270925389b7d8aeaf78a15516266e9089202a65cdcb67b1354e87dd0df4c",
+      "history": 1024,
+      "mse": 0.00029105563214990233,
+      "series_se": 1.4758766563102545e-05
+    },
+    {
+      "model": "trained_coupled_train",
+      "seed": 186,
+      "condition": "trained+coupled_eq",
+      "t0": 1024,
+      "p": 0.5,
+      "checkpoint_sha256": "0f98270925389b7d8aeaf78a15516266e9089202a65cdcb67b1354e87dd0df4c",
+      "history": 2048,
+      "mse": 0.00019460681284443675,
+      "series_se": 1.052638822159504e-05
+    },
+    {
+      "model": "trained_coupled_train",
+      "seed": 186,
+      "condition": "trained+coupled_eq",
+      "t0": 1024,
+      "p": 0.5,
+      "checkpoint_sha256": "0f98270925389b7d8aeaf78a15516266e9089202a65cdcb67b1354e87dd0df4c",
+      "history": 4096,
+      "mse": 0.00013001508072800992,
+      "series_se": 9.888054690226968e-06
+    },
+    {
+      "model": "trained_coupled_train",
+      "seed": 186,
+      "condition": "trained+coupled_eq",
+      "t0": 1024,
+      "p": 0.5,
+      "checkpoint_sha256": "0f98270925389b7d8aeaf78a15516266e9089202a65cdcb67b1354e87dd0df4c",
+      "history": 8192,
+      "mse": 0.00010417945663806732,
+      "series_se": 6.4246269966328035e-06
+    },
+    {
+      "model": "trained_coupled_train",
+      "seed": 186,
+      "condition": "trained+coupled_eq",
+      "t0": 1024,
+      "p": 0.5,
+      "checkpoint_sha256": "0f98270925389b7d8aeaf78a15516266e9089202a65cdcb67b1354e87dd0df4c",
+      "history": 16384,
+      "mse": 9.268125372029139e-05,
+      "series_se": 9.385450093672637e-06
+    },
+    {
+      "model": "trained_coupled_train",
+      "seed": 186,
+      "condition": "trained+coupled_eq",
+      "t0": 1024,
+      "p": 0.5,
+      "checkpoint_sha256": "0f98270925389b7d8aeaf78a15516266e9089202a65cdcb67b1354e87dd0df4c",
+      "history": 32768,
+      "mse": 7.60500919061605e-05,
+      "series_se": 4.240963588055135e-06
+    },
+    {
+      "model": "trained_coupled_train",
+      "seed": 186,
+      "condition": "trained+coupled_eq",
+      "t0": 1024,
+      "p": 0.5,
+      "checkpoint_sha256": "0f98270925389b7d8aeaf78a15516266e9089202a65cdcb67b1354e87dd0df4c",
+      "history": 65536,
+      "mse": 8.844458972811459e-05,
+      "series_se": 8.490822413391259e-06
+    }
+  ],
+  "slurm_job": "56385",
+  "status": "finished"
+}

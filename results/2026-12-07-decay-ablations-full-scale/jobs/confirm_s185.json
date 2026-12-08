@@ -1,0 +1,102 @@
+{
+  "kind": "eval",
+  "models": [
+    {
+      "label": "base_alex",
+      "seed": 185,
+      "checkpoint": "/clusterfs/bebb/users/pghosh2/182_project/checkpoints/alex/alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185/state_step_2500.pt",
+      "sha256": "15f3ce3cfcdf0ba849f8f2061cda83672a2a8059f90c5ec404befce5690a6852",
+      "conditions": [
+        {
+          "label": "baseline",
+          "name": "baseline",
+          "beta": "const",
+          "alpha": "const",
+          "heads": "all",
+          "t0": null,
+          "p": null
+        },
+        {
+          "label": "coupled_eq",
+          "name": "coupled_eq",
+          "beta": "scaled",
+          "alpha": "scaled",
+          "heads": "all",
+          "t0": 1024,
+          "p": 0.5
+        }
+      ]
+    },
+    {
+      "label": "trained_base",
+      "seed": 185,
+      "checkpoint": "/clusterfs/bebb/users/pghosh2/182_project/project182/results/2026-12-07-decay-ablations-full-scale/train/base_s185/state_step_2500.pt",
+      "sha256": "a854299c6f84c7e013fdf97f6a7c7a6b2958f2b5841e9cd93ca47f4b2e3fa0f5",
+      "conditions": [
+        {
+          "label": "trained_schedule",
+          "beta": "const",
+          "alpha": "const",
+          "heads": "none"
+        }
+      ]
+    },
+    {
+      "label": "trained_rls",
+      "seed": 185,
+      "checkpoint": "/clusterfs/bebb/users/pghosh2/182_project/project182/results/2026-12-07-decay-ablations-full-scale/train/rls_s185/state_step_2500.pt",
+      "sha256": "88d1d94e50159a00f5149315f088149a9131ede4eb89fd2aebae8387716620af",
+      "conditions": [
+        {
+          "label": "trained_schedule",
+          "beta": "const",
+          "alpha": "const",
+          "heads": "none"
+        }
+      ]
+    },
+    {
+      "label": "trained_coupled_train",
+      "seed": 185,
+      "checkpoint": "/clusterfs/bebb/users/pghosh2/182_project/project182/results/2026-12-07-decay-ablations-full-scale/train/coupled_train_s185/state_step_2500.pt",
+      "sha256": "7af7632bcd41076c8242190646430aa9f4c141c78b12db9a41c6b9c71938559b",
+      "conditions": [
+        {
+          "label": "trained_schedule",
+          "beta": "const",
+          "alpha": "const",
+          "heads": "none"
+        }
+      ]
+    }
+  ],
+  "cohort": {
+    "name": "confirm_93093003",
+    "seed": 93093003,
+    "series": 2048,
+    "histories": [
+      512,
+      1024,
+      2048,
+      4096,
+      8192,
+      16384,
+      32768,
+      65536
+    ]
+  },
+  "batch_size": 32,
+  "chunk_length": 4096,
+  "preregistered": {
+    "test_time": [
+      "baseline",
+      "coupled_eq"
+    ],
+    "trained": [
+      "base",
+      "rls",
+      "coupled_train"
+    ]
+  },
+  "output": "/clusterfs/bebb/users/pghosh2/182_project/project182/results/2026-12-07-decay-ablations-full-scale/confirmation/s185"
+}
