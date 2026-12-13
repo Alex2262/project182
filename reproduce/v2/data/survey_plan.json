@@ -1,0 +1,1971 @@
+{
+  "profile": "alex2262alexander",
+  "spec_sha256": "5b5cd11e8f2e36db7a1e26fa51a7a7fb07726f9b53035ec50816e8ff4c0dc936",
+  "launcher_sha256": "b6c34013743fbba303da94ce0a5cac66c79e48f3b8df77b9b813c436f0fdedc6",
+  "kdn_pin": "53e437be8591521a508bb6a04cd5b26594a3d5ec",
+  "gpu": "A100-80GB",
+  "max_concurrent": 4,
+  "worker_seconds": 2700,
+  "configs": [
+    {
+      "protocol_version": 3,
+      "purpose": "Architecture survey. Stored final weights evaluated by the common scorer.",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 1.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "iso_kdn"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "5791f1b914df6b62defd024aa086a23d221d7ae465ec38933c280ea1895a61e7"
+      },
+      "evaluation": {
+        "protocol": "config/evaluation/ar1_response_v1.json",
+        "ordinary_protocol": "config/evaluation/ar1_comparison_v1.json",
+        "checkpoints": "final",
+        "during_training_every": 0
+      },
+      "modal": {
+        "profile": "alex2262alexander",
+        "gpu": "A100-80GB",
+        "max_concurrent": 4,
+        "max_training_worker_seconds": 2700,
+        "max_eval_workers": 4,
+        "max_eval_worker_seconds": 1800,
+        "automatic_retries": 0,
+        "cpu": 4,
+        "memory_mib": 16384,
+        "train_soft_limit_seconds": 2625,
+        "work_soft_limit_seconds": 2690
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "7655c59c5e7a64173513c8fa799667c1e259b33ed4ce02f1987bfacf24cfbae1",
+        "forecast_context_train.py": "42e0545dca1cf250366e18c1f133b8801ee85e8ceaf1bd9f2b83e3d317383219",
+        "forecast_reference.py": "baabcb44f0cc0b37e7c3e124cccb087985dea8b31b217b6b6a832d2c7d5566ce",
+        "forecast_kdn.py": "14fda38da4a47301410eafbfa26e9d55d96e1d6333b77c210c3b236733a6a527"
+      },
+      "arm": "survey_iso_kdn",
+      "run_name": "alex_261207_ar1_mixer_v2_iso_kdn_l512_s185",
+      "kind": "training",
+      "training_only": true,
+      "training_reference": "results/2026-11-25-gdn-fixed512/raw/alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185/manifest.json",
+      "historical_sampler_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "aeeacf61b91d72100bf453e926ca20d93cc67aecbf02062ac136106e9c4b0b2c"
+      },
+      "implementation_revisions": {
+        "kdn": "53e437be8591521a508bb6a04cd5b26594a3d5ec",
+        "fla": "4b02d15d6a68700181b180235be62a9fb95d2a38"
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Architecture survey. Stored final weights evaluated by the common scorer.",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 1.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "iso_kdn"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "169560a5c219daff3a35f8a889e565970f02c8b5a0ccbcaaf04ad79f28b99446"
+      },
+      "evaluation": {
+        "protocol": "config/evaluation/ar1_response_v1.json",
+        "ordinary_protocol": "config/evaluation/ar1_comparison_v1.json",
+        "checkpoints": "final",
+        "during_training_every": 0
+      },
+      "modal": {
+        "profile": "alex2262alexander",
+        "gpu": "A100-80GB",
+        "max_concurrent": 4,
+        "max_training_worker_seconds": 2700,
+        "max_eval_workers": 4,
+        "max_eval_worker_seconds": 1800,
+        "automatic_retries": 0,
+        "cpu": 4,
+        "memory_mib": 16384,
+        "train_soft_limit_seconds": 2625,
+        "work_soft_limit_seconds": 2690
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "7655c59c5e7a64173513c8fa799667c1e259b33ed4ce02f1987bfacf24cfbae1",
+        "forecast_context_train.py": "42e0545dca1cf250366e18c1f133b8801ee85e8ceaf1bd9f2b83e3d317383219",
+        "forecast_reference.py": "baabcb44f0cc0b37e7c3e124cccb087985dea8b31b217b6b6a832d2c7d5566ce",
+        "forecast_kdn.py": "14fda38da4a47301410eafbfa26e9d55d96e1d6333b77c210c3b236733a6a527"
+      },
+      "arm": "survey_iso_kdn",
+      "run_name": "alex_261207_ar1_mixer_v2_iso_kdn_l512_s186",
+      "kind": "training",
+      "training_only": true,
+      "training_reference": "results/2026-11-25-gdn-fixed512/raw/alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186/manifest.json",
+      "historical_sampler_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "aeeacf61b91d72100bf453e926ca20d93cc67aecbf02062ac136106e9c4b0b2c"
+      },
+      "implementation_revisions": {
+        "kdn": "53e437be8591521a508bb6a04cd5b26594a3d5ec",
+        "fla": "4b02d15d6a68700181b180235be62a9fb95d2a38"
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Architecture survey. Stored final weights evaluated by the common scorer.",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 1.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "iso_kdn"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          4096
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 32,
+        "microbatch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 80000,
+        "expected_training_data_sha256": "5d7ebb68f2407eac99cc868a617e5342243efb9eef5484eb6b7a38d4947e965e"
+      },
+      "evaluation": {
+        "protocol": "config/evaluation/ar1_response_v1.json",
+        "ordinary_protocol": "config/evaluation/ar1_comparison_v1.json",
+        "checkpoints": "final",
+        "during_training_every": 0
+      },
+      "modal": {
+        "profile": "alex2262alexander",
+        "gpu": "A100-80GB",
+        "max_concurrent": 4,
+        "max_training_worker_seconds": 2700,
+        "max_eval_workers": 4,
+        "max_eval_worker_seconds": 1800,
+        "automatic_retries": 0,
+        "cpu": 4,
+        "memory_mib": 16384,
+        "train_soft_limit_seconds": 2625,
+        "work_soft_limit_seconds": 2690
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "7655c59c5e7a64173513c8fa799667c1e259b33ed4ce02f1987bfacf24cfbae1",
+        "forecast_context_train.py": "42e0545dca1cf250366e18c1f133b8801ee85e8ceaf1bd9f2b83e3d317383219",
+        "forecast_reference.py": "baabcb44f0cc0b37e7c3e124cccb087985dea8b31b217b6b6a832d2c7d5566ce",
+        "forecast_kdn.py": "14fda38da4a47301410eafbfa26e9d55d96e1d6333b77c210c3b236733a6a527"
+      },
+      "arm": "survey_iso_kdn",
+      "run_name": "alex_261207_ar1_mixer_v2_iso_kdn_l4096_s185",
+      "kind": "training",
+      "training_only": true,
+      "training_reference": "results/2026-11-25-ar-context-sweep/raw/alex_261125_ar_context_191454_l4096_gated_deltanet_s185/manifest.json",
+      "historical_sampler_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658"
+      },
+      "implementation_revisions": {
+        "kdn": "53e437be8591521a508bb6a04cd5b26594a3d5ec",
+        "fla": "4b02d15d6a68700181b180235be62a9fb95d2a38"
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Architecture survey. Stored final weights evaluated by the common scorer.",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 1.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "iso_kdn"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          4096
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 32,
+        "microbatch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 80000,
+        "expected_training_data_sha256": "4485a470fff34f4569d2ebf6d3ccd81acbe85778b8776110de6982bb09223c12"
+      },
+      "evaluation": {
+        "protocol": "config/evaluation/ar1_response_v1.json",
+        "ordinary_protocol": "config/evaluation/ar1_comparison_v1.json",
+        "checkpoints": "final",
+        "during_training_every": 0
+      },
+      "modal": {
+        "profile": "alex2262alexander",
+        "gpu": "A100-80GB",
+        "max_concurrent": 4,
+        "max_training_worker_seconds": 2700,
+        "max_eval_workers": 4,
+        "max_eval_worker_seconds": 1800,
+        "automatic_retries": 0,
+        "cpu": 4,
+        "memory_mib": 16384,
+        "train_soft_limit_seconds": 2625,
+        "work_soft_limit_seconds": 2690
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "7655c59c5e7a64173513c8fa799667c1e259b33ed4ce02f1987bfacf24cfbae1",
+        "forecast_context_train.py": "42e0545dca1cf250366e18c1f133b8801ee85e8ceaf1bd9f2b83e3d317383219",
+        "forecast_reference.py": "baabcb44f0cc0b37e7c3e124cccb087985dea8b31b217b6b6a832d2c7d5566ce",
+        "forecast_kdn.py": "14fda38da4a47301410eafbfa26e9d55d96e1d6333b77c210c3b236733a6a527"
+      },
+      "arm": "survey_iso_kdn",
+      "run_name": "alex_261207_ar1_mixer_v2_iso_kdn_l4096_s186",
+      "kind": "training",
+      "training_only": true,
+      "training_reference": "results/2026-11-25-ar-context-sweep/raw/alex_261125_ar_context_191454_l4096_gated_deltanet_s186/manifest.json",
+      "historical_sampler_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658"
+      },
+      "implementation_revisions": {
+        "kdn": "53e437be8591521a508bb6a04cd5b26594a3d5ec",
+        "fla": "4b02d15d6a68700181b180235be62a9fb95d2a38"
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Architecture survey. Stored final weights evaluated by the common scorer.",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 1.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "kda"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "5791f1b914df6b62defd024aa086a23d221d7ae465ec38933c280ea1895a61e7"
+      },
+      "evaluation": {
+        "protocol": "config/evaluation/ar1_response_v1.json",
+        "ordinary_protocol": "config/evaluation/ar1_comparison_v1.json",
+        "checkpoints": "final",
+        "during_training_every": 0
+      },
+      "modal": {
+        "profile": "alex2262alexander",
+        "gpu": "A100-80GB",
+        "max_concurrent": 4,
+        "max_training_worker_seconds": 2700,
+        "max_eval_workers": 4,
+        "max_eval_worker_seconds": 1800,
+        "automatic_retries": 0,
+        "cpu": 4,
+        "memory_mib": 16384,
+        "train_soft_limit_seconds": 2625,
+        "work_soft_limit_seconds": 2690
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "7655c59c5e7a64173513c8fa799667c1e259b33ed4ce02f1987bfacf24cfbae1",
+        "forecast_context_train.py": "42e0545dca1cf250366e18c1f133b8801ee85e8ceaf1bd9f2b83e3d317383219",
+        "forecast_reference.py": "baabcb44f0cc0b37e7c3e124cccb087985dea8b31b217b6b6a832d2c7d5566ce"
+      },
+      "arm": "survey_kda",
+      "run_name": "alex_261207_ar1_mixer_v2_kda_l512_s185",
+      "kind": "training",
+      "training_only": true,
+      "training_reference": "results/2026-11-25-gdn-fixed512/raw/alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185/manifest.json",
+      "historical_sampler_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "aeeacf61b91d72100bf453e926ca20d93cc67aecbf02062ac136106e9c4b0b2c"
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Architecture survey. Stored final weights evaluated by the common scorer.",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 1.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "kda"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "169560a5c219daff3a35f8a889e565970f02c8b5a0ccbcaaf04ad79f28b99446"
+      },
+      "evaluation": {
+        "protocol": "config/evaluation/ar1_response_v1.json",
+        "ordinary_protocol": "config/evaluation/ar1_comparison_v1.json",
+        "checkpoints": "final",
+        "during_training_every": 0
+      },
+      "modal": {
+        "profile": "alex2262alexander",
+        "gpu": "A100-80GB",
+        "max_concurrent": 4,
+        "max_training_worker_seconds": 2700,
+        "max_eval_workers": 4,
+        "max_eval_worker_seconds": 1800,
+        "automatic_retries": 0,
+        "cpu": 4,
+        "memory_mib": 16384,
+        "train_soft_limit_seconds": 2625,
+        "work_soft_limit_seconds": 2690
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "7655c59c5e7a64173513c8fa799667c1e259b33ed4ce02f1987bfacf24cfbae1",
+        "forecast_context_train.py": "42e0545dca1cf250366e18c1f133b8801ee85e8ceaf1bd9f2b83e3d317383219",
+        "forecast_reference.py": "baabcb44f0cc0b37e7c3e124cccb087985dea8b31b217b6b6a832d2c7d5566ce"
+      },
+      "arm": "survey_kda",
+      "run_name": "alex_261207_ar1_mixer_v2_kda_l512_s186",
+      "kind": "training",
+      "training_only": true,
+      "training_reference": "results/2026-11-25-gdn-fixed512/raw/alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186/manifest.json",
+      "historical_sampler_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "aeeacf61b91d72100bf453e926ca20d93cc67aecbf02062ac136106e9c4b0b2c"
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Architecture survey. Stored final weights evaluated by the common scorer.",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 1.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "kda"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          4096
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 32,
+        "microbatch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 80000,
+        "expected_training_data_sha256": "5d7ebb68f2407eac99cc868a617e5342243efb9eef5484eb6b7a38d4947e965e"
+      },
+      "evaluation": {
+        "protocol": "config/evaluation/ar1_response_v1.json",
+        "ordinary_protocol": "config/evaluation/ar1_comparison_v1.json",
+        "checkpoints": "final",
+        "during_training_every": 0
+      },
+      "modal": {
+        "profile": "alex2262alexander",
+        "gpu": "A100-80GB",
+        "max_concurrent": 4,
+        "max_training_worker_seconds": 2700,
+        "max_eval_workers": 4,
+        "max_eval_worker_seconds": 1800,
+        "automatic_retries": 0,
+        "cpu": 4,
+        "memory_mib": 16384,
+        "train_soft_limit_seconds": 2625,
+        "work_soft_limit_seconds": 2690
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "7655c59c5e7a64173513c8fa799667c1e259b33ed4ce02f1987bfacf24cfbae1",
+        "forecast_context_train.py": "42e0545dca1cf250366e18c1f133b8801ee85e8ceaf1bd9f2b83e3d317383219",
+        "forecast_reference.py": "baabcb44f0cc0b37e7c3e124cccb087985dea8b31b217b6b6a832d2c7d5566ce"
+      },
+      "arm": "survey_kda",
+      "run_name": "alex_261207_ar1_mixer_v2_kda_l4096_s185",
+      "kind": "training",
+      "training_only": true,
+      "training_reference": "results/2026-11-25-ar-context-sweep/raw/alex_261125_ar_context_191454_l4096_gated_deltanet_s185/manifest.json",
+      "historical_sampler_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658"
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Architecture survey. Stored final weights evaluated by the common scorer.",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 1.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "kda"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          4096
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 32,
+        "microbatch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 80000,
+        "expected_training_data_sha256": "4485a470fff34f4569d2ebf6d3ccd81acbe85778b8776110de6982bb09223c12"
+      },
+      "evaluation": {
+        "protocol": "config/evaluation/ar1_response_v1.json",
+        "ordinary_protocol": "config/evaluation/ar1_comparison_v1.json",
+        "checkpoints": "final",
+        "during_training_every": 0
+      },
+      "modal": {
+        "profile": "alex2262alexander",
+        "gpu": "A100-80GB",
+        "max_concurrent": 4,
+        "max_training_worker_seconds": 2700,
+        "max_eval_workers": 4,
+        "max_eval_worker_seconds": 1800,
+        "automatic_retries": 0,
+        "cpu": 4,
+        "memory_mib": 16384,
+        "train_soft_limit_seconds": 2625,
+        "work_soft_limit_seconds": 2690
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "7655c59c5e7a64173513c8fa799667c1e259b33ed4ce02f1987bfacf24cfbae1",
+        "forecast_context_train.py": "42e0545dca1cf250366e18c1f133b8801ee85e8ceaf1bd9f2b83e3d317383219",
+        "forecast_reference.py": "baabcb44f0cc0b37e7c3e124cccb087985dea8b31b217b6b6a832d2c7d5566ce"
+      },
+      "arm": "survey_kda",
+      "run_name": "alex_261207_ar1_mixer_v2_kda_l4096_s186",
+      "kind": "training",
+      "training_only": true,
+      "training_reference": "results/2026-11-25-ar-context-sweep/raw/alex_261125_ar_context_191454_l4096_gated_deltanet_s186/manifest.json",
+      "historical_sampler_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658"
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Architecture survey. Stored final weights evaluated by the common scorer.",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 1.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "5791f1b914df6b62defd024aa086a23d221d7ae465ec38933c280ea1895a61e7"
+      },
+      "evaluation": {
+        "protocol": "config/evaluation/ar1_response_v1.json",
+        "ordinary_protocol": "config/evaluation/ar1_comparison_v1.json",
+        "checkpoints": "final",
+        "during_training_every": 0
+      },
+      "modal": {
+        "profile": "alex2262alexander",
+        "gpu": "A100-80GB",
+        "max_concurrent": 4,
+        "max_training_worker_seconds": 2700,
+        "max_eval_workers": 4,
+        "max_eval_worker_seconds": 1800,
+        "automatic_retries": 0,
+        "cpu": 4,
+        "memory_mib": 16384,
+        "train_soft_limit_seconds": 2625,
+        "work_soft_limit_seconds": 2690
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "7655c59c5e7a64173513c8fa799667c1e259b33ed4ce02f1987bfacf24cfbae1",
+        "forecast_context_train.py": "42e0545dca1cf250366e18c1f133b8801ee85e8ceaf1bd9f2b83e3d317383219",
+        "forecast_reference.py": "baabcb44f0cc0b37e7c3e124cccb087985dea8b31b217b6b6a832d2c7d5566ce"
+      },
+      "arm": "survey_gated_deltanet",
+      "run_name": "alex_261207_ar1_mixer_v2_gated_deltanet_l512_s185",
+      "kind": "training",
+      "training_only": true,
+      "training_reference": "results/2026-11-25-gdn-fixed512/raw/alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185/manifest.json",
+      "historical_sampler_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "aeeacf61b91d72100bf453e926ca20d93cc67aecbf02062ac136106e9c4b0b2c"
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Architecture survey. Stored final weights evaluated by the common scorer.",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 1.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "169560a5c219daff3a35f8a889e565970f02c8b5a0ccbcaaf04ad79f28b99446"
+      },
+      "evaluation": {
+        "protocol": "config/evaluation/ar1_response_v1.json",
+        "ordinary_protocol": "config/evaluation/ar1_comparison_v1.json",
+        "checkpoints": "final",
+        "during_training_every": 0
+      },
+      "modal": {
+        "profile": "alex2262alexander",
+        "gpu": "A100-80GB",
+        "max_concurrent": 4,
+        "max_training_worker_seconds": 2700,
+        "max_eval_workers": 4,
+        "max_eval_worker_seconds": 1800,
+        "automatic_retries": 0,
+        "cpu": 4,
+        "memory_mib": 16384,
+        "train_soft_limit_seconds": 2625,
+        "work_soft_limit_seconds": 2690
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "7655c59c5e7a64173513c8fa799667c1e259b33ed4ce02f1987bfacf24cfbae1",
+        "forecast_context_train.py": "42e0545dca1cf250366e18c1f133b8801ee85e8ceaf1bd9f2b83e3d317383219",
+        "forecast_reference.py": "baabcb44f0cc0b37e7c3e124cccb087985dea8b31b217b6b6a832d2c7d5566ce"
+      },
+      "arm": "survey_gated_deltanet",
+      "run_name": "alex_261207_ar1_mixer_v2_gated_deltanet_l512_s186",
+      "kind": "training",
+      "training_only": true,
+      "training_reference": "results/2026-11-25-gdn-fixed512/raw/alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186/manifest.json",
+      "historical_sampler_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "aeeacf61b91d72100bf453e926ca20d93cc67aecbf02062ac136106e9c4b0b2c"
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Architecture survey. Stored final weights evaluated by the common scorer.",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 1.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          4096
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 32,
+        "microbatch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 80000,
+        "expected_training_data_sha256": "5d7ebb68f2407eac99cc868a617e5342243efb9eef5484eb6b7a38d4947e965e"
+      },
+      "evaluation": {
+        "protocol": "config/evaluation/ar1_response_v1.json",
+        "ordinary_protocol": "config/evaluation/ar1_comparison_v1.json",
+        "checkpoints": "final",
+        "during_training_every": 0
+      },
+      "modal": {
+        "profile": "alex2262alexander",
+        "gpu": "A100-80GB",
+        "max_concurrent": 4,
+        "max_training_worker_seconds": 2700,
+        "max_eval_workers": 4,
+        "max_eval_worker_seconds": 1800,
+        "automatic_retries": 0,
+        "cpu": 4,
+        "memory_mib": 16384,
+        "train_soft_limit_seconds": 2625,
+        "work_soft_limit_seconds": 2690
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "7655c59c5e7a64173513c8fa799667c1e259b33ed4ce02f1987bfacf24cfbae1",
+        "forecast_context_train.py": "42e0545dca1cf250366e18c1f133b8801ee85e8ceaf1bd9f2b83e3d317383219",
+        "forecast_reference.py": "baabcb44f0cc0b37e7c3e124cccb087985dea8b31b217b6b6a832d2c7d5566ce"
+      },
+      "arm": "survey_gated_deltanet",
+      "run_name": "alex_261207_ar1_mixer_v2_gated_deltanet_l4096_s185",
+      "kind": "training",
+      "training_only": true,
+      "training_reference": "results/2026-11-25-ar-context-sweep/raw/alex_261125_ar_context_191454_l4096_gated_deltanet_s185/manifest.json",
+      "historical_sampler_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658"
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Architecture survey. Stored final weights evaluated by the common scorer.",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 1.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          4096
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 32,
+        "microbatch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 80000,
+        "expected_training_data_sha256": "4485a470fff34f4569d2ebf6d3ccd81acbe85778b8776110de6982bb09223c12"
+      },
+      "evaluation": {
+        "protocol": "config/evaluation/ar1_response_v1.json",
+        "ordinary_protocol": "config/evaluation/ar1_comparison_v1.json",
+        "checkpoints": "final",
+        "during_training_every": 0
+      },
+      "modal": {
+        "profile": "alex2262alexander",
+        "gpu": "A100-80GB",
+        "max_concurrent": 4,
+        "max_training_worker_seconds": 2700,
+        "max_eval_workers": 4,
+        "max_eval_worker_seconds": 1800,
+        "automatic_retries": 0,
+        "cpu": 4,
+        "memory_mib": 16384,
+        "train_soft_limit_seconds": 2625,
+        "work_soft_limit_seconds": 2690
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "7655c59c5e7a64173513c8fa799667c1e259b33ed4ce02f1987bfacf24cfbae1",
+        "forecast_context_train.py": "42e0545dca1cf250366e18c1f133b8801ee85e8ceaf1bd9f2b83e3d317383219",
+        "forecast_reference.py": "baabcb44f0cc0b37e7c3e124cccb087985dea8b31b217b6b6a832d2c7d5566ce"
+      },
+      "arm": "survey_gated_deltanet",
+      "run_name": "alex_261207_ar1_mixer_v2_gated_deltanet_l4096_s186",
+      "kind": "training",
+      "training_only": true,
+      "training_reference": "results/2026-11-25-ar-context-sweep/raw/alex_261125_ar_context_191454_l4096_gated_deltanet_s186/manifest.json",
+      "historical_sampler_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658"
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Architecture survey. Stored final weights evaluated by the common scorer.",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 1.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet2"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "5791f1b914df6b62defd024aa086a23d221d7ae465ec38933c280ea1895a61e7"
+      },
+      "evaluation": {
+        "protocol": "config/evaluation/ar1_response_v1.json",
+        "ordinary_protocol": "config/evaluation/ar1_comparison_v1.json",
+        "checkpoints": "final",
+        "during_training_every": 0
+      },
+      "modal": {
+        "profile": "alex2262alexander",
+        "gpu": "A100-80GB",
+        "max_concurrent": 4,
+        "max_training_worker_seconds": 2700,
+        "max_eval_workers": 4,
+        "max_eval_worker_seconds": 1800,
+        "automatic_retries": 0,
+        "cpu": 4,
+        "memory_mib": 16384,
+        "train_soft_limit_seconds": 2625,
+        "work_soft_limit_seconds": 2690
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "7655c59c5e7a64173513c8fa799667c1e259b33ed4ce02f1987bfacf24cfbae1",
+        "forecast_context_train.py": "42e0545dca1cf250366e18c1f133b8801ee85e8ceaf1bd9f2b83e3d317383219",
+        "forecast_reference.py": "baabcb44f0cc0b37e7c3e124cccb087985dea8b31b217b6b6a832d2c7d5566ce"
+      },
+      "arm": "survey_gated_deltanet2",
+      "run_name": "alex_261207_ar1_mixer_v2_gated_deltanet2_l512_s185",
+      "kind": "training",
+      "training_only": true,
+      "training_reference": "results/2026-11-25-gdn-fixed512/raw/alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185/manifest.json",
+      "historical_sampler_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "aeeacf61b91d72100bf453e926ca20d93cc67aecbf02062ac136106e9c4b0b2c"
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Architecture survey. Stored final weights evaluated by the common scorer.",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 1.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet2"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "169560a5c219daff3a35f8a889e565970f02c8b5a0ccbcaaf04ad79f28b99446"
+      },
+      "evaluation": {
+        "protocol": "config/evaluation/ar1_response_v1.json",
+        "ordinary_protocol": "config/evaluation/ar1_comparison_v1.json",
+        "checkpoints": "final",
+        "during_training_every": 0
+      },
+      "modal": {
+        "profile": "alex2262alexander",
+        "gpu": "A100-80GB",
+        "max_concurrent": 4,
+        "max_training_worker_seconds": 2700,
+        "max_eval_workers": 4,
+        "max_eval_worker_seconds": 1800,
+        "automatic_retries": 0,
+        "cpu": 4,
+        "memory_mib": 16384,
+        "train_soft_limit_seconds": 2625,
+        "work_soft_limit_seconds": 2690
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "7655c59c5e7a64173513c8fa799667c1e259b33ed4ce02f1987bfacf24cfbae1",
+        "forecast_context_train.py": "42e0545dca1cf250366e18c1f133b8801ee85e8ceaf1bd9f2b83e3d317383219",
+        "forecast_reference.py": "baabcb44f0cc0b37e7c3e124cccb087985dea8b31b217b6b6a832d2c7d5566ce"
+      },
+      "arm": "survey_gated_deltanet2",
+      "run_name": "alex_261207_ar1_mixer_v2_gated_deltanet2_l512_s186",
+      "kind": "training",
+      "training_only": true,
+      "training_reference": "results/2026-11-25-gdn-fixed512/raw/alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186/manifest.json",
+      "historical_sampler_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "aeeacf61b91d72100bf453e926ca20d93cc67aecbf02062ac136106e9c4b0b2c"
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Architecture survey. Stored final weights evaluated by the common scorer.",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 1.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet2"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          4096
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 32,
+        "microbatch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 80000,
+        "expected_training_data_sha256": "5d7ebb68f2407eac99cc868a617e5342243efb9eef5484eb6b7a38d4947e965e"
+      },
+      "evaluation": {
+        "protocol": "config/evaluation/ar1_response_v1.json",
+        "ordinary_protocol": "config/evaluation/ar1_comparison_v1.json",
+        "checkpoints": "final",
+        "during_training_every": 0
+      },
+      "modal": {
+        "profile": "alex2262alexander",
+        "gpu": "A100-80GB",
+        "max_concurrent": 4,
+        "max_training_worker_seconds": 2700,
+        "max_eval_workers": 4,
+        "max_eval_worker_seconds": 1800,
+        "automatic_retries": 0,
+        "cpu": 4,
+        "memory_mib": 16384,
+        "train_soft_limit_seconds": 2625,
+        "work_soft_limit_seconds": 2690
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "7655c59c5e7a64173513c8fa799667c1e259b33ed4ce02f1987bfacf24cfbae1",
+        "forecast_context_train.py": "42e0545dca1cf250366e18c1f133b8801ee85e8ceaf1bd9f2b83e3d317383219",
+        "forecast_reference.py": "baabcb44f0cc0b37e7c3e124cccb087985dea8b31b217b6b6a832d2c7d5566ce"
+      },
+      "arm": "survey_gated_deltanet2",
+      "run_name": "alex_261207_ar1_mixer_v2_gated_deltanet2_l4096_s185",
+      "kind": "training",
+      "training_only": true,
+      "training_reference": "results/2026-11-25-ar-context-sweep/raw/alex_261125_ar_context_191454_l4096_gated_deltanet_s185/manifest.json",
+      "historical_sampler_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658"
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Architecture survey. Stored final weights evaluated by the common scorer.",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 1.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet2"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          4096
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 32,
+        "microbatch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 80000,
+        "expected_training_data_sha256": "4485a470fff34f4569d2ebf6d3ccd81acbe85778b8776110de6982bb09223c12"
+      },
+      "evaluation": {
+        "protocol": "config/evaluation/ar1_response_v1.json",
+        "ordinary_protocol": "config/evaluation/ar1_comparison_v1.json",
+        "checkpoints": "final",
+        "during_training_every": 0
+      },
+      "modal": {
+        "profile": "alex2262alexander",
+        "gpu": "A100-80GB",
+        "max_concurrent": 4,
+        "max_training_worker_seconds": 2700,
+        "max_eval_workers": 4,
+        "max_eval_worker_seconds": 1800,
+        "automatic_retries": 0,
+        "cpu": 4,
+        "memory_mib": 16384,
+        "train_soft_limit_seconds": 2625,
+        "work_soft_limit_seconds": 2690
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "7655c59c5e7a64173513c8fa799667c1e259b33ed4ce02f1987bfacf24cfbae1",
+        "forecast_context_train.py": "42e0545dca1cf250366e18c1f133b8801ee85e8ceaf1bd9f2b83e3d317383219",
+        "forecast_reference.py": "baabcb44f0cc0b37e7c3e124cccb087985dea8b31b217b6b6a832d2c7d5566ce"
+      },
+      "arm": "survey_gated_deltanet2",
+      "run_name": "alex_261207_ar1_mixer_v2_gated_deltanet2_l4096_s186",
+      "kind": "training",
+      "training_only": true,
+      "training_reference": "results/2026-11-25-ar-context-sweep/raw/alex_261125_ar_context_191454_l4096_gated_deltanet_s186/manifest.json",
+      "historical_sampler_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658"
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Architecture survey. Stored final weights evaluated by the common scorer.",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 1.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "delta_net"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "5791f1b914df6b62defd024aa086a23d221d7ae465ec38933c280ea1895a61e7"
+      },
+      "evaluation": {
+        "protocol": "config/evaluation/ar1_response_v1.json",
+        "ordinary_protocol": "config/evaluation/ar1_comparison_v1.json",
+        "checkpoints": "final",
+        "during_training_every": 0
+      },
+      "modal": {
+        "profile": "alex2262alexander",
+        "gpu": "A100-80GB",
+        "max_concurrent": 4,
+        "max_training_worker_seconds": 2700,
+        "max_eval_workers": 4,
+        "max_eval_worker_seconds": 1800,
+        "automatic_retries": 0,
+        "cpu": 4,
+        "memory_mib": 16384,
+        "train_soft_limit_seconds": 2625,
+        "work_soft_limit_seconds": 2690
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "7655c59c5e7a64173513c8fa799667c1e259b33ed4ce02f1987bfacf24cfbae1",
+        "forecast_context_train.py": "42e0545dca1cf250366e18c1f133b8801ee85e8ceaf1bd9f2b83e3d317383219",
+        "forecast_reference.py": "baabcb44f0cc0b37e7c3e124cccb087985dea8b31b217b6b6a832d2c7d5566ce"
+      },
+      "arm": "survey_delta_net",
+      "run_name": "alex_261207_ar1_mixer_v2_delta_net_l512_s185",
+      "kind": "training",
+      "training_only": true,
+      "training_reference": "results/2026-11-25-gdn-fixed512/raw/alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185/manifest.json",
+      "historical_sampler_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "aeeacf61b91d72100bf453e926ca20d93cc67aecbf02062ac136106e9c4b0b2c"
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Architecture survey. Stored final weights evaluated by the common scorer.",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 1.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "delta_net"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "169560a5c219daff3a35f8a889e565970f02c8b5a0ccbcaaf04ad79f28b99446"
+      },
+      "evaluation": {
+        "protocol": "config/evaluation/ar1_response_v1.json",
+        "ordinary_protocol": "config/evaluation/ar1_comparison_v1.json",
+        "checkpoints": "final",
+        "during_training_every": 0
+      },
+      "modal": {
+        "profile": "alex2262alexander",
+        "gpu": "A100-80GB",
+        "max_concurrent": 4,
+        "max_training_worker_seconds": 2700,
+        "max_eval_workers": 4,
+        "max_eval_worker_seconds": 1800,
+        "automatic_retries": 0,
+        "cpu": 4,
+        "memory_mib": 16384,
+        "train_soft_limit_seconds": 2625,
+        "work_soft_limit_seconds": 2690
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "7655c59c5e7a64173513c8fa799667c1e259b33ed4ce02f1987bfacf24cfbae1",
+        "forecast_context_train.py": "42e0545dca1cf250366e18c1f133b8801ee85e8ceaf1bd9f2b83e3d317383219",
+        "forecast_reference.py": "baabcb44f0cc0b37e7c3e124cccb087985dea8b31b217b6b6a832d2c7d5566ce"
+      },
+      "arm": "survey_delta_net",
+      "run_name": "alex_261207_ar1_mixer_v2_delta_net_l512_s186",
+      "kind": "training",
+      "training_only": true,
+      "training_reference": "results/2026-11-25-gdn-fixed512/raw/alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186/manifest.json",
+      "historical_sampler_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "aeeacf61b91d72100bf453e926ca20d93cc67aecbf02062ac136106e9c4b0b2c"
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Architecture survey. Stored final weights evaluated by the common scorer.",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 1.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "delta_net"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          4096
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 32,
+        "microbatch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 80000,
+        "expected_training_data_sha256": "5d7ebb68f2407eac99cc868a617e5342243efb9eef5484eb6b7a38d4947e965e"
+      },
+      "evaluation": {
+        "protocol": "config/evaluation/ar1_response_v1.json",
+        "ordinary_protocol": "config/evaluation/ar1_comparison_v1.json",
+        "checkpoints": "final",
+        "during_training_every": 0
+      },
+      "modal": {
+        "profile": "alex2262alexander",
+        "gpu": "A100-80GB",
+        "max_concurrent": 4,
+        "max_training_worker_seconds": 2700,
+        "max_eval_workers": 4,
+        "max_eval_worker_seconds": 1800,
+        "automatic_retries": 0,
+        "cpu": 4,
+        "memory_mib": 16384,
+        "train_soft_limit_seconds": 2625,
+        "work_soft_limit_seconds": 2690
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "7655c59c5e7a64173513c8fa799667c1e259b33ed4ce02f1987bfacf24cfbae1",
+        "forecast_context_train.py": "42e0545dca1cf250366e18c1f133b8801ee85e8ceaf1bd9f2b83e3d317383219",
+        "forecast_reference.py": "baabcb44f0cc0b37e7c3e124cccb087985dea8b31b217b6b6a832d2c7d5566ce"
+      },
+      "arm": "survey_delta_net",
+      "run_name": "alex_261207_ar1_mixer_v2_delta_net_l4096_s185",
+      "kind": "training",
+      "training_only": true,
+      "training_reference": "results/2026-11-25-ar-context-sweep/raw/alex_261125_ar_context_191454_l4096_gated_deltanet_s185/manifest.json",
+      "historical_sampler_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658"
+      }
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Architecture survey. Stored final weights evaluated by the common scorer.",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 1.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "delta_net"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          4096
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 32,
+        "microbatch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 80000,
+        "expected_training_data_sha256": "4485a470fff34f4569d2ebf6d3ccd81acbe85778b8776110de6982bb09223c12"
+      },
+      "evaluation": {
+        "protocol": "config/evaluation/ar1_response_v1.json",
+        "ordinary_protocol": "config/evaluation/ar1_comparison_v1.json",
+        "checkpoints": "final",
+        "during_training_every": 0
+      },
+      "modal": {
+        "profile": "alex2262alexander",
+        "gpu": "A100-80GB",
+        "max_concurrent": 4,
+        "max_training_worker_seconds": 2700,
+        "max_eval_workers": 4,
+        "max_eval_worker_seconds": 1800,
+        "automatic_retries": 0,
+        "cpu": 4,
+        "memory_mib": 16384,
+        "train_soft_limit_seconds": 2625,
+        "work_soft_limit_seconds": 2690
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "7655c59c5e7a64173513c8fa799667c1e259b33ed4ce02f1987bfacf24cfbae1",
+        "forecast_context_train.py": "42e0545dca1cf250366e18c1f133b8801ee85e8ceaf1bd9f2b83e3d317383219",
+        "forecast_reference.py": "baabcb44f0cc0b37e7c3e124cccb087985dea8b31b217b6b6a832d2c7d5566ce"
+      },
+      "arm": "survey_delta_net",
+      "run_name": "alex_261207_ar1_mixer_v2_delta_net_l4096_s186",
+      "kind": "training",
+      "training_only": true,
+      "training_reference": "results/2026-11-25-ar-context-sweep/raw/alex_261125_ar_context_191454_l4096_gated_deltanet_s186/manifest.json",
+      "historical_sampler_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_fixed512_data.py": "b5a76c716993816f6b5188f5319f16f22cc591d304718729f59cfd91faa06658"
+      }
+    }
+  ]
+}

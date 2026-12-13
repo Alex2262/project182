@@ -2,7 +2,13 @@
 
 We study whether a recurrent forecaster keeps benefiting from a longer observation history, and how training history and optimization affect that behavior. The controlled AR(1) task has an exact Bayesian reference using compact running statistics.
 
-- **[Latest comparison: fixed 2,048-series cohort](results/2026-11-30-fixed-cohort-comparison/README.md)** — Transformer and 512/1k/2k/4k-trained GDN baselines compared with full-backprop, carried-state/detached-gradient, and reset continuations on identical series through 64k.
+## Paper checkpoints and reproduction
+
+Download the [paper checkpoints and file hashes](https://github.com/Alex2262/project182/releases/tag/v2-paper-checkpoints). The [reproduction guide](reproduce/v2/README.md) includes a CPU check of the published predictions, figure commands, and an example that loads one model. The core forecasting models and the head-dimension-matched architecture survey have separate checkpoint identifiers.
+
+## Experiment archive
+
+- **[Fixed 2,048-series cohort](results/2026-11-30-fixed-cohort-comparison/README.md)** — Transformer and 512/1k/2k/4k-trained GDN baselines compared with full-backprop, carried-state/detached-gradient, and reset continuations on identical series through 64k.
 - **[November 24: long-context adaptation and matched reset controls](results/2026-11-24-long-context-adaptation/README.md)** — all ten follow-up jobs completed: fresh 80k baselines, paired long-context/reset adaptations, and layer-state ablations. Long-context adaptation repairs the tested GDN failure in both seeds.
 - **[40k baseline: 4×256 reference models](results/2026-11-24-reference4x256-40k/FINDINGS.md)** — 12 runs across three seeds and two learning rates: latest-2k replay improves all six GDN models at 64k, while full history improves all six Transformers. Includes learning curves, per-seed plots, predictions and verified run records.
 - **[All experiment reports, plots, and tables](results/README.md)** — includes the forecasting pilots, training-history sweep, optimization continuations, and original regression control.
@@ -21,7 +27,7 @@ New AR(1) model comparisons use [the fixed comparison protocol](config/evaluatio
 
 This is a repeatedly inspected validation cohort, not an untouched final test set. Final confirmation should use a separately reserved cohort. Model seed ranges and training-data budgets must still be reported when they differ.
 
-The latest results remain exploratory: three training seeds on the existing validation cohort, with independent confirmation pending. Raw model checkpoints are excluded from Git; their locations and hashes are recorded in the experiment manifests.
+The November comparison used three training seeds on this validation cohort. The paper release above records which checkpoint and evaluation cohort support each later comparison.
 
 Personal experiment repository: `Alex2262/project182`. Compute runs in the
 `alexander-tian` Modal workspace; W&B logs go to `alexander-tian-ucb/project182`.

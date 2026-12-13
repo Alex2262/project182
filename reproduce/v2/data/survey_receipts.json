@@ -1,0 +1,829 @@
+[
+  {
+    "status": "finished",
+    "run_name": "alex_261207_ar1_mixer_v2_iso_kdn_l512_s186",
+    "completed_steps": 2500,
+    "series_consumed": 640000,
+    "training_positions": 327680000,
+    "training_data_sha256": "169560a5c219daff3a35f8a889e565970f02c8b5a0ccbcaaf04ad79f28b99446",
+    "model": {
+      "parameters": 3696193,
+      "backbone_class": "KDAModel",
+      "mixer_class": "IsotropicKalmanDeltaNetwork",
+      "recurrent_state_elements_per_series": 65552,
+      "uncertainty_state_elements_per_series": 16,
+      "convolution_cache_elements_per_series": 12288,
+      "persistent_state_elements_per_series": 77840,
+      "positional_embedding": "none",
+      "precision": "bfloat16",
+      "state_excludes": "weights, transient activations; Transformer KV cache grows with history",
+      "adaptations": [
+        "continuous input/output projections",
+        "identity rotary for Transformer",
+        "unused vocabulary embedding removed"
+      ]
+    },
+    "checkpoints": {
+      "2500": "fc372133cc001d709c3795f3cb8f00324d83486a5d41878890bb612b8139dd16"
+    },
+    "training_elapsed_seconds": 510.775647519,
+    "qualification": {
+      "kdn_revision": "53e437be8591521a508bb6a04cd5b26594a3d5ec",
+      "relative_l2": {
+        "output": 0.004464313853532076,
+        "q": 0.004423882812261581,
+        "k": 0.004605995491147041,
+        "v": 0.004902986343950033,
+        "retention": 0.00426635192707181,
+        "noise": 0.00432968745008111,
+        "prior": 0.004014236386865377
+      },
+      "positions": 131,
+      "training_final_shape": [
+        2,
+        257
+      ],
+      "passed": true,
+      "preflight_seconds": 430.36214091799997
+    },
+    "checkpoint_dir": "/artifacts/ar1_mixer_survey/alex_261207_ar1_mixer_v2_iso_kdn_l512_s186"
+  },
+  {
+    "status": "finished",
+    "run_name": "alex_261207_ar1_mixer_v2_kda_l4096_s185",
+    "completed_steps": 2500,
+    "series_consumed": 80000,
+    "training_positions": 327680000,
+    "training_data_sha256": "5d7ebb68f2407eac99cc868a617e5342243efb9eef5484eb6b7a38d4947e965e",
+    "model": {
+      "parameters": 3692049,
+      "backbone_class": "KDAModel",
+      "mixer_class": "KimiDeltaAttention",
+      "recurrent_state_elements_per_series": 65536,
+      "uncertainty_state_elements_per_series": 0,
+      "convolution_cache_elements_per_series": 12288,
+      "persistent_state_elements_per_series": 77824,
+      "positional_embedding": "none",
+      "precision": "bfloat16",
+      "state_excludes": "weights, transient activations; Transformer KV cache grows with history",
+      "adaptations": [
+        "continuous input/output projections",
+        "identity rotary for Transformer",
+        "unused vocabulary embedding removed"
+      ]
+    },
+    "checkpoints": {
+      "2500": "a8dd9f797fc4fe209350187702f892a35cfd1a3587431eb78357f2f57dda732a"
+    },
+    "training_elapsed_seconds": 529.254544412,
+    "qualification": {
+      "cached_vs_chunk_max_abs": 0.012504726648330688,
+      "training_final_shape": [
+        2,
+        257
+      ],
+      "passed": true,
+      "preflight_seconds": 467.733949928
+    },
+    "checkpoint_dir": "/artifacts/ar1_mixer_survey/alex_261207_ar1_mixer_v2_kda_l4096_s185"
+  },
+  {
+    "status": "finished",
+    "run_name": "alex_261207_ar1_mixer_v2_delta_net_l512_s185",
+    "completed_steps": 2500,
+    "series_consumed": 640000,
+    "training_positions": 327680000,
+    "training_data_sha256": "5791f1b914df6b62defd024aa086a23d221d7ae465ec38933c280ea1895a61e7",
+    "model": {
+      "parameters": 3689985,
+      "backbone_class": "DeltaNetModel",
+      "mixer_class": "DeltaNet",
+      "recurrent_state_elements_per_series": 65536,
+      "uncertainty_state_elements_per_series": 0,
+      "convolution_cache_elements_per_series": 12288,
+      "persistent_state_elements_per_series": 77824,
+      "positional_embedding": "none",
+      "precision": "bfloat16",
+      "state_excludes": "weights, transient activations; Transformer KV cache grows with history",
+      "adaptations": [
+        "continuous input/output projections",
+        "identity rotary for Transformer",
+        "unused vocabulary embedding removed"
+      ]
+    },
+    "checkpoints": {
+      "2500": "7a9665cd0130e08a6808c7497eb37ef5ea22013ac45d25b4095c2b5cd8d33f60"
+    },
+    "training_elapsed_seconds": 500.157626952,
+    "qualification": {
+      "cached_vs_chunk_max_abs": 0.014665991067886353,
+      "training_final_shape": [
+        2,
+        257
+      ],
+      "passed": true,
+      "preflight_seconds": 313.54265855000006
+    },
+    "checkpoint_dir": "/artifacts/ar1_mixer_survey/alex_261207_ar1_mixer_v2_delta_net_l512_s185"
+  },
+  {
+    "status": "finished",
+    "run_name": "alex_261207_ar1_mixer_v2_gated_deltanet_l4096_s186",
+    "completed_steps": 2500,
+    "series_consumed": 80000,
+    "training_positions": 327680000,
+    "training_data_sha256": "4485a470fff34f4569d2ebf6d3ccd81acbe85778b8776110de6982bb09223c12",
+    "model": {
+      "parameters": 3694113,
+      "backbone_class": "GatedDeltaNetModel",
+      "mixer_class": "GatedDeltaNet",
+      "recurrent_state_elements_per_series": 65536,
+      "uncertainty_state_elements_per_series": 0,
+      "convolution_cache_elements_per_series": 12288,
+      "persistent_state_elements_per_series": 77824,
+      "positional_embedding": "none",
+      "precision": "bfloat16",
+      "state_excludes": "weights, transient activations; Transformer KV cache grows with history",
+      "adaptations": [
+        "continuous input/output projections",
+        "identity rotary for Transformer",
+        "unused vocabulary embedding removed"
+      ]
+    },
+    "checkpoints": {
+      "2500": "70e8f0a83d85b2b7ff4f8865a99999a6ce3e0264077e23ae0759e027a7b0d381"
+    },
+    "training_elapsed_seconds": 490.37671193000006,
+    "qualification": {
+      "cached_vs_chunk_max_abs": 0.010916471481323242,
+      "training_final_shape": [
+        2,
+        257
+      ],
+      "passed": true,
+      "preflight_seconds": 346.759924494
+    },
+    "checkpoint_dir": "/artifacts/ar1_mixer_survey/alex_261207_ar1_mixer_v2_gated_deltanet_l4096_s186"
+  },
+  {
+    "status": "finished",
+    "run_name": "alex_261207_ar1_mixer_v2_iso_kdn_l4096_s185",
+    "completed_steps": 2500,
+    "series_consumed": 80000,
+    "training_positions": 327680000,
+    "training_data_sha256": "5d7ebb68f2407eac99cc868a617e5342243efb9eef5484eb6b7a38d4947e965e",
+    "model": {
+      "parameters": 3696193,
+      "backbone_class": "KDAModel",
+      "mixer_class": "IsotropicKalmanDeltaNetwork",
+      "recurrent_state_elements_per_series": 65552,
+      "uncertainty_state_elements_per_series": 16,
+      "convolution_cache_elements_per_series": 12288,
+      "persistent_state_elements_per_series": 77840,
+      "positional_embedding": "none",
+      "precision": "bfloat16",
+      "state_excludes": "weights, transient activations; Transformer KV cache grows with history",
+      "adaptations": [
+        "continuous input/output projections",
+        "identity rotary for Transformer",
+        "unused vocabulary embedding removed"
+      ]
+    },
+    "checkpoints": {
+      "2500": "8e8703e0f325955ab51e496775fb036cba01561cd0e544cbfa7dd0cde3425441"
+    },
+    "training_elapsed_seconds": 407.34049386199996,
+    "qualification": {
+      "kdn_revision": "53e437be8591521a508bb6a04cd5b26594a3d5ec",
+      "relative_l2": {
+        "output": 0.004464313853532076,
+        "q": 0.004423902370035648,
+        "k": 0.004605748225003481,
+        "v": 0.0049033090472221375,
+        "retention": 0.004266543313860893,
+        "noise": 0.00432969257235527,
+        "prior": 0.004014186095446348
+      },
+      "positions": 131,
+      "training_final_shape": [
+        2,
+        257
+      ],
+      "passed": true,
+      "preflight_seconds": 358.46022660700004
+    },
+    "checkpoint_dir": "/artifacts/ar1_mixer_survey/alex_261207_ar1_mixer_v2_iso_kdn_l4096_s185"
+  },
+  {
+    "status": "finished",
+    "run_name": "alex_261207_ar1_mixer_v2_gated_deltanet_l512_s185",
+    "completed_steps": 2500,
+    "series_consumed": 640000,
+    "training_positions": 327680000,
+    "training_data_sha256": "5791f1b914df6b62defd024aa086a23d221d7ae465ec38933c280ea1895a61e7",
+    "model": {
+      "parameters": 3694113,
+      "backbone_class": "GatedDeltaNetModel",
+      "mixer_class": "GatedDeltaNet",
+      "recurrent_state_elements_per_series": 65536,
+      "uncertainty_state_elements_per_series": 0,
+      "convolution_cache_elements_per_series": 12288,
+      "persistent_state_elements_per_series": 77824,
+      "positional_embedding": "none",
+      "precision": "bfloat16",
+      "state_excludes": "weights, transient activations; Transformer KV cache grows with history",
+      "adaptations": [
+        "continuous input/output projections",
+        "identity rotary for Transformer",
+        "unused vocabulary embedding removed"
+      ]
+    },
+    "checkpoints": {
+      "2500": "d1e25f2ce6f2fb753068e600374cfbef6b424d08f67c00a020ceea93672f1804"
+    },
+    "training_elapsed_seconds": 420.102406294,
+    "qualification": {
+      "cached_vs_chunk_max_abs": 0.010916471481323242,
+      "training_final_shape": [
+        2,
+        257
+      ],
+      "passed": true,
+      "preflight_seconds": 294.278937227
+    },
+    "checkpoint_dir": "/artifacts/ar1_mixer_survey/alex_261207_ar1_mixer_v2_gated_deltanet_l512_s185"
+  },
+  {
+    "status": "finished",
+    "run_name": "alex_261207_ar1_mixer_v2_gated_deltanet2_l512_s186",
+    "completed_steps": 2500,
+    "series_consumed": 640000,
+    "training_positions": 327680000,
+    "training_data_sha256": "169560a5c219daff3a35f8a889e565970f02c8b5a0ccbcaaf04ad79f28b99446",
+    "model": {
+      "parameters": 4212241,
+      "backbone_class": "KDAModel",
+      "mixer_class": "GatedDeltaNet2",
+      "recurrent_state_elements_per_series": 65536,
+      "uncertainty_state_elements_per_series": 0,
+      "convolution_cache_elements_per_series": 12288,
+      "persistent_state_elements_per_series": 77824,
+      "positional_embedding": "none",
+      "precision": "bfloat16",
+      "state_excludes": "weights, transient activations; Transformer KV cache grows with history",
+      "adaptations": [
+        "continuous input/output projections",
+        "identity rotary for Transformer",
+        "unused vocabulary embedding removed"
+      ]
+    },
+    "checkpoints": {
+      "2500": "8b1fb0b074c935e7f04dbf209d0a259c37750bda69086567548d83107507c860"
+    },
+    "training_elapsed_seconds": 579.9235670959999,
+    "qualification": {
+      "cached_vs_chunk_max_abs": 0.010821878910064697,
+      "training_final_shape": [
+        2,
+        257
+      ],
+      "passed": true,
+      "preflight_seconds": 475.401427376
+    },
+    "checkpoint_dir": "/artifacts/ar1_mixer_survey/alex_261207_ar1_mixer_v2_gated_deltanet2_l512_s186"
+  },
+  {
+    "status": "finished",
+    "run_name": "alex_261207_ar1_mixer_v2_delta_net_l4096_s185",
+    "completed_steps": 2500,
+    "series_consumed": 80000,
+    "training_positions": 327680000,
+    "training_data_sha256": "5d7ebb68f2407eac99cc868a617e5342243efb9eef5484eb6b7a38d4947e965e",
+    "model": {
+      "parameters": 3689985,
+      "backbone_class": "DeltaNetModel",
+      "mixer_class": "DeltaNet",
+      "recurrent_state_elements_per_series": 65536,
+      "uncertainty_state_elements_per_series": 0,
+      "convolution_cache_elements_per_series": 12288,
+      "persistent_state_elements_per_series": 77824,
+      "positional_embedding": "none",
+      "precision": "bfloat16",
+      "state_excludes": "weights, transient activations; Transformer KV cache grows with history",
+      "adaptations": [
+        "continuous input/output projections",
+        "identity rotary for Transformer",
+        "unused vocabulary embedding removed"
+      ]
+    },
+    "checkpoints": {
+      "2500": "efe05b25f5fcb7a6b6433e2f68a51fe582d06117f38584e20072f30c984bea8b"
+    },
+    "training_elapsed_seconds": 498.18084164600003,
+    "qualification": {
+      "cached_vs_chunk_max_abs": 0.014665991067886353,
+      "training_final_shape": [
+        2,
+        257
+      ],
+      "passed": true,
+      "preflight_seconds": 312.562233749
+    },
+    "checkpoint_dir": "/artifacts/ar1_mixer_survey/alex_261207_ar1_mixer_v2_delta_net_l4096_s185",
+    "recovered_poll_failure": {
+      "prior": {
+        "status": "failed",
+        "error": "Deadline exceeded"
+      },
+      "original_call_id": "fc-01M99GZVRG1FKJ8ZR7A4ZERVZM"
+    }
+  },
+  {
+    "status": "finished",
+    "run_name": "alex_261207_ar1_mixer_v2_kda_l512_s186",
+    "completed_steps": 2500,
+    "series_consumed": 640000,
+    "training_positions": 327680000,
+    "training_data_sha256": "169560a5c219daff3a35f8a889e565970f02c8b5a0ccbcaaf04ad79f28b99446",
+    "model": {
+      "parameters": 3692049,
+      "backbone_class": "KDAModel",
+      "mixer_class": "KimiDeltaAttention",
+      "recurrent_state_elements_per_series": 65536,
+      "uncertainty_state_elements_per_series": 0,
+      "convolution_cache_elements_per_series": 12288,
+      "persistent_state_elements_per_series": 77824,
+      "positional_embedding": "none",
+      "precision": "bfloat16",
+      "state_excludes": "weights, transient activations; Transformer KV cache grows with history",
+      "adaptations": [
+        "continuous input/output projections",
+        "identity rotary for Transformer",
+        "unused vocabulary embedding removed"
+      ]
+    },
+    "checkpoints": {
+      "2500": "8f7b639c9285270b1e4fa2c6203ef4914d299e9cee648a0b2e1d0d9504e7500b"
+    },
+    "training_elapsed_seconds": 612.1891692239999,
+    "qualification": {
+      "cached_vs_chunk_max_abs": 0.011268585920333862,
+      "training_final_shape": [
+        2,
+        257
+      ],
+      "passed": true,
+      "preflight_seconds": 463.36202908099995
+    },
+    "checkpoint_dir": "/artifacts/ar1_mixer_survey/alex_261207_ar1_mixer_v2_kda_l512_s186"
+  },
+  {
+    "status": "finished",
+    "run_name": "alex_261207_ar1_mixer_v2_gated_deltanet2_l4096_s185",
+    "completed_steps": 2500,
+    "series_consumed": 80000,
+    "training_positions": 327680000,
+    "training_data_sha256": "5d7ebb68f2407eac99cc868a617e5342243efb9eef5484eb6b7a38d4947e965e",
+    "model": {
+      "parameters": 4212241,
+      "backbone_class": "KDAModel",
+      "mixer_class": "GatedDeltaNet2",
+      "recurrent_state_elements_per_series": 65536,
+      "uncertainty_state_elements_per_series": 0,
+      "convolution_cache_elements_per_series": 12288,
+      "persistent_state_elements_per_series": 77824,
+      "positional_embedding": "none",
+      "precision": "bfloat16",
+      "state_excludes": "weights, transient activations; Transformer KV cache grows with history",
+      "adaptations": [
+        "continuous input/output projections",
+        "identity rotary for Transformer",
+        "unused vocabulary embedding removed"
+      ]
+    },
+    "checkpoints": {
+      "2500": "8ee7e89c2d37874b2877c54b244a12b58ebc352a79ae1755871f6636c3fca5c4"
+    },
+    "training_elapsed_seconds": 578.348102629,
+    "qualification": {
+      "cached_vs_chunk_max_abs": 0.01143096387386322,
+      "training_final_shape": [
+        2,
+        257
+      ],
+      "passed": true,
+      "preflight_seconds": 482.761379316
+    },
+    "checkpoint_dir": "/artifacts/ar1_mixer_survey/alex_261207_ar1_mixer_v2_gated_deltanet2_l4096_s185"
+  },
+  {
+    "status": "finished",
+    "run_name": "alex_261207_ar1_mixer_v2_gated_deltanet2_l4096_s186",
+    "completed_steps": 2500,
+    "series_consumed": 80000,
+    "training_positions": 327680000,
+    "training_data_sha256": "4485a470fff34f4569d2ebf6d3ccd81acbe85778b8776110de6982bb09223c12",
+    "model": {
+      "parameters": 4212241,
+      "backbone_class": "KDAModel",
+      "mixer_class": "GatedDeltaNet2",
+      "recurrent_state_elements_per_series": 65536,
+      "uncertainty_state_elements_per_series": 0,
+      "convolution_cache_elements_per_series": 12288,
+      "persistent_state_elements_per_series": 77824,
+      "positional_embedding": "none",
+      "precision": "bfloat16",
+      "state_excludes": "weights, transient activations; Transformer KV cache grows with history",
+      "adaptations": [
+        "continuous input/output projections",
+        "identity rotary for Transformer",
+        "unused vocabulary embedding removed"
+      ]
+    },
+    "checkpoints": {
+      "2500": "171729691321ce8e1597bcefdefb5d83f51d88cf22de67ce1676c2375f3594c9"
+    },
+    "training_elapsed_seconds": 516.748631664,
+    "qualification": {
+      "cached_vs_chunk_max_abs": 0.014511331915855408,
+      "training_final_shape": [
+        2,
+        257
+      ],
+      "passed": true,
+      "preflight_seconds": 406.52859014399996
+    },
+    "checkpoint_dir": "/artifacts/ar1_mixer_survey/alex_261207_ar1_mixer_v2_gated_deltanet2_l4096_s186"
+  },
+  {
+    "status": "finished",
+    "run_name": "alex_261207_ar1_mixer_v2_gated_deltanet2_l512_s185",
+    "completed_steps": 2500,
+    "series_consumed": 640000,
+    "training_positions": 327680000,
+    "training_data_sha256": "5791f1b914df6b62defd024aa086a23d221d7ae465ec38933c280ea1895a61e7",
+    "model": {
+      "parameters": 4212241,
+      "backbone_class": "KDAModel",
+      "mixer_class": "GatedDeltaNet2",
+      "recurrent_state_elements_per_series": 65536,
+      "uncertainty_state_elements_per_series": 0,
+      "convolution_cache_elements_per_series": 12288,
+      "persistent_state_elements_per_series": 77824,
+      "positional_embedding": "none",
+      "precision": "bfloat16",
+      "state_excludes": "weights, transient activations; Transformer KV cache grows with history",
+      "adaptations": [
+        "continuous input/output projections",
+        "identity rotary for Transformer",
+        "unused vocabulary embedding removed"
+      ]
+    },
+    "checkpoints": {
+      "2500": "756e8d15005fc5d0d5c2a84bbeea36b2220c851c1156d0e222349706b3502b49"
+    },
+    "training_elapsed_seconds": 776.704980532,
+    "qualification": {
+      "cached_vs_chunk_max_abs": 0.011284619569778442,
+      "training_final_shape": [
+        2,
+        257
+      ],
+      "passed": true,
+      "preflight_seconds": 572.37284431
+    },
+    "checkpoint_dir": "/artifacts/ar1_mixer_survey/alex_261207_ar1_mixer_v2_gated_deltanet2_l512_s185"
+  },
+  {
+    "status": "finished",
+    "run_name": "alex_261207_ar1_mixer_v2_delta_net_l4096_s186",
+    "completed_steps": 2500,
+    "series_consumed": 80000,
+    "training_positions": 327680000,
+    "training_data_sha256": "4485a470fff34f4569d2ebf6d3ccd81acbe85778b8776110de6982bb09223c12",
+    "model": {
+      "parameters": 3689985,
+      "backbone_class": "DeltaNetModel",
+      "mixer_class": "DeltaNet",
+      "recurrent_state_elements_per_series": 65536,
+      "uncertainty_state_elements_per_series": 0,
+      "convolution_cache_elements_per_series": 12288,
+      "persistent_state_elements_per_series": 77824,
+      "positional_embedding": "none",
+      "precision": "bfloat16",
+      "state_excludes": "weights, transient activations; Transformer KV cache grows with history",
+      "adaptations": [
+        "continuous input/output projections",
+        "identity rotary for Transformer",
+        "unused vocabulary embedding removed"
+      ]
+    },
+    "checkpoints": {
+      "2500": "6f5baeb78f76814a36cca0228f06ecd93faf4ba6e8cc84690ff5a8d6b3fb74c0"
+    },
+    "training_elapsed_seconds": 429.92274923400004,
+    "qualification": {
+      "cached_vs_chunk_max_abs": 0.014665991067886353,
+      "training_final_shape": [
+        2,
+        257
+      ],
+      "passed": true,
+      "preflight_seconds": 264.833031851
+    },
+    "checkpoint_dir": "/artifacts/ar1_mixer_survey/alex_261207_ar1_mixer_v2_delta_net_l4096_s186"
+  },
+  {
+    "status": "finished",
+    "run_name": "alex_261207_ar1_mixer_v2_kda_l512_s185",
+    "completed_steps": 2500,
+    "series_consumed": 640000,
+    "training_positions": 327680000,
+    "training_data_sha256": "5791f1b914df6b62defd024aa086a23d221d7ae465ec38933c280ea1895a61e7",
+    "model": {
+      "parameters": 3692049,
+      "backbone_class": "KDAModel",
+      "mixer_class": "KimiDeltaAttention",
+      "recurrent_state_elements_per_series": 65536,
+      "uncertainty_state_elements_per_series": 0,
+      "convolution_cache_elements_per_series": 12288,
+      "persistent_state_elements_per_series": 77824,
+      "positional_embedding": "none",
+      "precision": "bfloat16",
+      "state_excludes": "weights, transient activations; Transformer KV cache grows with history",
+      "adaptations": [
+        "continuous input/output projections",
+        "identity rotary for Transformer",
+        "unused vocabulary embedding removed"
+      ]
+    },
+    "checkpoints": {
+      "2500": "c4f11a4a2a7aaee7c28d32aa59cf1fb2adbdde12f8eabc2ebea675913350ca95"
+    },
+    "training_elapsed_seconds": 406.36380071199994,
+    "qualification": {
+      "cached_vs_chunk_max_abs": 0.012504726648330688,
+      "training_final_shape": [
+        2,
+        257
+      ],
+      "passed": true,
+      "preflight_seconds": 364.434364509
+    },
+    "checkpoint_dir": "/artifacts/ar1_mixer_survey/alex_261207_ar1_mixer_v2_kda_l512_s185"
+  },
+  {
+    "status": "finished",
+    "run_name": "alex_261207_ar1_mixer_v2_gated_deltanet_l512_s186",
+    "completed_steps": 2500,
+    "series_consumed": 640000,
+    "training_positions": 327680000,
+    "training_data_sha256": "169560a5c219daff3a35f8a889e565970f02c8b5a0ccbcaaf04ad79f28b99446",
+    "model": {
+      "parameters": 3694113,
+      "backbone_class": "GatedDeltaNetModel",
+      "mixer_class": "GatedDeltaNet",
+      "recurrent_state_elements_per_series": 65536,
+      "uncertainty_state_elements_per_series": 0,
+      "convolution_cache_elements_per_series": 12288,
+      "persistent_state_elements_per_series": 77824,
+      "positional_embedding": "none",
+      "precision": "bfloat16",
+      "state_excludes": "weights, transient activations; Transformer KV cache grows with history",
+      "adaptations": [
+        "continuous input/output projections",
+        "identity rotary for Transformer",
+        "unused vocabulary embedding removed"
+      ]
+    },
+    "checkpoints": {
+      "2500": "dfcd95a57ed181bfc5c9282294f9160ba049d56ad919c69f4cd7c1a2552fc5c7"
+    },
+    "training_elapsed_seconds": 495.679411934,
+    "qualification": {
+      "cached_vs_chunk_max_abs": 0.010916471481323242,
+      "training_final_shape": [
+        2,
+        257
+      ],
+      "passed": true,
+      "preflight_seconds": 348.93698784000003
+    },
+    "checkpoint_dir": "/artifacts/ar1_mixer_survey/alex_261207_ar1_mixer_v2_gated_deltanet_l512_s186"
+  },
+  {
+    "status": "finished",
+    "run_name": "alex_261207_ar1_mixer_v2_iso_kdn_l4096_s186",
+    "completed_steps": 2500,
+    "series_consumed": 80000,
+    "training_positions": 327680000,
+    "training_data_sha256": "4485a470fff34f4569d2ebf6d3ccd81acbe85778b8776110de6982bb09223c12",
+    "model": {
+      "parameters": 3696193,
+      "backbone_class": "KDAModel",
+      "mixer_class": "IsotropicKalmanDeltaNetwork",
+      "recurrent_state_elements_per_series": 65552,
+      "uncertainty_state_elements_per_series": 16,
+      "convolution_cache_elements_per_series": 12288,
+      "persistent_state_elements_per_series": 77840,
+      "positional_embedding": "none",
+      "precision": "bfloat16",
+      "state_excludes": "weights, transient activations; Transformer KV cache grows with history",
+      "adaptations": [
+        "continuous input/output projections",
+        "identity rotary for Transformer",
+        "unused vocabulary embedding removed"
+      ]
+    },
+    "checkpoints": {
+      "2500": "b3b78c5315a91f92ce7a68bdbd36cf6b9161bfc9e355d027050eed90c907020a"
+    },
+    "training_elapsed_seconds": 526.6598874700001,
+    "qualification": {
+      "kdn_revision": "53e437be8591521a508bb6a04cd5b26594a3d5ec",
+      "relative_l2": {
+        "output": 0.004464314319193363,
+        "q": 0.004423821810632944,
+        "k": 0.004605995956808329,
+        "v": 0.004902986343950033,
+        "retention": 0.004266386851668358,
+        "noise": 0.004329690709710121,
+        "prior": 0.004014236386865377
+      },
+      "positions": 131,
+      "training_final_shape": [
+        2,
+        257
+      ],
+      "passed": true,
+      "preflight_seconds": 470.041920555
+    },
+    "checkpoint_dir": "/artifacts/ar1_mixer_survey/alex_261207_ar1_mixer_v2_iso_kdn_l4096_s186"
+  },
+  {
+    "status": "finished",
+    "run_name": "alex_261207_ar1_mixer_v2_delta_net_l512_s186",
+    "completed_steps": 2500,
+    "series_consumed": 640000,
+    "training_positions": 327680000,
+    "training_data_sha256": "169560a5c219daff3a35f8a889e565970f02c8b5a0ccbcaaf04ad79f28b99446",
+    "model": {
+      "parameters": 3689985,
+      "backbone_class": "DeltaNetModel",
+      "mixer_class": "DeltaNet",
+      "recurrent_state_elements_per_series": 65536,
+      "uncertainty_state_elements_per_series": 0,
+      "convolution_cache_elements_per_series": 12288,
+      "persistent_state_elements_per_series": 77824,
+      "positional_embedding": "none",
+      "precision": "bfloat16",
+      "state_excludes": "weights, transient activations; Transformer KV cache grows with history",
+      "adaptations": [
+        "continuous input/output projections",
+        "identity rotary for Transformer",
+        "unused vocabulary embedding removed"
+      ]
+    },
+    "checkpoints": {
+      "2500": "76e8f3754396477f4764f0a160205d0a9009f8db3bd13c7cd0907b43943fa466"
+    },
+    "training_elapsed_seconds": 492.328858636,
+    "qualification": {
+      "cached_vs_chunk_max_abs": 0.014665991067886353,
+      "training_final_shape": [
+        2,
+        257
+      ],
+      "passed": true,
+      "preflight_seconds": 309.853473652
+    },
+    "checkpoint_dir": "/artifacts/ar1_mixer_survey/alex_261207_ar1_mixer_v2_delta_net_l512_s186"
+  },
+  {
+    "status": "finished",
+    "run_name": "alex_261207_ar1_mixer_v2_gated_deltanet_l4096_s185",
+    "completed_steps": 2500,
+    "series_consumed": 80000,
+    "training_positions": 327680000,
+    "training_data_sha256": "5d7ebb68f2407eac99cc868a617e5342243efb9eef5484eb6b7a38d4947e965e",
+    "model": {
+      "parameters": 3694113,
+      "backbone_class": "GatedDeltaNetModel",
+      "mixer_class": "GatedDeltaNet",
+      "recurrent_state_elements_per_series": 65536,
+      "uncertainty_state_elements_per_series": 0,
+      "convolution_cache_elements_per_series": 12288,
+      "persistent_state_elements_per_series": 77824,
+      "positional_embedding": "none",
+      "precision": "bfloat16",
+      "state_excludes": "weights, transient activations; Transformer KV cache grows with history",
+      "adaptations": [
+        "continuous input/output projections",
+        "identity rotary for Transformer",
+        "unused vocabulary embedding removed"
+      ]
+    },
+    "checkpoints": {
+      "2500": "9070ce2688d28d9caba40b47da9c646a852d8b485f1bc2b048c45c115acc0fb3"
+    },
+    "training_elapsed_seconds": 478.391140017,
+    "qualification": {
+      "cached_vs_chunk_max_abs": 0.010916471481323242,
+      "training_final_shape": [
+        2,
+        257
+      ],
+      "passed": true,
+      "preflight_seconds": 349.40713066899997
+    },
+    "checkpoint_dir": "/artifacts/ar1_mixer_survey/alex_261207_ar1_mixer_v2_gated_deltanet_l4096_s185"
+  },
+  {
+    "status": "finished",
+    "run_name": "alex_261207_ar1_mixer_v2_kda_l4096_s186",
+    "completed_steps": 2500,
+    "series_consumed": 80000,
+    "training_positions": 327680000,
+    "training_data_sha256": "4485a470fff34f4569d2ebf6d3ccd81acbe85778b8776110de6982bb09223c12",
+    "model": {
+      "parameters": 3692049,
+      "backbone_class": "KDAModel",
+      "mixer_class": "KimiDeltaAttention",
+      "recurrent_state_elements_per_series": 65536,
+      "uncertainty_state_elements_per_series": 0,
+      "convolution_cache_elements_per_series": 12288,
+      "persistent_state_elements_per_series": 77824,
+      "positional_embedding": "none",
+      "precision": "bfloat16",
+      "state_excludes": "weights, transient activations; Transformer KV cache grows with history",
+      "adaptations": [
+        "continuous input/output projections",
+        "identity rotary for Transformer",
+        "unused vocabulary embedding removed"
+      ]
+    },
+    "checkpoints": {
+      "2500": "76e9acaaa23a45996f421f4fc3845ce87ca8542f0dfb6922a6afbc226bcbb890"
+    },
+    "training_elapsed_seconds": 401.1339574109999,
+    "qualification": {
+      "cached_vs_chunk_max_abs": 0.01244264841079712,
+      "training_final_shape": [
+        2,
+        257
+      ],
+      "passed": true,
+      "preflight_seconds": 372.97476374900003
+    },
+    "checkpoint_dir": "/artifacts/ar1_mixer_survey/alex_261207_ar1_mixer_v2_kda_l4096_s186"
+  },
+  {
+    "status": "finished",
+    "run_name": "alex_261207_ar1_mixer_v2_iso_kdn_l512_s185",
+    "completed_steps": 2500,
+    "series_consumed": 640000,
+    "training_positions": 327680000,
+    "training_data_sha256": "5791f1b914df6b62defd024aa086a23d221d7ae465ec38933c280ea1895a61e7",
+    "model": {
+      "parameters": 3696193,
+      "backbone_class": "KDAModel",
+      "mixer_class": "IsotropicKalmanDeltaNetwork",
+      "recurrent_state_elements_per_series": 65552,
+      "uncertainty_state_elements_per_series": 16,
+      "convolution_cache_elements_per_series": 12288,
+      "persistent_state_elements_per_series": 77840,
+      "positional_embedding": "none",
+      "precision": "bfloat16",
+      "state_excludes": "weights, transient activations; Transformer KV cache grows with history",
+      "adaptations": [
+        "continuous input/output projections",
+        "identity rotary for Transformer",
+        "unused vocabulary embedding removed"
+      ]
+    },
+    "checkpoints": {
+      "2500": "6746dfaa8571cce38af1eca78cc805a66bc3f72e244ad580aa06d74dbe49bafa"
+    },
+    "training_elapsed_seconds": 457.950124515,
+    "qualification": {
+      "kdn_revision": "53e437be8591521a508bb6a04cd5b26594a3d5ec",
+      "relative_l2": {
+        "output": 0.004464314319193363,
+        "q": 0.004423902370035648,
+        "k": 0.004605995956808329,
+        "v": 0.004902986343950033,
+        "retention": 0.004266386851668358,
+        "noise": 0.004329690709710121,
+        "prior": 0.004014236386865377
+      },
+      "positions": 131,
+      "training_final_shape": [
+        2,
+        257
+      ],
+      "passed": true,
+      "preflight_seconds": 392.686156392
+    },
+    "checkpoint_dir": "/artifacts/ar1_mixer_survey/alex_261207_ar1_mixer_v2_iso_kdn_l512_s185"
+  }
+]

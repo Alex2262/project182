@@ -1,0 +1,567 @@
+{
+  "batch_name": "alex_261128_gdn_keys_only_174106",
+  "configs": [
+    {
+      "protocol_version": 2,
+      "purpose": "Matched steps and positions across adaptation contexts and trainable subsets",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 185,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410300000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "5791f1b914df6b62defd024aa086a23d221d7ae465ec38933c280ea1895a61e7"
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "A100-80GB",
+        "cpu": 4,
+        "memory_mib": 24576,
+        "max_containers": 3,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2580,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "ef06117294aa4c4411f4f7a5d9d71ead07f51edb0f7acd96a5e35074eb970b31",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002",
+        "forecast_memory_diagnostics.py": "18d1fc7482c954c3e96b389d02dd94231c2b998e8a1bb56e4f107da92d6ee235",
+        "forecast_scalar_decay.py": "617f1ae10ea23a78a001de7a60ce6587b2195e80f44a0ad7dc21cd53cc0a432a"
+      },
+      "arm": "all_keys",
+      "run_name": "alex_261128_gdn_keys_only_174106_all_keys_s185",
+      "kind": "component_adaptation",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185/state_step_2500.pt",
+      "checkpoint_sha256": "15f3ce3cfcdf0ba849f8f2061cda83672a2a8059f90c5ec404befce5690a6852",
+      "original_run_name": "alex_261125_gdn512_lr_170042_r05_b256_lr0.0001_s185",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 16384,
+        "batch_size": 8,
+        "microbatch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "steps": 1000,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 131072000,
+        "optimizer": "Adam",
+        "fresh_optimizer": true,
+        "learning_rate": 3e-05,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "warmup_cosine",
+        "warmup_positions": 5242880,
+        "checkpoint_steps": [
+          25,
+          50,
+          100,
+          250,
+          500,
+          1000
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 1000
+      },
+      "condition": "all_keys",
+      "gate_profile": true,
+      "expected_trainable_names": [
+        "backbone.layers.0.attn.k_proj.weight",
+        "backbone.layers.1.attn.k_proj.weight",
+        "backbone.layers.2.attn.k_proj.weight",
+        "backbone.layers.3.attn.k_proj.weight"
+      ]
+    },
+    {
+      "protocol_version": 2,
+      "purpose": "Matched steps and positions across adaptation contexts and trainable subsets",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 186,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410400000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": "169560a5c219daff3a35f8a889e565970f02c8b5a0ccbcaaf04ad79f28b99446"
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "A100-80GB",
+        "cpu": 4,
+        "memory_mib": 24576,
+        "max_containers": 3,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2580,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "ef06117294aa4c4411f4f7a5d9d71ead07f51edb0f7acd96a5e35074eb970b31",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002",
+        "forecast_memory_diagnostics.py": "18d1fc7482c954c3e96b389d02dd94231c2b998e8a1bb56e4f107da92d6ee235",
+        "forecast_scalar_decay.py": "617f1ae10ea23a78a001de7a60ce6587b2195e80f44a0ad7dc21cd53cc0a432a"
+      },
+      "arm": "all_keys",
+      "run_name": "alex_261128_gdn_keys_only_174106_all_keys_s186",
+      "kind": "component_adaptation",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186/state_step_2500.pt",
+      "checkpoint_sha256": "c2718b702ba7e0bdedb6ee9007d4322372a1849389f2a5411f07c73484c90578",
+      "original_run_name": "alex_261125_gdn512_lr_170042_r06_b256_lr0.0001_s186",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 16384,
+        "batch_size": 8,
+        "microbatch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "steps": 1000,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 131072000,
+        "optimizer": "Adam",
+        "fresh_optimizer": true,
+        "learning_rate": 3e-05,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "warmup_cosine",
+        "warmup_positions": 5242880,
+        "checkpoint_steps": [
+          25,
+          50,
+          100,
+          250,
+          500,
+          1000
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 1000
+      },
+      "condition": "all_keys",
+      "gate_profile": true,
+      "expected_trainable_names": [
+        "backbone.layers.0.attn.k_proj.weight",
+        "backbone.layers.1.attn.k_proj.weight",
+        "backbone.layers.2.attn.k_proj.weight",
+        "backbone.layers.3.attn.k_proj.weight"
+      ]
+    },
+    {
+      "protocol_version": 3,
+      "purpose": "Matched steps and positions across adaptation contexts and trainable subsets",
+      "model": {
+        "implementation": "reference",
+        "layers": 4,
+        "width": 256,
+        "heads": 4,
+        "key_dim": 64,
+        "expand_v": 2.0,
+        "intermediate_size": 768,
+        "chunk_size": 64,
+        "dtype": "float32",
+        "precision": "bfloat16",
+        "family": "gated_deltanet"
+      },
+      "data": {
+        "family": "ar1",
+        "bound": 0.95,
+        "noise_std": 0.5,
+        "initial_value": 0.0
+      },
+      "training": {
+        "data_seed": 410000000,
+        "lengths": [
+          512
+        ],
+        "tokens_per_step": 131072,
+        "steps": 2500,
+        "optimizer": "Adam",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "warmup_cosine",
+        "grad_clip": 1.0,
+        "checkpoint_steps": [
+          625,
+          1250,
+          1875,
+          2500
+        ],
+        "log_every": 25,
+        "reset_every": 0,
+        "seed": 188,
+        "learning_rate": 0.0001,
+        "min_learning_rate": 1e-05,
+        "effective_data_seed": 410600000,
+        "total_training_tokens": 327680000,
+        "batch_size": 256,
+        "microbatch_size": 64,
+        "gradient_accumulation_steps": 4,
+        "warmup_positions": 8192000,
+        "sampler": "fixed_blocks_256_v1",
+        "series_per_run": 640000,
+        "expected_training_data_sha256": null
+      },
+      "evaluation": {
+        "origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "policies": [
+          "full",
+          "window512"
+        ],
+        "window": 512,
+        "seed": 920000000,
+        "series": 512,
+        "confirmation_set_opened": false,
+        "precision_audit_seed": 185,
+        "precision_audit_origins": [
+          2048,
+          16384
+        ],
+        "precision_audit_series": 4,
+        "during_training_every": 125,
+        "precision_audit_arm": "lr1e4",
+        "batch_size": 8,
+        "precision_audit_enabled": false,
+        "checkpoint_origins": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ]
+      },
+      "modal": {
+        "profile": "alexander-tian",
+        "gpu": "A100-80GB",
+        "cpu": 4,
+        "memory_mib": 24576,
+        "max_containers": 3,
+        "timeout_seconds": 2700,
+        "train_soft_limit_seconds": 2160,
+        "work_soft_limit_seconds": 2580,
+        "retries": 0
+      },
+      "wandb": {
+        "entity": "alexander-tian-ucb",
+        "project": "project182",
+        "username": "alexander-tian"
+      },
+      "source_sha256": {
+        "forecast_data.py": "e1bd558210442bd39dcf31bfec7c88aee8bbd4b8e45346228464ce9656c3a80e",
+        "forecast_reference.py": "9521b9b81fd3009b8ae1b9919b1c93cc0a38554f8106b8272f11253636b8de67",
+        "forecast_fixed512_data.py": "4d8a3c71c236b8f1c215e14c7d5d19285f0cae88ebf560dd11a0365627a43151",
+        "forecast_fixed512_train.py": "a22fe95d181d9be21d5d4c393c30454178848e77b5e814d6a8986fa03b160b0b",
+        "forecast_selective_reset.py": "f5c7c906e122fa6eb9d0d29cb5e1825ecbe864323f4c08cb4f29030be48ed58d",
+        "forecast_replay_reference.py": "fb1577985f9a5a812689d2283e7478448ebc0cf36e381ada7450bb9647377381",
+        "forecast_component_adapt.py": "ef06117294aa4c4411f4f7a5d9d71ead07f51edb0f7acd96a5e35074eb970b31",
+        "forecast_matched_baseline_eval.py": "4f5940ab3dd2734cde3faaad5252fa836251f4683485a15442a20c9453597002",
+        "forecast_memory_diagnostics.py": "18d1fc7482c954c3e96b389d02dd94231c2b998e8a1bb56e4f107da92d6ee235",
+        "forecast_scalar_decay.py": "617f1ae10ea23a78a001de7a60ce6587b2195e80f44a0ad7dc21cd53cc0a432a"
+      },
+      "arm": "all_keys",
+      "run_name": "alex_261128_gdn_keys_only_174106_all_keys_s188",
+      "kind": "component_adaptation",
+      "checkpoint_path": "/artifacts/forecast_reference_train/alex_261126_gdn_endpoint_seeds_152610_l512_gated_deltanet_s188/state_step_2500.pt",
+      "checkpoint_sha256": "72ad4947ba5a1d9c133a350fe6fd6a8578c621f32a2502f2caa09ae7971d5ca7",
+      "adaptation": {
+        "data_seed": 94030003,
+        "length": 16384,
+        "batch_size": 8,
+        "microbatch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "steps": 1000,
+        "tokens_per_step": 131072,
+        "total_training_tokens": 131072000,
+        "optimizer": "Adam",
+        "fresh_optimizer": true,
+        "learning_rate": 3e-05,
+        "min_learning_rate": 3e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "schedule": "warmup_cosine",
+        "warmup_positions": 5242880,
+        "checkpoint_steps": [
+          25,
+          50,
+          100,
+          250,
+          500,
+          1000
+        ],
+        "objective": "all_position_noisy_next_observation_mse"
+      },
+      "adapt_eval": {
+        "validation_seed": 93040001,
+        "validation_series": 512,
+        "test_seed": 93040003,
+        "test_series": 2048,
+        "histories": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          32768,
+          65536
+        ],
+        "batch_size": 8,
+        "chunk_length": 4096,
+        "bootstrap_seed": 93040004,
+        "bootstrap_replicates": 2000,
+        "primary_step": 1000
+      },
+      "condition": "all_keys",
+      "gate_profile": true,
+      "expected_trainable_names": [
+        "backbone.layers.0.attn.k_proj.weight",
+        "backbone.layers.1.attn.k_proj.weight",
+        "backbone.layers.2.attn.k_proj.weight",
+        "backbone.layers.3.attn.k_proj.weight"
+      ]
+    }
+  ],
+  "workers": 3,
+  "gpu": "A100-80GB",
+  "timeout_seconds": 2700,
+  "launcher_sha256": "94615f3cac24ad3e3594f83ce2f7379993123ab807b1589ca55f36e12da78c31"
+}
