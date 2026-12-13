@@ -1,5 +1,7 @@
 # Experiment results
 
+The [submitted-paper guide](../reproduce/submitted/README.md) maps each published figure and table to its source data and weights.
+
 - **[December 12: schedule packet tests on the original checkpoints](2026-12-12-packets-berkeley-checkpoints/README.md)**: all conditions on seeds 185/186/188, including the trained-coupled seed 188 missing from the [replication](2026-12-12-final-schedule-packets/README.md). Schedules partly repair the packet failures: trained coupling cuts arrival gain from 10.2 to 2.9 (Bayes 1) and raises the gain 8k later from 0.01 to 0.83 (Bayes 1).
 
 - **[December 7: EWLS calibration and state-norm clamp](2026-12-07-ewls-calibration/README.md)**: tests the two-part explanation of GDN test-time error. Small fixed-memory models reach the EWLS error when memory is below the training length. Holding each head's state norm fixed past T removes the late rise in the pilot 4x128 GDNs (27-51% lower error at 4096), while the same clamp hurts a fixed-memory control. Which heads grow is predicted by 1/(1-alpha) (Spearman 0.90). On Alex's 4x256 fixed-512 checkpoints neither result carries over: they barely rise, the clamp raises error by about 2-26% past 512, and the pre-registered gate-based plateau prediction is 16-26x too high.

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """CPU audit of the report's bundled arrays, metrics, and paired controls."""
 from pathlib import Path
+import argparse
 import hashlib,json,csv
 import numpy as np
 from build_tables import adaptation_context_table
@@ -12,7 +13,7 @@ def sha(a):return hashlib.sha256(np.ascontiguousarray(a).tobytes()).hexdigest()
 def pick(rs,**kw):return [r for r in rs if all(str(r[k])==str(v) for k,v in kw.items())]
 def same(a,b):np.testing.assert_allclose(a,b,rtol=2e-7,atol=1e-12)
 
-def revision_headlines(ref, response):
+def revision_headlines(ref, response, output):
     """Recompute the shortened report's baseline, recency, and controller claims."""
     z=np.load(D/'recency_arrays.npz')
     np.testing.assert_array_equal(z['histories'],ref['histories'])
@@ -127,10 +128,11 @@ def revision_headlines(ref, response):
             'historical_adaptation_bayes_mse':dict(zip(map(str,historical['histories']),map(float,historical_bayes))),
             'recency_crossfit_fraction_explained':recency_values,'rich_feedback':rich,
             'native_equal_length_response':native_strength}
-    (ROOT/'revision_headlines.json').write_text(json.dumps(result,indent=2)+'\n')
+    (output/'revision_headlines.json').write_text(json.dumps(result,indent=2)+'\n')
     return result
 
-def main():
+def main(output):
+    output.mkdir(parents=True, exist_ok=True)
     protocol=js('ordinary_protocol.json'); response=js('response_protocol.json')
     ref=np.load(D/'ordinary_reference.npz'); packet_ref=np.load(D/'packet_reference.npz')
     for k,h in protocol['reference_array_sha256'].items():assert sha(ref[k])==h,k
@@ -215,7 +217,7 @@ def main():
     arrival=np.mean([float(r['estimate']) for r in pick(packet,model='original_gdn',prefix=8192,lag=0,metric='gain')])
     adaptation={c:np.mean([float(r['mse']) for r in pick(ad,condition=c,history=65536)]) for c in ['original','keys','key_alpha','full']}
     attenuation={str(seed):{c:100*(1-float(pick(gate,seed=seed,model=c,position=0,metric='attenuation_ratio')[0]['estimate'])) for c in ['native','B','D']} for seed in [185,186]}
-    revision=revision_headlines(ref,response)
+    revision=revision_headlines(ref,response,output)
     report={'status':'passed','survey_predictions_recomputed':n,'ordinary_reference_arrays_verified':5,
       'revision_headlines':revision,
       'packet_reference_hash_verified':True,'schedule_manifests_paired':18,'schedule_ratios_recomputed':True,
@@ -227,6 +229,9 @@ def main():
       'Rich-feedback paired confidence intervals are checked against archived records; bootstrap draws are not regenerated.',
       'Input fingerprints are checked against archived protocols; full observation paths are not regenerated.',
       'Restricted adaptation uses its original separate cohort, not pooled with canonical scores.']}
-    (ROOT/'verification.json').write_text(json.dumps(report,indent=2)+'\n')
+    (output/'verification.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
-if __name__=='__main__':main()
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, default=ROOT)
+    main(parser.parse_args().output)

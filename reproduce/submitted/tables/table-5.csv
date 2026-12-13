@@ -1,0 +1,9 @@
+Setting,Value
+Backbone,4 layers; width 256; 4 heads; MLP width 768; convolution width 4
+Head dimensions,"64 key channels; 64 value channels in survey, 128 in GDN interventions"
+Training budget,"2,500 steps; 327.68M positions; histories 512 or 4,096"
+Batch / microbatch,"256 / 64 at 512; 32 / 8 at 4,096; 4 accumulation steps"
+Optimizer,"Adam (0.9, 0.999), epsilon 1e-08; weight decay 0; clip norm 1"
+Learning rate,"0.0001 peak, 1e-05 floor; 8.192M-position linear warmup, then cosine decay"
+Precision,BF16 backbone; FP32 regression readout and loss
+Fine-tuning,"Fresh Adam, peak LR 3e-05, cosine decay to 3e-06. The 250-step fit at 8k uses 10 warmup steps. The 1,000-step fits at 4k, 8k and 16k use 40."
