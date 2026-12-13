@@ -4,7 +4,10 @@ We study whether a recurrent forecaster keeps benefiting from a longer observati
 
 ## Paper checkpoints and reproduction
 
-Download the [paper checkpoints and file hashes](https://github.com/Alex2262/project182/releases/tag/v2-paper-checkpoints). The [reproduction guide](reproduce/v2/README.md) includes a CPU check of the published predictions, figure commands, and an example that loads one model. The core forecasting models and the head-dimension-matched architecture survey have separate checkpoint identifiers.
+The [final paper reproduction guide](reproduce/final/README.md) rebuilds all five figures and the result tables from saved predictions on CPU. It includes the [three-seed architecture survey](results/2026-12-12-ar1-mixer-seed187/README.md), the [full-scale schedule packet tests](results/2026-12-12-final-schedule-packets/README.md), and the [ordinary forecasts on two cohorts](results/2026-12-12-final-schedule-replication/README.md).
+
+- [V2 checkpoints and hashes](https://github.com/Alex2262/project182/releases/tag/v2-paper-checkpoints) · [V2 reproduction guide](reproduce/v2/README.md)
+- [Final replication checkpoints and hashes](https://github.com/Alex2262/project182/releases/tag/final-paper-replications-2026-12-12) · [Schedule training recipe](reproduce/final_schedule/README.md)
 
 ## Experiment archive
 

@@ -1,0 +1,49 @@
+{
+  "status": "finished",
+  "run_name": "alex_261212_ar1_mixer_seed187_iso_kdn_l512_s187",
+  "completed_steps": 2500,
+  "series_consumed": 640000,
+  "training_positions": 327680000,
+  "training_data_sha256": "230d7e938c0ed77b3d693a5b11160e65554beee700085c9c682b9fb25ec24570",
+  "model": {
+    "parameters": 3696193,
+    "backbone_class": "KDAModel",
+    "mixer_class": "IsotropicKalmanDeltaNetwork",
+    "recurrent_state_elements_per_series": 65552,
+    "uncertainty_state_elements_per_series": 16,
+    "convolution_cache_elements_per_series": 12288,
+    "persistent_state_elements_per_series": 77840,
+    "positional_embedding": "none",
+    "precision": "bfloat16",
+    "state_excludes": "weights, transient activations; Transformer KV cache grows with history",
+    "adaptations": [
+      "continuous input/output projections",
+      "identity rotary for Transformer",
+      "unused vocabulary embedding removed"
+    ]
+  },
+  "checkpoints": {
+    "2500": "8b116352cfd573e060ade58e5e2b0a800d364e00a4bc2d29f96466c17020fc41"
+  },
+  "training_elapsed_seconds": 471.613287081,
+  "qualification": {
+    "kdn_revision": "53e437be8591521a508bb6a04cd5b26594a3d5ec",
+    "relative_l2": {
+      "output": 0.004464313853532076,
+      "q": 0.004423822276294231,
+      "k": 0.004605748225003481,
+      "v": 0.0049033090472221375,
+      "retention": 0.004266543313860893,
+      "noise": 0.00432969257235527,
+      "prior": 0.004014186095446348
+    },
+    "positions": 131,
+    "training_final_shape": [
+      2,
+      257
+    ],
+    "passed": true,
+    "preflight_seconds": 391.65369789799996
+  },
+  "checkpoint_dir": "/artifacts/ar1_mixer_survey/alex_261212_ar1_mixer_seed187_iso_kdn_l512_s187"
+}
