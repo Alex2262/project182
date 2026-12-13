@@ -33,6 +33,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("--mode", choices=("inspect", "smoke", "canonical"), default="inspect")
+    parser.add_argument("--catalog", type=Path, default=ROOT / "checkpoint_index.json",
+                        help="SHA-256 model catalog (defaults to the original V2 release)")
     parser.add_argument("--output", type=Path, help="canonical prediction archive (.npz)")
     parser.add_argument("--batch", type=int, default=4)
     parser.add_argument("--cache-dir", type=Path, help="directory for generated canonical inputs")
@@ -42,10 +44,10 @@ def main():
     import torch
     with args.checkpoint.open("rb") as f:
         digest = hashlib.file_digest(f, "sha256").hexdigest()
-    catalog = json.loads((ROOT / "checkpoint_index.json").read_text())
+    catalog = json.loads(args.catalog.read_text())
     matches = [r for r in catalog if r["sha256"] == digest]
     if len(matches) != 1:
-        parser.error("File digest does not identify a released core, survey or rich-controller checkpoint")
+        parser.error("File digest does not identify a model in the selected checkpoint catalog")
     info = matches[0]
     payload = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
     if info["source_sha256"] != payload["source_sha256"]:

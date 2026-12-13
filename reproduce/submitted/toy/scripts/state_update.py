@@ -77,11 +77,13 @@ class Model(ToyGDN):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--arm'); ap.add_argument('--steps', type=int, default=600)
     ap.add_argument('--seed', type=int, default=1); ap.add_argument('--bench', action='store_true')
+    ap.add_argument('--eval-from', metavar='CHECKPOINT', help='Score a saved model without fitting')
     a = ap.parse_args(); torch.set_num_threads(1); torch.manual_seed(a.seed)
     m = Model(a.arm); opt = torch.optim.Adam(m.parameters(), 1e-3); L, Bt = 128, 32
     sch = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 60) * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * min(1, s / a.steps)))))
     t0 = time.time()
-    for s in range(3 if a.bench else a.steps):
+    train_steps = 0 if a.eval_from else (3 if a.bench else a.steps)
+    for s in range(train_steps):
         _, y = sample(Bt, L + 1, 10_000_000 * a.seed + s)
         tok = torch.tensor(tokens(y[:, :L + 1]), dtype=torch.float32); tgt = torch.tensor(y[:, 2:L + 2], dtype=torch.float32)
         loss = ((m(tok) - tgt) ** 2).mean(); opt.zero_grad(); loss.backward()
@@ -90,7 +92,10 @@ if __name__ == '__main__':
     if a.bench: print(a.arm, 'sec/step', (time.time() - t0) / 3); sys.exit()
     from pathlib import Path
     Path('toyruns/su').mkdir(parents=True, exist_ok=True)
-    torch.save(m.state_dict(), f'toyruns/su/{a.arm}_s{a.seed}.pt')
+    if a.eval_from:
+        m.load_state_dict(torch.load(a.eval_from, map_location='cpu', weights_only=True), strict=True)
+    else:
+        torch.save(m.state_dict(), f'toyruns/su/{a.arm}_s{a.seed}.pt')
     m.eval(); N, T, POS = 96, 2048, [128, 512, 1024, 2048]
     av, y = sample(N, T + 1, 31337); tok = torch.tensor(tokens(y[:, :T + 1]), dtype=torch.float32)
     with torch.no_grad(): pred = np.concatenate([m(tok[i:i + 32]).double().numpy() for i in range(0, N, 32)])

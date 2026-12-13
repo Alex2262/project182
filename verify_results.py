@@ -33,7 +33,7 @@ def main():
         name = f"table-{number}.csv"
         if (out / "tables" / name).read_bytes() != (SUBMITTED / "tables" / name).read_bytes():
             raise ValueError(f"Regenerated {name} differs from the released values")
-    for check in ["chronos/verify_chronos.py", "chronos/verify_sign.py", "toy/verify.py"]:
+    for check in ["verify_figure5.py", "chronos/verify_chronos.py", "chronos/verify_sign.py", "toy/verify.py"]:
         subprocess.run([sys.executable, str(SUBMITTED / check)], check=True)
 
     print(f"Verified {len(inputs)} source files, the forecast and packet references, and seven tables.")
