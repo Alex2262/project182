@@ -1,0 +1,49 @@
+{
+  "protocol_id": "ar1_response_v1",
+  "ordinary_protocol": "config/evaluation/ar1_comparison_v1.json",
+  "purpose": "Paired validation scorecard; ordinary paths are unmodified, packet paths are counterfactual. Use independent series for confirmation.",
+  "packet": {
+    "prefix_transitions": 8192,
+    "common_recent_transitions": 512,
+    "prefix_scales": {
+      "low": 0.8,
+      "high": 1.2
+    },
+    "match": "Same prepacket posterior coefficient mean and last 512 transitions",
+    "packet_transitions": 512,
+    "levels": [
+      "low",
+      "high"
+    ],
+    "branches": [
+      "original",
+      "alternative"
+    ],
+    "shared_packet_end_observation": true,
+    "common_tail_transitions": 8192,
+    "delays": [
+      0,
+      8192
+    ],
+    "read_positions": [
+      8704,
+      16896
+    ],
+    "directions": "alternative minus original"
+  },
+  "input_provenance": "results/2026-12-07-gate-rescue/data_verification.json",
+  "input_hashes": {
+    "ordinary_fp32_sha256": "13d76897f5d1aa1c090a33099492f866b851195fd1b6246345ce41ff50a94fbd",
+    "alternative_block_sha256": "ffc480732ff96d26043f0a1022caf1eba1b302d196f3385afc0f319d2de22b36",
+    "prefix_sha256": {
+      "low": "01b1bac146d69132acd5d73022ced23c860937d9b713746600f1bf53fc8bfa8a",
+      "high": "1fac5379da2730e194b8aeb43a43c2ebb15227c28ec505e5a6d27b2451caf125"
+    }
+  },
+  "packet_references_sha256": "5edd4457a70c3953b1530a04b9d91f08a4511af77803b568f441194fd1d547ee",
+  "ordinary_metric": "Mean squared forecast error against theta times the observation at the query, for each nested prefix",
+  "packet_primary": "For each delay and prior strength, sum (delta_model-delta_bayes)^2 / sum delta_bayes^2. Also report equal-weight mean over strengths.",
+  "packet_gain": "For each delay and strength sum delta_model*delta_bayes / sum delta_bayes^2.",
+  "strong_to_weak": "At arrival project both model changes on the weak Bayes change; divide the strong projection by the weak projection. Mark unresolved if the denominator is indistinguishable from zero.",
+  "uncertainty": "Paired bootstrap of whole series within seed. Display each training seed. Use a fresh cohort for confirmation."
+}
